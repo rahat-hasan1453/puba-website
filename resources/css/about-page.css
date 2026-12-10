@@ -1,0 +1,203 @@
+/*
+ * About page, built from Figma: PUBA-Website › About (219:4403), 1728px frame.
+ * Everything is scoped under .about-page and prefixed ap- so it can't collide with
+ * the homepage classes in site.css (.hero, .tag, .strip, .row, .vision, …).
+ * Content width comes from .wrap (1448px at 1728).
+ */
+:where(.about-page ol){list-style:none;padding:0}
+.about-page .label{color:#8f5d05}
+
+/* Section headings: eyebrow over an H1 (48/56) or H2 (40/48) */
+.ap-heading{display:flex;flex-direction:column;gap:16px;max-width:720px}
+.ap-heading h2{font:400 clamp(34px,3.871vw,48px)/1.1667 var(--display);color:var(--ink)}
+.ap-tight{gap:12px;max-width:none}
+.ap-tight h2,.ap-center h2{font-size:clamp(30px,3.226vw,40px);line-height:1.2}
+.ap-center{gap:12px;max-width:none;align-items:center;text-align:center}
+
+.ap-tag{display:inline-block;padding:4px 12px;border-radius:999px;background:#eef2fa;color:var(--navy-700);font-size:12px;font-weight:500;line-height:16px;white-space:nowrap}
+
+/* Outlined button (Figma Button/Secondary): 44px tall, 1px navy stroke */
+.about-page .ap-btn-line{min-height:44px;padding:11px 23px;color:var(--navy-700);background:#fff;border-color:var(--navy-700)}
+.about-page .ap-btn-line:hover{background:#eef2fa}
+
+/* Hero (219:4404): starts under the floating header; kicker 176px down */
+.ap-hero{position:relative;overflow:clip;padding:176px 0 100px}
+.ap-hero .wrap{position:relative}
+/* Blurred colour glow, 1000px wide, left edge 36px right of centre, 520px above the top */
+.ap-aurora{position:absolute;left:calc(50% + 36px);top:-520px;width:1000px;height:1000px;max-width:none;border-radius:50%;object-fit:cover;filter:blur(80px);opacity:.7;pointer-events:none}
+
+.ap-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:12px;font-weight:500;line-height:16px;color:#6f7a8c}
+.ap-kicker p span{margin-inline:.3em}
+
+.ap-headline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:30px;font:400 clamp(36px,5.162vw,64px)/1.125 var(--display);color:var(--ink)}
+.ap-headline span{white-space:nowrap}
+.ap-headline .ap-blue{color:var(--navy-600)}
+.ap-pill{width:180px;height:72px;border-radius:999px;object-fit:cover}
+
+.ap-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:96px;margin-top:58px}
+.ap-intro p{max-width:640px;font-size:18px;line-height:28px;color:var(--slate)}
+.ap-down{display:flex;align-items:center;gap:12px;flex:none;font-weight:600;line-height:20px}
+.ap-down span{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;transition:border-color .2s,transform .2s}
+.ap-down:hover span{border-color:var(--navy-700);transform:translateY(2px)}
+
+/* Photo mosaic: 440 · 544 · 440, bottoms aligned, the middle one 80px taller */
+.ap-mosaic{display:grid;grid-template-columns:440fr 544fr 440fr;align-items:end;gap:12px;margin-top:76px}
+.ap-side{width:100%;height:auto;aspect-ratio:440/360;object-fit:cover;border-radius:24px}
+.ap-feature{position:relative;aspect-ratio:544/440;border-radius:24px;overflow:hidden}
+.ap-feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ap-chip{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid #ffffff59;border-radius:999px;background:#0b1a3866;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);font-size:12px;font-weight:500;line-height:16px;color:#fff;white-space:nowrap}
+
+/* Our story (219:4433): content starts after the hidden 260px index + 96px gap */
+.ap-story{padding-block:120px;scroll-margin-top:24px}
+.ap-story-in{display:flex;flex-direction:column;gap:48px;margin-left:356px}
+.ap-story .ap-heading{max-width:none}
+.ap-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;font-size:18px;line-height:28px;color:var(--slate)}
+.ap-numbers{display:grid;grid-template-columns:repeat(3,1fr);padding-top:40px;border-top:1px solid var(--line)}
+.ap-numbers div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px}
+.ap-numbers div+div{padding-left:40px;border-left:1px solid var(--line)}
+.ap-numbers dd{font:400 clamp(40px,5.162vw,64px)/1.125 var(--display);color:var(--ink)}
+.ap-numbers dt{color:var(--slate)}
+
+/* Vision band (219:4470): photo under a navy gradient */
+.ap-vision{padding:140px 0;text-align:center;color:#fff;background:linear-gradient(162.77deg,#0b1a38e0,#113275eb),url(/images/about-page/vision-band.webp) center/cover}
+.ap-vision .label{color:#ffc947}
+.ap-vision blockquote{max-width:1248px;margin:24px auto 0;font:400 clamp(30px,5.162vw,64px)/1.125 var(--display)}
+
+/* Mission (219:4473): four pillars under a 2px navy rule */
+.ap-mission{display:flex;flex-direction:column;gap:48px;padding:96px 0 120px}
+.ap-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.ap-pillars li{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-top:24px;border-top:2px solid var(--navy-700)}
+.ap-tile{display:grid;place-items:center;width:48px;height:48px;border-radius:12px}
+.ap-pillars h3{font:400 24px/32px var(--display);color:var(--ink)}
+.ap-pillars p{color:var(--slate)}
+
+/* Values (219:4493): numbered rows, 32px padding, rule on top */
+.ap-values{padding-block:120px}
+.ap-values .ap-heading{margin-bottom:48px}
+.ap-value-list li{display:flex;align-items:center;gap:48px;padding:32px 0;border-top:1px solid var(--line)}
+.ap-num{flex:none;width:120px;font:400 64px/72px var(--display);color:#b3c5e6}
+.ap-value-list h3{flex:none;width:360px;font:400 40px/48px var(--display);color:var(--ink)}
+.ap-value-list p{flex:1;font-size:18px;line-height:28px;color:var(--slate)}
+
+/* Journey (219:4513): five milestones on one line, then a photo strip */
+.ap-journey{padding:120px 0;background:#f7f8fa}
+.ap-journey .wrap{display:flex;flex-direction:column;gap:64px}
+.ap-journey .label{color:#6f7a8c}
+.ap-timeline{position:relative;display:flex}
+.ap-timeline::before{content:"";position:absolute;left:0;right:0;top:62px;height:1px;background:var(--line)}
+.ap-timeline li{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-right:32px}
+.ap-year{font:400 32px/40px var(--display);color:var(--navy-700)}
+.ap-now .ap-year{color:#8f5d05}
+/* 22px dot including its 4px page-coloured ring, laid out as the 14px dot */
+.ap-dot{width:22px;height:22px;max-width:none;margin:-4px}
+.ap-timeline h3{font:400 20px/28px var(--display);color:var(--ink)}
+.ap-timeline h3+p{margin-top:6px;font-size:14px;line-height:20px;color:var(--slate)}
+.ap-photos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ap-photos img{width:100%;height:240px;object-fit:cover;border-radius:16px}
+
+/* Executive committee (219:4554): 4 × 347px portraits, 20px apart, rows 40px apart */
+.ap-committee{display:flex;flex-direction:column;gap:48px;padding-block:120px}
+.ap-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.ap-people{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 20px}
+.ap-portrait{width:100%;height:auto;aspect-ratio:347/400;margin-bottom:16px;border-radius:20px;object-fit:cover}
+.ap-initials{display:grid;place-items:center;background:linear-gradient(130.94deg,#eef2fa,#d9e2f3);font:400 64px/72px var(--display);color:#27488759}
+.ap-people h3{font:400 20px/28px var(--display);color:var(--ink)}
+.ap-people h3+p{margin-top:4px;font-size:14px;line-height:20px;color:var(--navy-600)}
+
+/* Reports (219:4606): four 340px document cards, the constitution in navy */
+.ap-reports{display:flex;flex-direction:column;gap:48px;padding-block:120px}
+.ap-note{width:420px;max-width:100%;color:var(--slate)}
+.ap-docs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ap-doc{display:flex;flex-direction:column;justify-content:space-between;height:340px;padding:27px;border:1px solid var(--line);border-radius:24px;background:#fff;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.ap-doc:hover{transform:translateY(-4px);box-shadow:0 18px 40px #141a241a}
+.ap-doc-dark{padding:28px;border:0;background:linear-gradient(135.46deg,var(--navy-700),var(--navy-900));color:#fff}
+.ap-doc-dark .ap-tag{background:#ffffff1f;color:#ffc947}
+.ap-doc-top{display:flex;align-items:center;justify-content:space-between}
+.ap-doc-big{font:400 64px/72px var(--display)}
+.ap-doc-name{display:flex;flex-direction:column;gap:4px}
+.ap-doc-name b{font:400 20px/28px var(--display)}
+.ap-doc-name small{font-size:12px;font-weight:500;line-height:16px;color:#6f7a8c}
+.ap-doc-dark small{color:#fff;opacity:.6}
+
+/* Closing CTA (219:4650): the hero glow, washed out with 70% white */
+.ap-join{padding:120px 0 140px;text-align:center;background:linear-gradient(#ffffffb3,#ffffffb3),url(/images/about-page/aurora.webp) center/cover}
+.ap-join .label{color:var(--navy-600)}
+.ap-join h2{max-width:1100px;margin:24px auto 0;font:400 clamp(34px,5.162vw,64px)/1.125 var(--display);color:var(--ink)}
+.ap-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:24px}
+/* 24px mark + 12px padding = 48px like Figma (.btn's transparent border would add 2px) */
+.ap-actions .btn-navy{padding-block:11px}
+.ap-actions .btn-navy img{width:23.7141px;height:24px}
+
+@media(max-width:1240px){
+  /* Below the design width the headline flows as ordinary text (pill sized in em),
+     so lines fill up instead of breaking phrase by phrase */
+  .ap-headline{display:block}
+  .ap-headline span{white-space:normal}
+  .ap-pill{display:inline-block;width:2.375em;height:.95em;margin-inline:.05em;vertical-align:-.14em}
+  .ap-story-in{margin-left:0}
+  .ap-pillars{grid-template-columns:repeat(2,1fr);gap:40px 24px}
+  .ap-value-list li{gap:32px}
+  .ap-num{width:96px}
+  .ap-value-list h3{width:280px}
+  .ap-timeline li{padding-right:20px}
+}
+@media(max-width:1024px){
+  .ap-hero{padding-top:150px}
+  .ap-intro{flex-direction:column;align-items:flex-start;gap:24px;margin-top:40px}
+  .ap-mosaic{margin-top:48px}
+  .ap-vision{padding:100px 0}
+  .ap-value-list li{display:grid;grid-template-columns:96px 1fr;align-items:baseline;gap:8px 24px}
+  .ap-value-list h3{width:auto}
+  .ap-value-list p{grid-column:2}
+  /* Timeline turns vertical: line down the left, dots on it */
+  .ap-timeline{flex-direction:column;gap:32px;padding-left:36px}
+  .ap-timeline::before{left:10px;right:auto;top:20px;bottom:20px;width:1px;height:auto}
+  .ap-timeline li{padding-right:0;gap:8px}
+  .ap-dot{position:absolute;left:-36px;top:9px;margin:0}
+  .ap-photos{grid-template-columns:1fr 1fr}
+  .ap-photos img{height:auto;aspect-ratio:353/240}
+  .ap-people{grid-template-columns:repeat(3,1fr)}
+  .ap-head-row{flex-wrap:wrap}
+  .ap-docs{grid-template-columns:1fr 1fr}
+  .ap-doc{height:300px}
+}
+@media(max-width:640px){
+  .ap-hero{padding:120px 0 64px}
+  .ap-headline{margin-top:24px}
+  .ap-intro p{font-size:16px;line-height:26px}
+  .ap-mosaic{grid-template-columns:1fr 1fr;gap:8px;margin-top:40px}
+  .ap-feature{grid-column:1/-1;order:-1}
+  .ap-side,.ap-feature{border-radius:16px}
+  .ap-chip{left:12px;bottom:12px}
+  .ap-story,.ap-values,.ap-committee,.ap-reports{padding-block:80px}
+  .ap-story-in{gap:32px}
+  .ap-cols{grid-template-columns:1fr;gap:16px;font-size:16px;line-height:26px}
+  .ap-numbers{padding-top:24px}
+  .ap-numbers div+div{padding-left:14px}
+  .ap-numbers dd{font-size:32px;line-height:40px}
+  .ap-numbers dt{font-size:14px;line-height:20px}
+  .ap-vision{padding:80px 0}
+  .ap-mission{gap:32px;padding:64px 0 80px}
+  .ap-pillars{grid-template-columns:1fr;gap:32px}
+  .ap-values .ap-heading{margin-bottom:24px}
+  .ap-value-list li{grid-template-columns:56px 1fr;padding:24px 0;gap:4px 16px}
+  .ap-num{width:auto;font-size:36px;line-height:44px}
+  .ap-value-list h3{font-size:28px;line-height:36px}
+  .ap-value-list p{font-size:16px;line-height:26px}
+  .ap-journey{padding:80px 0}
+  .ap-journey .wrap{gap:40px}
+  .ap-photos{gap:8px}
+  .ap-photos img{border-radius:12px}
+  .ap-committee{gap:32px}
+  .ap-people{grid-template-columns:1fr 1fr;gap:28px 12px}
+  .ap-portrait{margin-bottom:12px;border-radius:16px}
+  .ap-initials{font-size:44px}
+  .ap-people h3{font-size:18px;line-height:26px}
+  .ap-people h3+p{font-size:13px;line-height:18px}
+  .ap-reports{gap:32px}
+  .ap-docs{grid-template-columns:1fr;gap:12px}
+  .ap-doc{height:auto;min-height:220px;gap:24px}
+  .ap-doc-big{font-size:48px;line-height:56px}
+  .ap-join{padding:80px 0}
+  .ap-actions .btn{flex:1 1 100%}
+}

@@ -1,6 +1,6 @@
 @php
     $columns = [
-        'About' => ['Who we are' => '#', 'Vision & mission' => '#', 'Executive committee' => '#', 'Constitution' => '#', 'Annual reports' => '#'],
+        'About' => ['Who we are' => route('about').'#story', 'Vision & mission' => route('about').'#vision', 'Executive committee' => route('about').'#leadership', 'Constitution' => route('about').'#reports', 'Annual reports' => route('about').'#reports'],
         'Programmes' => ['Brotherhood & communication' => route('programmes'), 'Education & development' => route('programmes'), 'Welfare & national development' => route('programmes'), 'Blood donation network' => route('home').'#blood', 'Scholarships' => '#'],
         'Get involved' => ['Become a member' => route('membership'), 'Volunteer' => '#', 'Donate' => '#', 'Partner with us' => '#'],
         'Resources' => ['Notices' => '#', 'Events' => route('events'), 'Gallery' => route('home').'#gallery', 'News & press' => '#', 'FAQ' => '#'],
