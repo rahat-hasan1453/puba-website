@@ -1,0 +1,68 @@
+/*
+ * About section, built from Figma: PUBA-Website › Homepage v1 › Frame 112 (218:3852).
+ * Stats row → intro + statement → Vision / Mission → four quick links.
+ */
+.about{position:relative;padding:261px 0 97px}
+
+/* Stats: three equal columns, number over label */
+.stats{display:grid;grid-template-columns:repeat(3,1fr)}
+.stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:16px}
+.stats dd{font:400 48px/56px var(--display);color:var(--ink-2)}
+.stats dt{color:var(--slate)}
+
+/* Intro (511.5px) and statement (812px), 124px apart */
+.about-row{display:grid;grid-template-columns:511.5fr 812fr;gap:124px;margin-top:40px}
+.about-intro{display:flex;flex-direction:column;gap:25px}
+.about-intro .eyebrow{margin:0}
+.about-intro h2{font:400 48px/56px var(--display);color:var(--ink)}
+.about-brand{display:flex;flex-direction:column;gap:16px}
+.about-brand hr{width:100%;max-width:508.5px;height:1px;border:0;background:url(/images/about/divider.svg) 0 0/100% 100% no-repeat}
+.about-brand div{display:flex;align-items:center;gap:20px;max-width:471px;font-size:14px;line-height:20px;color:var(--slate)}
+.about-brand img{flex:none;width:55.332px;height:56px}
+
+.about-main{display:flex;flex-direction:column;gap:40px}
+.statement{font:400 clamp(28px,2.315vw,40px)/1.2 var(--display);color:var(--slate);text-indent:5.5em}
+
+/* Vision and Mission cards */
+.vm{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.vm>div{display:flex;flex-direction:column;gap:2px;padding:16px;border-radius:12px}
+.vm h3{font-size:16px;font-weight:600;line-height:20px}
+.vm p,.vm li{font-style:italic;line-height:24px}
+.vision{background:#0b1634;color:#fff}
+.vision h3{color:var(--amber)}
+.mission{background:#f2f2f2;color:var(--grey)}
+.mission h3{color:#b91c1c}
+.mission ul{list-style:disc;padding-left:24px}
+
+/* Quick links: 4 × 200px cards */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:80px}
+.quick a{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:200px;padding:16px;border-radius:12px;background:#f2f2f2;transition:transform .25s,background-color .25s,box-shadow .25s}
+.quick a:hover{transform:translateY(-4px);background:#ececee;box-shadow:0 14px 30px #141a2414}
+.quick .top-row{display:flex;align-items:flex-start;justify-content:space-between}
+/* Blurred colour glow: the 40.857 × 45.039 vector, drawn with its blur margin (84.26 × 88.44) */
+.quick .glow{position:absolute;left:calc(var(--gx) - 21.7px);top:calc(var(--gy) - 21.7px);width:84.2569px;height:88.4398px;max-width:none;pointer-events:none}
+.quick .pic{position:relative;flex:none;width:var(--pw,80px);height:80px;overflow:hidden}
+.quick .pic img{position:absolute;left:var(--il);top:var(--it);width:var(--iw);height:var(--ih);max-width:none}
+.quick .pic.flip{transform:scaleX(-1)}
+.quick .arrow{width:24px;height:24px;transform:rotate(180deg);transition:transform .25s}
+.quick a:hover .arrow{transform:rotate(180deg) translate(-2px,2px)}
+.quick .txt{display:flex;flex-direction:column;gap:2px;line-height:20px}
+.quick b{font-weight:600;color:var(--ink-2)}
+.quick .txt span{font-size:14px;color:var(--grey)}
+
+@media(max-width:1240px){
+  .about-row{grid-template-columns:1fr 1.4fr;gap:56px}
+}
+@media(max-width:1024px){
+  .about-row{grid-template-columns:1fr}
+  .statement{text-indent:0}
+  .quick{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .about{padding:88px 0 64px}
+  .stats div{gap:4px}
+  .stats{gap:12px}.stats dd{font-size:30px;line-height:38px}.stats dt{font-size:14px}
+  .about-intro h2{font-size:36px;line-height:44px}
+  .vm{grid-template-columns:1fr}
+  .quick{gap:12px;margin-top:48px}.quick a{height:auto;min-height:190px;gap:16px;padding:14px}
+}

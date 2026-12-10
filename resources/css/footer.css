@@ -1,0 +1,78 @@
+/*
+ * Footer, built from Figma: PUBA-Website › Homepage v1 › Footer (218:4188), 1728 × 852.
+ * Brand · five link columns · contact on one row (when there is room), then the
+ * watermark logo, cut off by the bottom bar.
+ */
+.footer{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#113275,#000)}
+.footer .wrap{container-type:inline-size}
+
+/* Top row: three blocks, spread apart (Figma "Top", 103px from the top) */
+.foot-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;min-height:334px;padding-top:103px;font-size:14px;line-height:20px;color:#ffffff99}
+
+/* Brand: logo 129.436 × 131, then the 260px blurb 20px below it */
+.f-brand{flex:0 0 260px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.f-brand img{width:129.436px;height:131px;max-width:none}
+
+/* Links: five columns, 56px apart; heading 24px above the items, items 14px apart */
+.cols{display:flex;gap:56px}
+.cols h3{margin-bottom:24px;font-size:16px;font-weight:600;line-height:20px;color:#fff}
+.cols ul{display:flex;flex-direction:column;gap:14px}
+.cols a{display:inline-block;margin:-7px 0;padding:7px 0;white-space:nowrap;transition:color .2s}
+.cols a:hover,.f-contact a:hover,.legal a:hover{color:#fff}
+
+/* Contact: button, address and social links, right-aligned, 24px apart */
+.f-contact{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:24px;text-align:right}
+.f-contact .btn{min-height:48px;padding:14px 28px;border-radius:8px;font-size:16px;color:#0b1a38}
+.f-contact address{font-style:normal;white-space:nowrap}
+.social{display:flex;gap:12px}
+.social a{display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:#ffffff1a;transition:background-color .2s}
+.social a:hover{background:#ffffff40}
+.social img{width:18px;height:18px}
+
+/*
+ * Watermark (Figma frame 218:4264, 1124.97 × 222.77): the icon, then two lines of
+ * lettering. It sits 131px in from the content edge, and the bottom bar cuts it
+ * off 190px down. Everything is in percentages so it scales with the page.
+ */
+.mark{position:relative;margin-top:163.47px;aspect-ratio:1448/190;overflow:hidden;pointer-events:none}
+.mark-in{position:absolute;left:9.047%;top:0;width:77.692%;aspect-ratio:1124.97/222.77}
+.mark-in img{position:absolute;height:auto;max-width:none}
+.mark-icon{left:0;top:-1.145%;width:20.013%}
+.mark-l1{left:25.368%;top:11.824%;width:65.832%}
+.mark-l2{left:25.371%;top:55.007%;width:74.632%}
+
+/* Bottom bar: 165px, with the divider line and its shade along the top edge */
+.bottom{position:relative;background:#050e20}
+.legal{position:relative;left:13px;width:min(1448px,100% - var(--gutter));min-height:165px;margin-inline:auto;padding:40.5px 0 24px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;font-size:12px;font-weight:500;line-height:16px;color:#ffffff73}
+.legal .rule{position:absolute;left:calc(-1px - .52%);bottom:calc(100% - 1px);width:calc(100% + 1.04%);height:245.6px;max-width:none;pointer-events:none}
+.legal .shade{position:absolute;left:0;top:0;width:100%;height:17px;max-width:none;object-fit:cover;pointer-events:none}
+.legal p{max-width:760px}
+.legal nav{display:flex;gap:32px;margin-top:8px;color:#ffffff99}
+.legal a{position:relative;white-space:nowrap;transition:color .2s}
+.legal a::after{content:"";position:absolute;inset:-12px -6px}
+
+/* Not enough room for one row (Figma needs 1377px): links move under brand and contact */
+@container (max-width:1376px){
+  .foot-top{flex-wrap:wrap;gap:48px 24px;min-height:0}
+  .cols{order:3;flex:0 0 100%;justify-content:space-between;gap:24px}
+  .mark{margin-top:80px}
+}
+/* The divider's long upward shadow only lines up with the full-width layout */
+@media(max-width:1643px){
+  .legal .rule{display:none}
+  .legal::before{content:"";position:absolute;left:-1px;right:1px;top:-.5px;height:1px;background:#545f74}
+}
+@media(max-width:1024px){
+  .cols{flex-wrap:wrap;justify-content:flex-start;gap:36px 48px}
+  .legal{left:0}.legal::before{left:0;right:0}
+}
+@media(max-width:640px){
+  .foot-top{padding-top:64px}
+  .f-brand{flex-basis:100%}
+  .f-contact{align-items:flex-start;text-align:left}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:36px 20px}
+  .cols a{white-space:normal}
+  .mark{margin-top:56px;aspect-ratio:1124.97/190}
+  .mark-in{left:0;width:100%}
+  .legal{flex-direction:column;padding:28px 0 40px}
+}

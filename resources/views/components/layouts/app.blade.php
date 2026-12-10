@@ -1,0 +1,26 @@
+@props(['title' => null, 'description' => null, 'home' => false])
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ $title ? $title.' | ' : '' }}PUBA{{ $title ? '' : ' | Private University Brothers Association' }}</title>
+    <meta name="description" content="{{ $description ?? 'A community built on mutual respect, trust, brotherhood and cooperation, connecting graduates of every private university in Bangladesh.' }}">
+
+    @fonts
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('head')
+</head>
+<body @class(['inner-page' => ! $home])>
+    <a class="skip" href="#main">Skip to content</a>
+    @include('partials.icons')
+    @include('partials.header')
+
+    <main id="main">
+        {{ $slot }}
+    </main>
+
+    @include('partials.footer')
+    @stack('scripts')
+</body>
+</html>
