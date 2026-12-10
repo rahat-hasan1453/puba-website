@@ -17,6 +17,9 @@ class AboutPageTest extends TestCase
             ->assertSee('What we stand for')
             ->assertSee('From a circle of friends to a nationwide network')
             ->assertSee('The 2025–27 executive committee')
+            ->assertSeeInOrder(['Mehedi Hasan', 'President', 'BBA, MBA, Stamford University'])
+            ->assertSeeInOrder(['Hasan Md. Yousuf', 'General Secretary', 'BSc in Textile Engineering, AUST', 'MBA, MIU'])
+            ->assertSeeInOrder(['Abduj Zawad', 'Organising Secretary', 'BSc in CSE, AIUB'])
             ->assertSee('Governance, in the open')
             ->assertSee('Are you?', false);
     }

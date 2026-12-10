@@ -1,16 +1,20 @@
 {{--
   Executive committee: Figma About › Executive committee (219:4554).
-  Names other than the President are still "Name Surname" in Figma; members without a
-  photo get the initials placeholder.
+  Names, roles and education of the three members with photos match the homepage
+  committee section (home/committee.blade.php). The other roles are still
+  "Name Surname" in Figma, so they keep the initials placeholder until we have them.
 --}}
 @php
     $committee = [
-        ['name' => 'Mehedi Hasan', 'role' => 'President', 'photo' => 'portrait-1.webp'],
-        ['name' => 'Name Surname', 'role' => 'Vice President', 'photo' => 'portrait-2.webp'],
-        ['name' => 'Name Surname', 'role' => 'General Secretary', 'photo' => 'portrait-3.webp'],
+        ['name' => 'Mehedi Hasan', 'role' => 'President', 'photo' => 'portrait-1.webp',
+         'education' => ['BBA, MBA, Stamford University']],
+        ['name' => 'Hasan Md. Yousuf', 'role' => 'General Secretary', 'photo' => 'portrait-2.webp',
+         'education' => ['BSc in Textile Engineering, AUST', 'MBA, MIU']],
+        ['name' => 'Abduj Zawad', 'role' => 'Organising Secretary', 'photo' => 'portrait-3.webp',
+         'education' => ['BSc in CSE, AIUB']],
+        ['name' => 'Name Surname', 'role' => 'Vice President'],
         ['name' => 'Name Surname', 'role' => 'Joint Secretary'],
         ['name' => 'Name Surname', 'role' => 'Treasurer'],
-        ['name' => 'Name Surname', 'role' => 'Organising Secretary'],
         ['name' => 'Name Surname', 'role' => 'Welfare Secretary'],
         ['name' => 'Name Surname', 'role' => 'Education Secretary'],
     ];
@@ -35,7 +39,14 @@
           <div class="ap-portrait ap-initials" aria-hidden="true">{{ $initials($p['name']) }}</div>
         @endisset
         <h3>{{ $p['name'] }}</h3>
-        <p>{{ $p['role'] }}</p>
+        <p class="ap-role">{{ $p['role'] }}</p>
+        @isset($p['education'])
+          <p class="ap-edu">
+            @foreach ($p['education'] as $line)
+              {{ $line }}@unless ($loop->last)<br>@endunless
+            @endforeach
+          </p>
+        @endisset
       </li>
     @endforeach
   </ul>
