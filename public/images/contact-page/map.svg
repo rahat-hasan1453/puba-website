@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1448" height="600" viewBox="0 0 1448 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Map illustration" clip-path="url(#clip0_0_52)">
+<path id="Vector" d="M-20 470C220 420 360 520 600 460C840 400 980 330 1180 380C1380 430 1420 470 1480 430" stroke-width="56" stroke-linecap="round" stroke="#CFDCF2"/>
+<path id="Vector_2" d="M1176 60H1004C990.745 60 980 70.7452 980 84V186C980 199.255 990.745 210 1004 210H1176C1189.25 210 1200 199.255 1200 186V84C1200 70.7452 1189.25 60 1176 60Z" fill="#DCEFE3"/>
+<path id="Vector_3" d="M260 90H140C128.954 90 120 98.9543 120 110V180C120 191.046 128.954 200 140 200H260C271.046 200 280 191.046 280 180V110C280 98.9543 271.046 90 260 90Z" fill="#DCEFE3"/>
+<g id="Group">
+<path id="Vector_4" d="M0 250H1448" stroke-width="22" stroke-linecap="round" stroke="white"/>
+<path id="Vector_5" d="M0 120L1448 40" stroke-width="12" stroke-linecap="round" stroke="white"/>
+<path id="Vector_6" d="M420 0L540 600" stroke-width="22" stroke-linecap="round" stroke="white"/>
+<path id="Vector_7" d="M860 0L820 600" stroke-width="14" stroke-linecap="round" stroke="white"/>
+<path id="Vector_8" d="M1240 0L1300 600" stroke-width="12" stroke-linecap="round" stroke="white"/>
+<path id="Vector_9" d="M0 360L700 330L1448 300" stroke-width="10" stroke-linecap="round" stroke="white"/>
+<path id="Vector_10" d="M200 0L260 600" stroke-width="8" stroke-linecap="round" stroke="white"/>
+<path id="Vector_11" d="M640 0L680 330" stroke-width="8" stroke-linecap="round" stroke="white"/>
+<path id="Vector_12" d="M1040 250L1100 600" stroke-width="8" stroke-linecap="round" stroke="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_52">
+<rect width="1448" height="600" fill="white"/>
+</clipPath>
+</defs>
+</svg>

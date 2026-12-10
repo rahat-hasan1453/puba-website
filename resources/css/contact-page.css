@@ -1,0 +1,191 @@
+/*
+ * Contact page, built from Figma: PUBA-Website › Contact v3 (219:4936), 1728px frame.
+ * Everything is scoped under .contact-page and prefixed cp- so it can't collide with
+ * the homepage classes in site.css. Content width comes from .wrap (1448px at 1728).
+ */
+:where(.contact-page ol){list-style:none;padding:0}
+.contact-page address{font-style:normal}
+/* Eyebrows use the shared script .eyebrow (Kaushan Script 13/16, capitalised); spacing comes from each stack's gap */
+.contact-page .eyebrow{margin:0;color:#8f5d05}
+
+/* Section heading: eyebrow over an H1-size (48/56) title */
+.cp-heading{display:flex;flex-direction:column;gap:12px}
+.cp-h2{font:400 clamp(34px,3.871vw,48px)/1.1667 var(--display);color:var(--ink)}
+
+/* ── Intro + form (219:4938) ── */
+.cp-intro{padding:48px 0 120px;background:#f7f8fa}
+.cp-intro>.wrap{display:flex;flex-direction:column;gap:48px}
+
+.cp-crumbs ol{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;line-height:16px;color:#6f7a8c}
+.cp-crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cp-crumbs [aria-current]{color:var(--ink)}
+
+.cp-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px}
+.cp-title{display:flex;flex-direction:column;gap:16px;max-width:835px}
+.cp-title h1{font:400 clamp(44px,3.704vw,64px)/1.125 var(--display);color:var(--ink)}
+.cp-title p{font-size:18px;line-height:28px;color:var(--slate)}
+
+/* Blood hotline pill: red/50, calls the hotline */
+.cp-hotline{display:flex;align-items:center;gap:12px;flex:none;padding:12px 16px;border-radius:12px;background:#fdecec;transition:background-color .2s}
+.cp-hotline:hover{background:#fadcdc}
+.cp-hotline>span{display:flex;flex-direction:column;gap:4px;line-height:20px}
+.cp-hotline-q{font-size:14px;color:var(--ink)}
+.cp-hotline-n{font-weight:600;color:#8e1414}
+
+/* Form card 880 · photo 544, 24px apart; the photo is at least 848 tall and grows with the form */
+.cp-row{display:grid;grid-template-columns:880fr 544fr;align-items:start;gap:24px}
+
+.cp-card{display:flex;flex-direction:column;gap:32px;padding:48px;border-radius:24px;background:#fff;scroll-margin-top:24px}
+.cp-card-head{display:flex;flex-direction:column;gap:8px}
+.cp-card-head h2{font:400 24px/32px var(--display);color:var(--ink)}
+.cp-card-head p{font-size:14px;line-height:20px;color:#6f7a8c}
+
+/* Sent / not sent banners (not in Figma; built from the form's own colours) */
+.cp-notice{display:flex;align-items:flex-start;gap:12px;margin-bottom:-4px;padding:12px 16px;border-radius:12px;font-size:14px;line-height:20px}
+.cp-notice>img{margin-top:2px}
+.cp-sent{background:#eef2fa;color:var(--navy-700)}
+.cp-sent-icon{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:var(--navy-700)}
+.cp-failed{background:#fdecec;color:#8e1414}
+
+.cp-form{display:flex;flex-direction:column;gap:32px}
+.cp-fields{display:flex;flex-direction:column;gap:28px}
+.cp-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cp-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cp-label{display:flex;gap:4px;font-size:14px;line-height:20px;color:var(--ink)}
+.cp-req{color:#b91c1c}
+
+/* Field v3: 48px box (textarea 128), 1px border, 8px radius; focus = 3px amber ring, error = 1.5px red */
+.cp-control{display:block;width:100%;height:48px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:#fff;font:400 16px/24px var(--body);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.cp-control::placeholder{color:#6f7a8c;opacity:1}
+.cp-control:hover{border-color:#c4cad5}
+.cp-control:focus{outline:none;border-color:transparent;box-shadow:0 0 0 3px #e09a06}
+textarea.cp-control{height:128px;min-height:128px;padding:12px 16px;resize:vertical}
+.cp-select{position:relative}
+.cp-select select{padding-right:48px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.cp-select select:has(option[value=""]:checked){color:#6f7a8c}
+.cp-select img{position:absolute;right:16px;top:14px;pointer-events:none}
+.cp-invalid .cp-control,.cp-invalid .cp-control:hover{border-color:#b91c1c;box-shadow:inset 0 0 0 .5px #b91c1c}
+.cp-invalid .cp-control:focus{border-color:#b91c1c;box-shadow:inset 0 0 0 .5px #b91c1c,0 0 0 3px #e09a06}
+
+.cp-help{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500;line-height:16px;color:#6f7a8c}
+.cp-error{color:#8e1414}
+.cp-error img{flex:none}
+
+/* Topic chips (Chip v3): radio buttons dressed as 44px pills; selected = navy/700 */
+.cp-topic legend{float:left;width:100%;margin-bottom:12px;padding:0}
+.cp-chips{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.cp-topic .cp-error{margin-top:8px}
+.cp-chip{position:relative}
+.cp-chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cp-chip span{display:flex;align-items:center;height:44px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;line-height:20px;color:var(--slate);white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.cp-chip:hover span{border-color:var(--navy-700)}
+.cp-chip input:checked+span{border-color:var(--navy-700);background:var(--navy-700);color:#fff}
+.cp-chip input:focus-visible+span{outline:3px solid #3b82f6;outline-offset:2px}
+.cp-topic.cp-invalid .cp-chip span{border-color:#b91c1c}
+
+/* Consent: 20px navy checkbox with a white tick */
+.cp-consent-row{display:flex;flex-direction:column;gap:8px}
+.cp-consent{display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:20px;color:var(--slate)}
+.cp-consent label{cursor:pointer}
+.cp-consent a{text-decoration:underline;text-underline-offset:3px}
+.cp-consent a:hover{color:var(--navy-700)}
+.cp-check{position:relative;flex:none;width:20px;height:20px}
+.cp-check input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cp-check span{display:grid;place-items:center;width:20px;height:20px;border:1.5px solid #c4cad5;border-radius:6px;background:#fff;pointer-events:none;transition:background-color .15s,border-color .15s}
+.cp-check img{opacity:0}
+.cp-check input:checked+span{border-color:var(--navy-700);background:var(--navy-700)}
+.cp-check input:checked+span img{opacity:1}
+.cp-check input:focus-visible+span{outline:3px solid #3b82f6;outline-offset:2px}
+.cp-consent-row.cp-invalid .cp-check span{border-color:#b91c1c}
+
+/* Button v3: the shared .btn-navy, with this button's gradient angle */
+.contact-page .cp-send{width:100%;background:linear-gradient(162.96deg,var(--navy-700) 23%,var(--blue) 99.73%)}
+
+/* Photo: 544×848, 24px radius, glass chip 20px in from the bottom-left */
+.cp-photo{position:relative;display:flex;align-items:flex-end;align-self:stretch;min-height:848px;padding:20px;border-radius:24px;overflow:hidden;background:#dde1e8}
+.cp-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cp-glass{position:relative;display:flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid #ffffff59;border-radius:999px;background:#0b1a3866;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);font-size:12px;font-weight:500;line-height:16px;color:#fff;white-space:nowrap}
+
+/* ── The PUBA secretariat (219:4985) ── */
+.cp-find{padding:120px 0}
+.cp-find>.wrap{display:flex;flex-direction:column;gap:40px}
+.cp-find-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 48px}
+.cp-find-head>p{max-width:420px;color:var(--slate)}
+
+.cp-map{position:relative;height:600px;border-radius:32px;background:#eaf0f9;overflow:hidden;isolation:isolate}
+.cp-map-art{position:absolute;inset:0;overflow:hidden}
+/* The illustration keeps its 1448×600 size; on narrower maps it slides left so the pin and its label stay in view */
+.cp-map-stage{position:absolute;top:0;left:min(0px,calc(100% - 1090px));width:1448px;height:600px}
+.cp-map-stage>img{position:absolute;max-width:none}
+.cp-map-img{left:0;top:0}
+.cp-pulse{left:820px;top:190px;animation:cp-pulse 2.4s ease-in-out infinite}
+@keyframes cp-pulse{50%{transform:scale(1.12);opacity:.6}}
+.cp-pin{position:absolute;left:852px;top:222px;display:grid;place-items:center;width:56px;height:56px;border:4px solid #fff;border-radius:50%;background:linear-gradient(135deg,var(--navy-700),var(--blue))}
+.cp-pin-label{position:absolute;left:920px;top:234px;padding:8px 14px;border-radius:999px;background:#fff;font-size:14px;line-height:20px;color:var(--ink);white-space:nowrap}
+
+/* Secretariat card: frosted glass, 440 wide, 48px in from the map's corner */
+.cp-office{position:absolute;left:48px;top:48px;display:flex;flex-direction:column;gap:20px;width:440px;padding:32px;border:1px solid #ffffffe6;border-radius:24px;background:#ffffffc7;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 24px 24px #0f1a381f}
+.cp-office h3{font:400 32px/40px var(--display);color:var(--ink)}
+.cp-office ul{display:flex;flex-direction:column;gap:20px}
+.cp-office li{display:flex;align-items:flex-start;gap:14px}
+.cp-office li>:last-child{display:flex;flex-direction:column;gap:2px;min-width:0;color:var(--ink)}
+.cp-office small{font-size:12px;font-weight:500;line-height:16px;color:#6f7a8c}
+.cp-office li a:hover{text-decoration:underline;text-underline-offset:3px}
+.cp-tile-sm{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:#eef2fa}
+.cp-actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}
+.contact-page .cp-directions{border:0;background:linear-gradient(128.3deg,var(--navy-700) 23%,var(--blue) 99.73%)}
+.contact-page .cp-btn-line{min-height:46px;padding:12px 24px;border-color:var(--navy-700);background:#fff;color:var(--navy-700)}
+.contact-page .cp-btn-line:hover{background:#eef2fa}
+
+/* ── Quick answers (219:5041) ── */
+.cp-quick{padding:120px 0}
+.cp-quick>.wrap{display:flex;flex-direction:column;gap:48px}
+.cp-quick .cp-heading{gap:16px;max-width:720px}
+.cp-answers{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cp-answer{display:flex;flex-direction:column;gap:24px;height:100%;min-height:206px;padding:32px;border-radius:24px;background:#eef0f4;transition:background-color .2s}
+.cp-answer:hover{background:#e6e9ef}
+.cp-answer-top{display:flex;flex-direction:column;gap:16px}
+.cp-tile{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#fff}
+.cp-answer h3{font:400 20px/28px var(--display);color:var(--ink)}
+/* Links sit on the card's bottom edge, so they line up when a question runs to two lines */
+.cp-more{display:flex;align-items:center;gap:8px;margin-top:auto;font-weight:600;line-height:20px;color:var(--navy-600)}
+.cp-urgent .cp-more{color:#8e1414}
+.cp-more img{transition:transform .2s}
+.cp-answer:hover .cp-more{text-decoration:underline;text-underline-offset:4px}
+.cp-answer:hover .cp-more img{transform:translateX(4px)}
+
+/* ── Responsive ── */
+@media(max-width:1240px){
+  .cp-answers{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:1180px){
+  .cp-row{grid-template-columns:1fr}
+  .cp-photo{min-height:0;aspect-ratio:16/10}
+}
+@media(max-width:1024px){
+  .cp-intro{padding-bottom:96px}
+  .cp-find,.cp-quick{padding:96px 0}
+  .cp-top,.cp-find-head{flex-direction:column;align-items:flex-start}
+  /* The card leaves the map and sits under a shorter, pin-centred crop of it */
+  .cp-map{display:flex;flex-direction:column;height:auto}
+  .cp-map-art{position:relative;inset:auto;height:340px}
+  .cp-map-stage{left:calc(50% - 958px);top:calc(50% - 250px)}
+  .cp-office{position:relative;inset:auto;width:auto;margin:-64px 16px 16px}
+}
+@media(max-width:640px){
+  .cp-intro{padding:32px 0 80px}
+  .cp-intro>.wrap{gap:32px}
+  .cp-find,.cp-quick{padding:80px 0}
+  .cp-title p{font-size:16px;line-height:26px}
+  .cp-hotline{align-self:stretch}
+  .cp-card{gap:28px;padding:28px 20px;border-radius:20px}
+  .cp-pair{grid-template-columns:1fr}
+  .cp-photo{aspect-ratio:4/3;border-radius:20px}
+  .cp-map{border-radius:24px}
+  .cp-map-art{height:280px}
+  .cp-office{width:auto;padding:24px 20px;margin:-48px 12px 12px;border-radius:20px}
+  .cp-office h3{font-size:28px;line-height:36px}
+  .cp-actions .btn{flex:1 1 auto}
+  .cp-answers{grid-template-columns:1fr}
+  .cp-answer{min-height:0;padding:28px 24px}
+}
