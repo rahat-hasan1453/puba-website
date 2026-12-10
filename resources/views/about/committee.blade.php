@@ -20,7 +20,7 @@
 <section class="wrap ap-committee" id="leadership" aria-labelledby="leadership-title">
   <div class="ap-head-row">
     <div class="ap-heading ap-tight">
-      <p class="label">04 — Leadership</p>
+      <p class="eyebrow">Leadership</p>
       <h2 id="leadership-title">The 2025–27 executive committee</h2>
     </div>
     <a class="btn ap-btn-line" href="#">View full committee</a>

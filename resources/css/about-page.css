@@ -5,7 +5,8 @@
  * Content width comes from .wrap (1448px at 1728).
  */
 :where(.about-page ol){list-style:none;padding:0}
-.about-page .label{color:#8f5d05}
+/* Eyebrows use the shared script .eyebrow (Kaushan Script 13/16, capitalised); spacing comes from each stack's gap */
+.about-page .eyebrow{margin:0;color:#8f5d05}
 
 /* Section headings: eyebrow over an H1 (48/56) or H2 (40/48) */
 .ap-heading{display:flex;flex-direction:column;gap:16px;max-width:720px}
@@ -28,6 +29,8 @@
 
 .ap-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:12px;font-weight:500;line-height:16px;color:#6f7a8c}
 .ap-kicker p span{margin-inline:.3em}
+/* The "About PUBA" tag carries the script eyebrow, in navy */
+.ap-kicker .eyebrow{font:400 13px/16px var(--script);color:var(--navy-700)}
 
 .ap-headline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:30px;font:400 clamp(36px,5.162vw,64px)/1.125 var(--display);color:var(--ink)}
 .ap-headline span{white-space:nowrap}
@@ -60,7 +63,7 @@
 
 /* Vision band (219:4470): photo under a navy gradient */
 .ap-vision{padding:140px 0;text-align:center;color:#fff;background:linear-gradient(162.77deg,#0b1a38e0,#113275eb),url(/images/about-page/vision-band.webp) center/cover}
-.ap-vision .label{color:#ffc947}
+.ap-vision .eyebrow{color:#ffc947}
 .ap-vision blockquote{max-width:1248px;margin:24px auto 0;font:400 clamp(30px,5.162vw,64px)/1.125 var(--display)}
 
 /* Mission (219:4473): four pillars under a 2px navy rule */
@@ -82,7 +85,7 @@
 /* Journey (219:4513): five milestones on one line, then a photo strip */
 .ap-journey{padding:120px 0;background:#f7f8fa}
 .ap-journey .wrap{display:flex;flex-direction:column;gap:64px}
-.ap-journey .label{color:#6f7a8c}
+.ap-journey .eyebrow{color:#6f7a8c}
 .ap-timeline{position:relative;display:flex}
 .ap-timeline::before{content:"";position:absolute;left:0;right:0;top:62px;height:1px;background:var(--line)}
 .ap-timeline li{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-right:32px}
@@ -121,7 +124,7 @@
 
 /* Closing CTA (219:4650): the hero glow, washed out with 70% white */
 .ap-join{padding:120px 0 140px;text-align:center;background:linear-gradient(#ffffffb3,#ffffffb3),url(/images/about-page/aurora.webp) center/cover}
-.ap-join .label{color:var(--navy-600)}
+.ap-join .eyebrow{color:var(--navy-600)}
 .ap-join h2{max-width:1100px;margin:24px auto 0;font:400 clamp(34px,5.162vw,64px)/1.125 var(--display);color:var(--ink)}
 .ap-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:24px}
 /* 24px mark + 12px padding = 48px like Figma (.btn's transparent border would add 2px) */

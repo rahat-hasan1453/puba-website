@@ -14,7 +14,7 @@
 <section class="wrap ap-reports" id="reports" aria-labelledby="reports-title">
   <div class="ap-head-row">
     <div class="ap-heading ap-tight">
-      <p class="label">05 — Reports</p>
+      <p class="eyebrow">Reports</p>
       <h2 id="reports-title">Governance, in the open</h2>
     </div>
     <p class="ap-note">Our constitution and annual reports, published for every member to read.</p>

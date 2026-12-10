@@ -10,7 +10,7 @@
 
 <section class="wrap ap-values" id="values" aria-labelledby="values-title">
   <div class="ap-heading">
-    <p class="label">04 — Values</p>
+    <p class="eyebrow">Values</p>
     <h2 id="values-title">What we stand for</h2>
   </div>
   <ol class="ap-value-list">

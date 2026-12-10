@@ -4,7 +4,7 @@
 
   <div class="wrap">
     <div class="ap-kicker">
-      <span class="ap-tag">About PUBA</span>
+      <span class="ap-tag eyebrow">About PUBA</span>
       <p>Non-political <span aria-hidden="true">·</span> Non-profit <span aria-hidden="true">·</span> Accountable</p>
     </div>
 

@@ -5,7 +5,7 @@
 <section class="wrap ap-story" id="story" aria-labelledby="story-title">
   <div class="ap-story-in">
     <div class="ap-heading">
-      <p class="label">Our story</p>
+      <p class="eyebrow">Our Story</p>
       <h2 id="story-title">It started with friends who didn’t want to lose touch after graduation.</h2>
     </div>
 

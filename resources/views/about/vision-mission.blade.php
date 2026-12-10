@@ -10,14 +10,14 @@
 
 <section class="ap-vision" id="vision" aria-labelledby="vision-title">
   <div class="wrap">
-    <p class="label" id="vision-title">Our vision</p>
+    <p class="eyebrow" id="vision-title">Our Vision</p>
     <blockquote>“A Bangladesh where every private university graduate has a brotherhood to belong to — and a reason to give back.”</blockquote>
   </div>
 </section>
 
 <section class="wrap ap-mission" id="mission" aria-labelledby="mission-title">
   <div class="ap-heading">
-    <p class="label">Our mission</p>
+    <p class="eyebrow">Our Mission</p>
     <h2 id="mission-title">Four things we do, every day</h2>
   </div>
   <ul class="ap-pillars">

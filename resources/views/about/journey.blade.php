@@ -18,7 +18,7 @@
 <section class="ap-journey" aria-labelledby="journey-title">
   <div class="wrap">
     <div class="ap-heading ap-center">
-      <p class="label">Our journey</p>
+      <p class="eyebrow">Our Journey</p>
       <h2 id="journey-title">From a circle of friends to a nationwide network</h2>
     </div>
 
