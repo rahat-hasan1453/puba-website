@@ -1,9 +1,9 @@
 @php
     $benefits = [
-        ['icon' => 'line-grow.svg', 'title' => 'Career forums', 'text' => 'Mentoring, job referrals and talks by members in 20+ industries.'],
-        ['icon' => 'line-connect.svg', 'title' => 'Member directory', 'text' => 'Find classmates and professionals by university, city or field.'],
-        ['icon' => 'line-give.svg', 'title' => 'Welfare fund', 'text' => 'Emergency support for members and their families when it matters.'],
-        ['icon' => 'line-card.svg', 'title' => 'Digital card & offers', 'text' => 'Partner discounts on healthcare, travel and learning.'],
+        ['icon' => 'grow', 'title' => 'Career forums', 'text' => 'Mentoring, job referrals and talks by members in 20+ industries.'],
+        ['icon' => 'connect', 'title' => 'Member directory', 'text' => 'Find classmates and professionals by university, city or field.'],
+        ['icon' => 'give', 'title' => 'Welfare fund', 'text' => 'Emergency support for members and their families when it matters.'],
+        ['icon' => 'card', 'title' => 'Digital card & offers', 'text' => 'Partner discounts on healthcare, travel and learning.'],
     ];
     $img = fn ($file) => asset('images/membership-page/'.$file);
 @endphp
@@ -41,10 +41,10 @@
       </article>
     </div>
 
-    <ul class="mp-benefit-grid">
+    <ul class="mp-benefit-grid" id="mp-benefit-grid">
       @foreach ($benefits as $benefit)
         <li>
-          <img class="mp-line-icon" src="{{ $img($benefit['icon']) }}" width="160" height="64" alt="">
+          @include('membership.line-icon', ['name' => $benefit['icon']])
           <h3>{{ $benefit['title'] }}</h3>
           <p>{{ $benefit['text'] }}</p>
         </li>
@@ -52,3 +52,25 @@
     </ul>
   </div>
 </section>
+
+@push('scripts')
+<script>
+  // Benefit line icons draw themselves once as the cards scroll into view, and again on hover
+  (() => {
+    const grid = document.getElementById('mp-benefit-grid');
+    if (!grid || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const cards = [...grid.children];
+    const build = (card) => {
+      card.classList.remove('build');
+      void card.offsetWidth;
+      card.classList.add('build');
+    };
+    grid.classList.add('animate');
+    cards.forEach((card) => card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') build(card); }));
+    const o = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { build(en.target); o.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    cards.forEach((card) => o.observe(card));
+  })();
+</script>
+@endpush
