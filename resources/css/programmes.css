@@ -1,0 +1,187 @@
+/*
+ * Programmes page, from Figma PUBA-Website › Programmes (222:16098).
+ * Everything is scoped under .programmes so it cannot clash with the
+ * homepage's .prog / .groups / .row rules in site.css. The Blood Support
+ * band reuses the homepage's .what / .blood styles from site.css.
+ */
+.programmes{
+--gold:#8f5d05;--mute:#6f7a8c;--red-700:#b91c1c;
+.h48{font:400 clamp(36px,2.78vw,48px)/1.1667 var(--display);color:var(--ink)}
+.h64{font:400 clamp(40px,3.704vw,64px)/1.125 var(--display);color:var(--ink)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;line-height:16px;color:var(--ink)}
+.crumb a{color:var(--mute)}
+.crumb a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.crumb .icon{stroke:var(--mute)}
+.pill{position:absolute;left:32px;top:32px;display:flex;align-items:center;padding:4px 12px;border:1px solid #ffffff3d;border-radius:999px;background:#ffffff1f;font-size:12px;font-weight:500;line-height:16px;color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+/* Intro */
+.p-hero{padding:48px 0 96px}
+.p-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin-top:48px}
+.p-intro h1{padding-top:20px}
+.p-intro h1 span{display:block}
+.p-intro .blue{color:var(--navy-600)}
+.p-side{flex:0 0 466px}
+.p-side>p{font-size:18px;line-height:28px;color:var(--slate)}
+.p-stats{display:flex;gap:32px;margin-top:24px}
+.p-stats dt{font:400 32px/40px var(--display);color:var(--ink)}
+.p-stats dd{margin:0;font-size:12px;font-weight:500;line-height:16px;color:var(--slate)}
+/* Triptych: the middle panel is shorter, all three share the bottom edge */
+.panels{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:24px;margin-top:48px}
+.panel{position:relative;display:block;height:560px;border-radius:24px;overflow:hidden;isolation:isolate;background:#dfe5ef}
+.panel:nth-child(2){height:460px}
+.panel img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b1a3800 60%,#0b1a3840);opacity:0;transition:opacity .3s}
+.panel:hover img{transform:scale(1.04)}
+.panel:hover::after{opacity:1}
+.panel:focus-visible{outline-offset:4px;border-radius:24px}
+
+/* Programme rows: full-width tinted bands */
+.prow{padding:120px 0}
+.prow-in{display:flex;align-items:center;gap:80px}
+.photos{position:relative;flex:0 0 640px;height:560px}
+.photos .ph{width:640px;height:520px;border-radius:24px;object-fit:cover}
+.photos .inset{position:absolute;left:404px;top:400px;width:260px;height:190px;border-radius:16px;object-fit:cover;box-shadow:0 0 0 6px #fff,0 12px 32px -4px #0b1a3824;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.photos:hover .inset{transform:translateY(-6px)}
+.gtag{position:absolute;left:24px;top:24px;display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #ffffff59;border-radius:999px;background:#0b1a3873;font-size:12px;font-weight:500;line-height:16px;color:#fff;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.gtag .icon{stroke:#fff}
+.prow .content{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.prow .art{width:160px;height:64px;fill:none;stroke-width:1.875;stroke-linecap:round;stroke-linejoin:round}
+.ptag{margin-bottom:12px;font:400 13px/16px var(--script);letter-spacing:.08em;text-transform:uppercase}
+.prow .content h2{font:400 40px/48px var(--display);color:var(--ink)}
+.prow .desc{font-size:18px;line-height:28px;color:var(--slate)}
+.inits{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-self:stretch}
+.inits li{display:flex;gap:14px;padding:16px;border-radius:16px}
+.inits .icon{width:40px;height:40px}
+.inits p{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:20px;color:var(--slate)}
+.inits b{font-size:16px;font-weight:600;line-height:20px;color:var(--ink)}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:600;line-height:20px}
+.more .icon{transition:transform .2s}
+.more:hover{text-decoration:underline;text-underline-offset:4px}
+.more:hover .icon{transform:translateX(4px)}
+.gold-t{background:#fff8e6}
+.gold-t .ptag,.gold-t .more{color:var(--gold)}
+.gold-t .art,.gold-t .more .icon{stroke:var(--gold)}
+.gold-t .inits .icon{stroke:#b87a04}
+.blue-t{background:#eef2fa}
+.blue-t .ptag,.blue-t .more{color:var(--navy-600)}
+.blue-t .art,.blue-t .inits .icon,.blue-t .more .icon{stroke:var(--navy-600)}
+.blue-t .inits li{padding:0}
+.red-t{background:#fdecec}
+.red-t .ptag,.red-t .more{color:var(--red-700)}
+.red-t .art,.red-t .inits .icon,.red-t .more .icon{stroke:var(--red-700)}
+.boxed{padding:0 64px}
+.boxed .content{flex:0 0 640px}
+.photos.right{flex:0 0 600px}
+.photos.right .ph{width:600px}
+.photos.right .inset{left:-24px}
+.photos.right .gtag{left:auto;right:24px}
+
+/* Line icons draw themselves (see resources/js/programmes.js); keyframes at the end of this file */
+.armed .ln{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.armed .pop{opacity:0}
+.build .ln{stroke-dasharray:1;animation:pr-draw var(--t,.35s) var(--d,0s) cubic-bezier(.5,0,.3,1) both}
+.build .pop{animation:pr-pop .35s var(--d,0s) cubic-bezier(.3,1.5,.5,1) both;transform-box:fill-box;transform-origin:center}
+
+/* Blood Support band (same look as the old homepage band; the homepage was rebuilt, so the styles live here) */
+.what{padding:140px 0;background:#fafafa}
+.blood{display:grid;place-items:center;max-width:1440px;padding:80px clamp(16px,9.7%,140px) 84px;border-radius:24px;background:#2b0d0e url(/images/home/blood-bg.webp) center/cover}
+.blood{position:relative;overflow:hidden;isolation:isolate}
+/* The incoming copy fades in on top of the outgoing one, so the picture never dims mid-loop */
+.blood-in{display:grid;grid-template-columns:490fr 540fr;gap:40px;align-items:center;width:100%;min-height:398px;padding:44px;border-radius:22px;background:#0009}
+.blood .label{color:var(--red)}
+.blood h2{margin-top:6px;color:#fff}
+.blood p.copy{margin-top:14px;font-size:18px;line-height:28px;color:#cbcbcb}
+.form{padding:22px;border-radius:16px;background:#fff}
+.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.groups label{position:relative;display:grid;place-items:center;height:42px;border:1px solid #e3e9f2;border-radius:8px;font-weight:600;line-height:20px;color:#17273b;cursor:pointer;transition:.15s}
+.groups input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.groups label:hover{border-color:var(--red)}
+.groups label:has(:checked){border-color:var(--red);background:#fdecec;color:var(--red-dark)}
+.groups label:has(:focus-visible){outline:3px solid #3b82f6;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fields{margin-top:12px}
+.fields label{font-size:12px;font-weight:500;line-height:16px;color:#5b6b80}
+.fields input{display:block;width:100%;height:40px;margin-top:4px;padding:9px 12px;border:1px solid #e3e9f2;border-radius:8px;font-size:14px;font-weight:400;background:#fff;color:var(--ink)}
+.fields input::placeholder{color:#5b6b80;opacity:1}
+.sends{margin-top:18px}
+.sends .btn{min-height:46px;padding:0 12px;border-radius:10px}
+.btn-red{color:#fff;background:linear-gradient(100deg,var(--red) 55%,var(--red-dark))}
+.btn-red:hover{filter:brightness(1.1)}
+.btn-red-o{color:var(--red);border-color:var(--red)}
+.btn-red-o:hover{background:#fdecec}
+.form small{display:block;margin-top:10px;font-size:12px;font-weight:500;line-height:16px;color:#5b6b80}
+.blood{background:#2b0d0e url(/images/home/blood-bg.webp) center/cover}
+
+/* Get involved */
+.involved{padding:120px 0}
+.involved .eyebrow{margin-bottom:16px;color:var(--gold)}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.ways article{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:32px;border:1px solid var(--line);border-radius:24px;background:#fff;transition:box-shadow .25s,transform .25s}
+.ways article:hover{box-shadow:0 18px 40px #141a2414;transform:translateY(-2px)}
+.line{width:200px;height:80px;fill:none;stroke:var(--gold);stroke-width:1.5625;stroke-linecap:round;stroke-linejoin:round}
+.ways h3{font:400 24px/32px var(--display);color:var(--ink)}
+.ways p{margin-top:8px;max-width:401px;color:var(--slate)}
+.ways .link{min-height:48px}
+.ways .link .icon{stroke:var(--navy-600)}
+
+@media(max-width:1640px){
+  .photos{flex:0 1 640px;height:auto;aspect-ratio:640/560}
+  .photos .ph,.photos.right .ph{width:100%;height:auto;aspect-ratio:640/520}
+  .photos.right .ph{aspect-ratio:600/520}
+  .photos .inset{left:63.1%;top:71.4%;width:40.6%;height:auto;aspect-ratio:260/190}
+  .photos.right{flex:0 1 600px;aspect-ratio:600/560}
+  .photos.right .inset{left:-4%;width:43.3%}
+  .boxed .content{flex:1 1 0}
+  .prow-in{gap:64px}
+}
+@media(max-width:1400px){
+  .p-side{flex-basis:400px}
+  .inits{grid-template-columns:1fr}
+}
+@media(max-width:1240px){
+  .blood{padding-inline:24px}
+  .p-intro{flex-direction:column;align-items:flex-start;gap:32px}
+  .p-side{flex:none;max-width:600px}
+  .panels{gap:16px}
+  .panel{height:auto;aspect-ratio:467/560}
+  .panel:nth-child(2){height:auto;aspect-ratio:467/460}
+  .prow-in,.boxed{flex-direction:column;align-items:stretch;gap:56px}
+  .boxed .photos.right{order:-1}
+  .photos,.photos.right{flex:none;width:min(640px,100%)}
+  .photos.right .inset{left:auto;right:-4%}
+  .inits{grid-template-columns:1fr 1fr}
+  .ways{grid-template-columns:1fr 1fr}
+}
+@media(max-width:1024px){
+  .blood-in{grid-template-columns:1fr}
+  .panels{grid-template-columns:1fr;max-width:560px}
+  .panel,.panel:nth-child(2){aspect-ratio:16/11}
+  .boxed{padding:0}
+}
+@media(max-width:640px){
+  .what{padding-block:80px}
+  .blood{padding:16px}.blood-in{padding:28px 16px 16px;gap:24px}
+  .form{padding:16px}
+  .sends{grid-template-columns:1fr}
+  .p-hero{padding:32px 0 64px}
+  .p-intro{margin-top:32px}
+  .p-intro h1{padding-top:0}
+  .p-side>p{font-size:16px;line-height:26px}
+  .p-stats dt{font-size:28px;line-height:36px}
+  .panels{margin-top:40px}
+  .pill{left:20px;top:20px}
+  .prow{padding:72px 0}
+  .prow-in,.boxed{gap:40px}
+  .photos .inset{left:auto;right:-8px;width:46%}
+  .photos.right .inset{right:-8px}
+  .gtag{left:16px;top:16px}.photos.right .gtag{right:16px}
+  .prow .content h2{font-size:30px;line-height:38px}
+  .prow .desc{font-size:16px;line-height:26px}
+  .inits{grid-template-columns:1fr}
+  .involved{padding:72px 0}
+  .ways{grid-template-columns:1fr}
+  .ways article{padding:24px}
+}
+}
+@keyframes pr-draw{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes pr-pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
