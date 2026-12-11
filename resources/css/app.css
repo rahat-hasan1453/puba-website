@@ -4,6 +4,7 @@
 @import './about.css';
 @import './about-page.css';
 @import './footer.css';
+@import './membership-page.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
