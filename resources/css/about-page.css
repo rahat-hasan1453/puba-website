@@ -8,7 +8,7 @@
 
 .ab-gold{color:var(--gold,#8f5d05)}
 .ab-h48{font:400 clamp(36px,2.78vw,48px)/1.1667 var(--display);color:var(--ink)}
-.ab-btn-line{min-height:46px;color:var(--navy-700);background:#fff;border-color:var(--navy-700)}
+.ab-btn-line{min-height:48px;color:var(--navy-700);background:#fff;border-color:var(--navy-700)}
 .ab-btn-line:hover{background:#eef2fa}
 
 /* Hero (219:4404) */
@@ -117,7 +117,9 @@
 .ab-join::before{content:"";position:absolute;inset:0;z-index:-1;background:#ffffffb3}
 .ab-join .eyebrow{margin-bottom:24px;color:var(--navy-600)}
 .ab-join h2{font:400 clamp(40px,3.704vw,64px)/1.125 var(--display);color:var(--ink)}
-.ab-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.ab-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:32px}
+.ab-row .btn{min-height:48px}
+.ab-row .btn .cap{flex:none;width:20px;height:auto;max-width:none}
 
 @media(max-width:1240px){
   .ab-vision{padding:120px 64px}
