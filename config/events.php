@@ -5,6 +5,7 @@
  * Plain data, no database: edit here to change what /events lists.
  * Images live in public/images/events/. `cat` drives the filter chips,
  * `tone` the tag colour (navy, amber, red, green, line).
+ * `starts_at` (Dhaka time) picks the next event for the hero countdown.
  */
 
 return [
@@ -12,6 +13,7 @@ return [
     'featured' => [
         'day' => '15',
         'month' => 'Jan',
+        'starts_at' => '2027-01-15T09:00:00+06:00',
         'title' => 'PUBA Winter Fest & Cultural Evening 2027',
         'when' => 'Fri, 15 Jan 2027 · 9:00 AM – 10:00 PM',
         'where' => 'Dhaka · venue announced to ticket holders',
@@ -31,12 +33,12 @@ return [
     ],
 
     'upcoming' => [
-        ['cat' => 'cultural', 'tag' => 'Cultural', 'tone' => 'amber', 'day' => '15', 'month' => 'Jan', 'title' => 'Winter Fest & Cultural Evening 2027', 'when' => 'Fri · 9:00 AM – 10:00 PM', 'where' => 'Dhaka', 'going' => 248, 'photo' => 'winter-fest.webp'],
-        ['cat' => 'blood', 'tag' => 'Blood drive', 'tone' => 'red', 'day' => '24', 'month' => 'Jan', 'title' => 'Blood donation camp — Dhanmondi chapter', 'when' => 'Sun · 10:00 AM – 4:00 PM', 'where' => 'Dhanmondi, Dhaka', 'going' => 64, 'photo' => 'blood-camp.webp'],
-        ['cat' => 'seminar', 'tag' => 'Seminar', 'tone' => 'navy', 'day' => '07', 'month' => 'Feb', 'title' => 'Career talk: breaking into fintech', 'when' => 'Sun · 6:30 PM – 8:30 PM', 'where' => 'Gulshan, Dhaka', 'going' => 112, 'photo' => 'fintech-talk.webp'],
-        ['cat' => 'cultural', 'tag' => 'Cultural', 'tone' => 'amber', 'day' => '21', 'month' => 'Feb', 'title' => 'Language Day tribute & poetry evening', 'when' => 'Sat · 5:00 PM – 9:00 PM', 'where' => 'Dhaka', 'going' => 86, 'photo' => 'language-day.webp'],
-        ['cat' => 'agm', 'tag' => 'General assembly', 'tone' => 'green', 'day' => '08', 'month' => 'Mar', 'title' => 'Annual general meeting & committee election', 'when' => 'Mon · 3:00 PM – 8:00 PM', 'where' => 'Dhaka', 'going' => 310, 'photo' => 'agm.webp'],
-        ['cat' => 'reunion', 'tag' => 'Reunion', 'tone' => 'amber', 'day' => '14', 'month' => 'Mar', 'title' => 'Iftar mahfil 2027 with families', 'when' => 'Sun · 5:30 PM – 8:00 PM', 'where' => 'Banani, Dhaka', 'going' => 190, 'photo' => 'iftar.webp'],
+        ['cat' => 'cultural', 'tag' => 'Cultural', 'tone' => 'amber', 'day' => '15', 'month' => 'Jan', 'title' => 'Winter Fest & Cultural Evening 2027', 'starts_at' => '2027-01-15T09:00:00+06:00', 'when' => 'Fri · 9:00 AM – 10:00 PM', 'where' => 'Dhaka', 'going' => 248, 'photo' => 'winter-fest.webp'],
+        ['cat' => 'blood', 'tag' => 'Blood drive', 'tone' => 'red', 'day' => '24', 'month' => 'Jan', 'title' => 'Blood donation camp — Dhanmondi chapter', 'starts_at' => '2027-01-24T10:00:00+06:00', 'when' => 'Sun · 10:00 AM – 4:00 PM', 'where' => 'Dhanmondi, Dhaka', 'going' => 64, 'photo' => 'blood-camp.webp'],
+        ['cat' => 'seminar', 'tag' => 'Seminar', 'tone' => 'navy', 'day' => '07', 'month' => 'Feb', 'title' => 'Career talk: breaking into fintech', 'starts_at' => '2027-02-07T18:30:00+06:00', 'when' => 'Sun · 6:30 PM – 8:30 PM', 'where' => 'Gulshan, Dhaka', 'going' => 112, 'photo' => 'fintech-talk.webp'],
+        ['cat' => 'cultural', 'tag' => 'Cultural', 'tone' => 'amber', 'day' => '21', 'month' => 'Feb', 'title' => 'Language Day tribute & poetry evening', 'starts_at' => '2027-02-21T17:00:00+06:00', 'when' => 'Sat · 5:00 PM – 9:00 PM', 'where' => 'Dhaka', 'going' => 86, 'photo' => 'language-day.webp'],
+        ['cat' => 'agm', 'tag' => 'General assembly', 'tone' => 'green', 'day' => '08', 'month' => 'Mar', 'title' => 'Annual general meeting & committee election', 'starts_at' => '2027-03-08T15:00:00+06:00', 'when' => 'Mon · 3:00 PM – 8:00 PM', 'where' => 'Dhaka', 'going' => 310, 'photo' => 'agm.webp'],
+        ['cat' => 'reunion', 'tag' => 'Reunion', 'tone' => 'amber', 'day' => '14', 'month' => 'Mar', 'title' => 'Iftar mahfil 2027 with families', 'starts_at' => '2027-03-14T17:30:00+06:00', 'when' => 'Sun · 5:30 PM – 8:00 PM', 'where' => 'Banani, Dhaka', 'going' => 190, 'photo' => 'iftar.webp'],
     ],
 
     'past' => [

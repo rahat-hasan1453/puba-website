@@ -35,6 +35,9 @@
             <li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.333 3.333h9.334c.736 0 1.333.597 1.333 1.334v8c0 .736-.597 1.333-1.333 1.333H3.333A1.333 1.333 0 0 1 2 12.667v-8c0-.737.597-1.334 1.333-1.334ZM10.667 2v2.667M5.333 2v2.667M2 6.667h12"/></svg>{{ $featured['when'] }}</li>
             <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ev-pin"/></svg>{{ $featured['where'] }}</li>
           </ul>
+          @if ($next)
+            @include('events.countdown', ['next' => $next, 'featured' => $featured])
+          @endif
           <p class="ev-going">@include('events.faces', ['count' => 4]){{ $featured['going'] }} members going</p>
         </div>
         <div class="ev-row">

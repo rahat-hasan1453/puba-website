@@ -49,8 +49,8 @@
   .ev-sub:hover{text-decoration:underline;text-underline-offset:4px}
 
   .ev-featured{display:grid;grid-template-columns:966fr 470fr;gap:12px;margin-top:96px}
-  .ev-f-photo{position:relative;height:478px;border-radius:20px;overflow:hidden}
-  .ev-f-photo>img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .ev-f-photo{position:relative;min-height:478px;border-radius:20px;overflow:hidden}
+  .ev-f-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   .ev-featured:hover .ev-f-photo>img{transform:scale(1.03)}
   .ev-chip{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #ffffff59;border-radius:999px;background:#0b1a3873;font-size:12px;font-weight:500;line-height:16px;color:#fff;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
   .ev-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--ev-yellow)}
@@ -63,6 +63,14 @@
   .ev-f-info h2{font:400 32px/40px var(--display)}
   .ev-f-info .ev-meta,.ev-f-info .ev-meta .icon{color:var(--ink)}
   .ev-f-info .btn-navy{min-height:44px}
+
+  /* Countdown to the next event: days / hours / minutes */
+  .ev-countdown{display:flex;flex-direction:column;gap:8px}
+  .ev-cd-label{font-size:12px;font-weight:500;line-height:16px;color:var(--slate)}
+  .ev-cd-units{display:flex;align-items:center;gap:6px}
+  .ev-cd-unit{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;height:56px;padding:0 8px;border:1px solid #ffffffb3;border-radius:12px;background:#ffffffb3;font-size:11px;font-weight:500;line-height:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--ev-mute);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .ev-cd-unit b{font:400 26px/30px var(--display);letter-spacing:0;color:var(--navy-700);font-variant-numeric:tabular-nums}
+  .ev-cd-sep{font:400 24px/1 var(--display);color:var(--ev-mute)}
 
   /* Upcoming */
   .ev-upcoming{padding:96px 0 120px}
@@ -129,7 +137,7 @@
     .ev-intro{flex-direction:column;align-items:flex-start;gap:24px}
     .ev-side{flex:none;max-width:560px}
     .ev-featured{grid-template-columns:1fr;margin-top:64px}
-    .ev-f-photo{height:auto;aspect-ratio:966/478}
+    .ev-f-photo{min-height:0;aspect-ratio:966/478}
     .ev-grid{grid-template-columns:1fr 1fr}
     .ev-closing-in{flex-direction:column;align-items:flex-start}
   }
