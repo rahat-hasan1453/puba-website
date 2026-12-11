@@ -67,8 +67,8 @@
   /* Countdown to the next event: days / hours / minutes */
   .ev-countdown{display:flex;flex-direction:column;gap:8px}
   .ev-cd-label{font-size:12px;font-weight:500;line-height:16px;color:var(--slate)}
-  .ev-cd-units{display:flex;align-items:center;gap:6px}
-  .ev-cd-unit{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;height:56px;padding:0 8px;border:1px solid #ffffffb3;border-radius:12px;background:#ffffffb3;font-size:11px;font-weight:500;line-height:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--ev-mute);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .ev-cd-units{display:flex;align-items:center;gap:4px}
+  .ev-cd-unit{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:54px;height:56px;padding:0 6px;border:1px solid #ffffffb3;border-radius:12px;background:#ffffffb3;font-size:11px;font-weight:500;line-height:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--ev-mute);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
   .ev-cd-unit b{font:400 26px/30px var(--display);letter-spacing:0;color:var(--navy-700);font-variant-numeric:tabular-nums}
   .ev-cd-sep{font:400 24px/1 var(--display);color:var(--ev-mute)}
 

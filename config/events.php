@@ -14,6 +14,7 @@ return [
         'day' => '15',
         'month' => 'Jan',
         'starts_at' => '2027-01-15T09:00:00+06:00',
+        'ends_at' => '2027-01-15T22:00:00+06:00',
         'title' => 'PUBA Winter Fest & Cultural Evening 2027',
         'when' => 'Fri, 15 Jan 2027 · 9:00 AM – 10:00 PM',
         'where' => 'Dhaka · venue announced to ticket holders',

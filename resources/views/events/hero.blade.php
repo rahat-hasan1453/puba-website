@@ -41,8 +41,19 @@
           <p class="ev-going">@include('events.faces', ['count' => 4]){{ $featured['going'] }} members going</p>
         </div>
         <div class="ev-row">
-          <a class="btn btn-navy" href="#">Get your ticket</a>
-          <a class="btn btn-line" href="#">Add to calendar</a>
+          <a class="btn btn-navy" href="#"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" stroke-width="1.5" aria-hidden="true"><path d="M3.333 5.833c0-.46.373-.833.834-.833h11.666c.46 0 .834.373.834.833V8.03a2.083 2.083 0 0 0 0 3.94v2.197c0 .46-.373.833-.834.833H4.167a.833.833 0 0 1-.834-.833V11.97a2.083 2.083 0 0 0 0-3.94V5.833ZM12.5 5v1.667M12.5 9.167v1.666M12.5 13.333V15"/></svg>Get your ticket</a>
+          @php
+            // One-event calendar file, so "Add to calendar" works in any calendar app
+            $ics = fn ($t) => \Illuminate\Support\Carbon::parse($t)->utc()->format('Ymd\THis\Z');
+            $calendar = implode("\r\n", [
+              'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PUBA//Events//EN', 'BEGIN:VEVENT',
+              'UID:'.$ics($featured['starts_at']).'-winter-fest@puba', 'DTSTAMP:'.now()->utc()->format('Ymd\THis\Z'),
+              'DTSTART:'.$ics($featured['starts_at']), 'DTEND:'.$ics($featured['ends_at']),
+              'SUMMARY:'.$featured['title'], 'LOCATION:'.str_replace(',', '\,', $featured['where']),
+              'END:VEVENT', 'END:VCALENDAR',
+            ]);
+          @endphp
+          <a class="btn btn-line" href="data:text/calendar;charset=utf-8,{{ rawurlencode($calendar) }}" download="puba-winter-fest-2027.ics"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" stroke-width="1.5" aria-hidden="true"><path d="M4.167 4.167h11.666c.92 0 1.667.746 1.667 1.666v10c0 .92-.746 1.667-1.667 1.667H4.167c-.92 0-1.667-.746-1.667-1.667v-10c0-.92.746-1.666 1.667-1.666ZM13.333 2.5v3.333M6.667 2.5v3.333M2.5 8.333h15M10 10.833v4.167M7.917 12.917h4.166"/></svg>Add to calendar</a>
         </div>
       </div>
     </article>

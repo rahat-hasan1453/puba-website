@@ -1,10 +1,15 @@
 {{--
-  Days / hours / minutes until the next event. Rendered with the server's numbers
+  Days / hours / minutes / seconds until the next event. Rendered with the server's numbers
   (works without JS); events/countdown-script keeps it ticking.
 --}}
 @php
-  $left = max(0, now()->diffInMinutes($next['start'], false));
-  $units = ['d' => [intdiv($left, 1440), 'Days'], 'h' => [intdiv($left % 1440, 60), 'Hours'], 'm' => [$left % 60, 'Mins']];
+  $left = max(0, (int) floor(now()->diffInSeconds($next['start'], false)));
+  $units = [
+    'd' => [intdiv($left, 86400), 'Days'],
+    'h' => [intdiv($left % 86400, 3600), 'Hours'],
+    'm' => [intdiv($left % 3600, 60), 'Mins'],
+    's' => [$left % 60, 'Secs'],
+  ];
   $isFeatured = $next['title'] === str_replace('PUBA ', '', $featured['title']);
 @endphp
 <div class="ev-countdown" data-countdown="{{ $next['start']->toIso8601String() }}">
