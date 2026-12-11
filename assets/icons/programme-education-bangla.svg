@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="64" viewBox="0 0 160 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <title>শিক্ষা ও পেশাগত উন্নয়ন · Education &amp; professional development (হারিকেন)</title>
+  <path d="M22 16C20 6 32 6 30 16"/>
+  <path d="M19 21 22 16H30L33 21Z"/>
+  <path d="M20 21C14 28 14 38 20 44M32 21C38 28 38 38 32 44"/>
+  <path d="M26 37C23 34 24 31 26 28C28 31 29 34 26 37Z"/>
+  <path d="M17 44H35V50H17Z"/>
+  <path d="M42 26 46 24M42 32H47M42 38 46 40"/>
+  <path d="M36 50H58V44H76V38H94V32H112"/>
+  <path d="M112 32H124" stroke-dasharray="3 4"/>
+  <path d="M128 32H148M142 26l6 6-6 6"/>
+</svg>

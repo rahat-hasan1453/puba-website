@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <title>PUBA about · Our story — from graduation, to a circle of friends, to a nationwide network</title>
+  <path d="M30 58 70 40 110 58 70 76Z"/>
+  <path d="M48 66V82C48 92 92 92 92 82V66"/>
+  <path d="M110 58V80"/><circle cx="110" cy="84" r="3"/>
+  <path d="M70 100C70 122 86 136 108 140"/>
+  <path d="M103 135l5.5 5-5.5 5"/>
+  <circle cx="150" cy="134" r="7"/><circle cx="127.5" cy="173" r="7"/><circle cx="172.5" cy="173" r="7"/>
+  <path d="M146.5 140.06 131 166.94M153.5 140.06 169 166.94M134.5 173H165.5"/>
+  <path d="M195.3 168A46 46 0 0 1 158 205.3" stroke-dasharray="3 4"/>
+  <path d="M211.06 170.77A62 62 0 0 1 160.77 221.06" stroke-dasharray="3 4"/>
+  <circle cx="214" cy="206" r="4"/><circle cx="238" cy="222" r="4"/><circle cx="206" cy="236" r="4"/><circle cx="232" cy="248" r="4"/>
+  <path d="M217.33 208.22 234.67 219.78M212.97 209.86 207.03 232.14M237.1 225.9 232.9 244.1M209.63 237.68 228.37 246.32"/>
+</svg>

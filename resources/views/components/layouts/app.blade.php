@@ -14,8 +14,8 @@
 <body @class(['inner-page' => ! $home, 'flush' => $flush])>
     <a class="skip" href="#main">Skip to content</a>
     @include('partials.icons')
-    {{-- header: 'dark' or 'light' (default) --}}
-    <x-site-header :theme="$header ?? 'light'" />
+    {{-- header: 'dark' or 'light'; the homepage opens on a photo, so it defaults to dark --}}
+    <x-site-header :theme="$header ?? ($home ? 'dark' : 'light')" />
 
     <main id="main">
         {{ $slot }}

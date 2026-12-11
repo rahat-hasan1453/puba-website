@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="340" viewBox="0 0 280 340" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <title>PUBA committee pattern (simple) · Brotherhood, Education, Welfare</title>
+  <!-- PUBA diamond and axes -->
+  <path d="M140 40 270 170 140 300 10 170Z"/>
+  <path d="M140 40V300M10 170H270"/>
+  <!-- brotherhood: network of four -->
+  <circle cx="92" cy="110" r="6"/><circle cx="76" cy="126" r="6"/><circle cx="108" cy="126" r="6"/><circle cx="92" cy="142" r="6"/>
+  <path d="M87.76 114.24 80.24 121.76M96.24 114.24 103.76 121.76M80.24 130.24 87.76 137.76M103.76 130.24 96.24 137.76"/>
+  <!-- education: steps and rising arrow -->
+  <path d="M160 150H178V134H196V118"/>
+  <path d="M196 118 236 78M224 78H236V90"/>
+  <!-- welfare: care diamond and spreading reach -->
+  <path d="M92 202 104 214 92 226 80 214Z"/>
+  <path d="M92 208V220M86 214H98"/>
+  <path d="M104 214C122 214 126 200 144 200H196M190 194l6 6-6 6"/>
+  <path d="M104 214C122 214 126 228 144 228H184" stroke-dasharray="3 4"/>
+  <path d="M178 222l6 6-6 6"/>
+</svg>

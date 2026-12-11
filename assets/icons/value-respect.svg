@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="64" viewBox="0 0 160 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <title>Value · Respect</title>
+  <path d="M44 28H96"/>
+  <circle cx="50" cy="20" r="7"/><circle cx="90" cy="20" r="7"/>
+  <path d="M64 42 70 29 76 42Z"/>
+  <path d="M8 42H102"/>
+  <path d="M108 42H124" stroke-dasharray="3 4"/>
+  <path d="M130 42H150M144 36l6 6-6 6"/>
+</svg>
