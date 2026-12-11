@@ -1,10 +1,10 @@
 {{-- Mission: Figma 219:4473 --}}
 @php
     $mission = [
-        ['icon' => 'icon-users.svg', 'tile' => '#eef2fa', 'title' => 'Connect', 'text' => 'Reunions, forums and a trusted directory keep graduates of every campus close.'],
-        ['icon' => 'icon-heart.svg', 'tile' => '#e8f6ee', 'title' => 'Support', 'text' => 'Blood, welfare and emergency help for members and their families.'],
-        ['icon' => 'icon-cap.svg', 'tile' => '#fff8e6', 'title' => 'Grow', 'text' => 'Careers, mentoring, training and scholarships for the next generation.'],
-        ['icon' => 'icon-hand.svg', 'tile' => '#e8f6ee', 'title' => 'Serve', 'text' => 'Community initiatives and national development across Bangladesh.'],
+        ['icon' => 'mission-connect.svg', 'title' => 'Connect', 'text' => 'Reunions, forums and a trusted directory keep graduates of every campus close.'],
+        ['icon' => 'mission-support.svg', 'title' => 'Support', 'text' => 'Blood, welfare and emergency help for members and their families.'],
+        ['icon' => 'mission-grow.svg', 'title' => 'Grow', 'text' => 'Careers, mentoring, training and scholarships for the next generation.'],
+        ['icon' => 'mission-serve.svg', 'title' => 'Serve', 'text' => 'Community initiatives and national development across Bangladesh.'],
     ];
 @endphp
 
@@ -15,7 +15,7 @@
     <div class="ab-four">
       @foreach ($mission as $item)
         <div>
-          <span class="ab-tile" style="background:{{ $item['tile'] }}"><img src="{{ asset('images/about-page/'.$item['icon']) }}" width="24" height="24" alt=""></span>
+          <img class="ab-micon" src="{{ asset('images/about-page/'.$item['icon']) }}" width="200" height="80" alt="">
           <h3>{{ $item['title'] }}</h3>
           <p>{{ $item['text'] }}</p>
         </div>
