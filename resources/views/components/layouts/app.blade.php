@@ -21,7 +21,7 @@
         {{ $slot }}
     </main>
 
-    @include('partials.footer')
+    <x-site-footer />
     @stack('scripts')
 </body>
 </html>

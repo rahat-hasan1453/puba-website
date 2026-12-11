@@ -1,3 +1,8 @@
+{{--
+  Site footer, used on every page through the layout: <x-site-footer />
+  (Figma: PUBA-Website › Homepage v1 › Footer, 218:4188). Styles: resources/css/footer.css.
+  The link columns are the $columns array below.
+--}}
 @php
     $columns = [
         'About' => ['Who we are' => '#', 'Vision & mission' => '#', 'Executive committee' => '#', 'Constitution' => '#', 'Annual reports' => '#'],
@@ -8,7 +13,6 @@
     ];
 @endphp
 
-{{-- Footer: Figma PUBA-Website › Homepage v1 › Footer (218:4188) --}}
 <footer class="footer" id="contact">
   <div class="wrap">
     <div class="foot-top">
