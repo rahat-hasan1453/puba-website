@@ -1,11 +1,7 @@
-{{-- Blood Support band: same section as the homepage (styles in site.css, video loop in home.js). Figma 301:27490 --}}
+{{-- Blood Support band: same section as the homepage (styles in programmes.css; the homepage was rebuilt without this band). Figma 301:27490 --}}
 <div class="what">
   <div class="wide">
     <section class="blood" id="blood">
-      {{-- Background video (public/videos/puba-blood.mp4). Two copies cross-fade so the loop has no visible cut; the still image shows until it plays. --}}
-      @foreach ([1, 2] as $copy)
-        <video class="blood-video" src="{{ asset('videos/puba-blood.mp4') }}" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-      @endforeach
       <div class="blood-in">
         <div>
           <p class="label">PUBA Blood Support</p>

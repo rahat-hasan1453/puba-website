@@ -76,11 +76,41 @@
 .photos.right .inset{left:-24px}
 .photos.right .gtag{left:auto;right:24px}
 
-/* Line icons draw themselves (see resources/js/programmes.js); keyframes are in site.css */
+/* Line icons draw themselves (see resources/js/programmes.js); keyframes at the end of this file */
 .armed .ln{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
 .armed .pop{opacity:0}
-.build .ln{stroke-dasharray:1;animation:draw var(--t,.35s) var(--d,0s) cubic-bezier(.5,0,.3,1) both}
-.build .pop{animation:pop .35s var(--d,0s) cubic-bezier(.3,1.5,.5,1) both;transform-box:fill-box;transform-origin:center}
+.build .ln{stroke-dasharray:1;animation:pr-draw var(--t,.35s) var(--d,0s) cubic-bezier(.5,0,.3,1) both}
+.build .pop{animation:pr-pop .35s var(--d,0s) cubic-bezier(.3,1.5,.5,1) both;transform-box:fill-box;transform-origin:center}
+
+/* Blood Support band (same look as the old homepage band; the homepage was rebuilt, so the styles live here) */
+.what{padding:140px 0;background:#fafafa}
+.blood{display:grid;place-items:center;max-width:1440px;padding:80px clamp(16px,9.7%,140px) 84px;border-radius:24px;background:#2b0d0e url(/images/home/blood-bg.webp) center/cover}
+.blood{position:relative;overflow:hidden;isolation:isolate}
+/* The incoming copy fades in on top of the outgoing one, so the picture never dims mid-loop */
+.blood-in{display:grid;grid-template-columns:490fr 540fr;gap:40px;align-items:center;width:100%;min-height:398px;padding:44px;border-radius:22px;background:#0009}
+.blood .label{color:var(--red)}
+.blood h2{margin-top:6px;color:#fff}
+.blood p.copy{margin-top:14px;font-size:18px;line-height:28px;color:#cbcbcb}
+.form{padding:22px;border-radius:16px;background:#fff}
+.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.groups label{position:relative;display:grid;place-items:center;height:42px;border:1px solid #e3e9f2;border-radius:8px;font-weight:600;line-height:20px;color:#17273b;cursor:pointer;transition:.15s}
+.groups input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.groups label:hover{border-color:var(--red)}
+.groups label:has(:checked){border-color:var(--red);background:#fdecec;color:var(--red-dark)}
+.groups label:has(:focus-visible){outline:3px solid #3b82f6;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fields{margin-top:12px}
+.fields label{font-size:12px;font-weight:500;line-height:16px;color:#5b6b80}
+.fields input{display:block;width:100%;height:40px;margin-top:4px;padding:9px 12px;border:1px solid #e3e9f2;border-radius:8px;font-size:14px;font-weight:400;background:#fff;color:var(--ink)}
+.fields input::placeholder{color:#5b6b80;opacity:1}
+.sends{margin-top:18px}
+.sends .btn{min-height:46px;padding:0 12px;border-radius:10px}
+.btn-red{color:#fff;background:linear-gradient(100deg,var(--red) 55%,var(--red-dark))}
+.btn-red:hover{filter:brightness(1.1)}
+.btn-red-o{color:var(--red);border-color:var(--red)}
+.btn-red-o:hover{background:#fdecec}
+.form small{display:block;margin-top:10px;font-size:12px;font-weight:500;line-height:16px;color:#5b6b80}
+.blood{background:#2b0d0e url(/images/home/blood-bg.webp) center/cover}
 
 /* Get involved */
 .involved{padding:120px 0}
@@ -109,6 +139,7 @@
   .inits{grid-template-columns:1fr}
 }
 @media(max-width:1240px){
+  .blood{padding-inline:24px}
   .p-intro{flex-direction:column;align-items:flex-start;gap:32px}
   .p-side{flex:none;max-width:600px}
   .panels{gap:16px}
@@ -122,11 +153,16 @@
   .ways{grid-template-columns:1fr 1fr}
 }
 @media(max-width:1024px){
+  .blood-in{grid-template-columns:1fr}
   .panels{grid-template-columns:1fr;max-width:560px}
   .panel,.panel:nth-child(2){aspect-ratio:16/11}
   .boxed{padding:0}
 }
 @media(max-width:640px){
+  .what{padding-block:80px}
+  .blood{padding:16px}.blood-in{padding:28px 16px 16px;gap:24px}
+  .form{padding:16px}
+  .sends{grid-template-columns:1fr}
   .p-hero{padding:32px 0 64px}
   .p-intro{margin-top:32px}
   .p-intro h1{padding-top:0}
@@ -147,3 +183,5 @@
   .ways article{padding:24px}
 }
 }
+@keyframes pr-draw{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes pr-pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}

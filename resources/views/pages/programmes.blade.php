@@ -13,6 +13,6 @@
   </div>
 
   @push('head')
-    @vite(['resources/js/programmes.js', 'resources/js/home.js'])
+    @vite('resources/js/programmes.js')
   @endpush
 </x-layouts.app>
