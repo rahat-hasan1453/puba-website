@@ -1,7 +1,6 @@
 {{-- Hero: intro with the Icon/Events/Gathering line icon, then the featured event (Figma 224:21592) --}}
 <section class="ev-hero" aria-labelledby="ev-title">
   <div class="wrap">
-    <img class="ev-stripes" src="{{ asset('images/events/hero-stripes.webp') }}" width="897" height="765" alt="">
     <div class="ev-intro">
       <div>
         <nav class="ev-crumb" aria-label="Breadcrumb">

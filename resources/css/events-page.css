@@ -33,7 +33,6 @@
   /* Hero */
   .ev-hero{position:relative;padding:48px 0 96px;overflow-x:clip}
   .ev-hero .wrap{position:relative;isolation:isolate}
-  .ev-stripes{position:absolute;left:647px;top:136px;z-index:-1;width:897px;max-width:none;height:auto;pointer-events:none}
   .ev-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:48px}
   .ev-crumb{display:flex;align-items:center;gap:8px;width:fit-content;padding:6px 14px;border:1px solid #fff;border-radius:999px;background:#ffffff99;font-size:12px;font-weight:500;line-height:16px;color:var(--ink);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
   .ev-crumb a{color:var(--ev-mute)}
@@ -124,9 +123,6 @@
   .ev-closing .ev-row{flex:none}
   .ev-closing .btn img{width:20px;height:20px}
 
-  @media(max-width:1640px){
-    .ev-stripes{left:auto;right:-60px;width:62%}
-  }
   @media(max-width:1400px){
     .ev-side{flex-basis:380px}
     .ev-featured{grid-template-columns:1fr 420px}
