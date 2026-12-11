@@ -1,5 +1,9 @@
 <section class="member" id="membership">
   <div class="wide member-in">
+    {{-- Background video (public/videos/puba-membership.mp4), Figma 70:1078: under a 20% black, 4px-blur layer. Two copies cross-fade so the loop has no visible cut; the still image shows until it plays. --}}
+    @foreach ([1, 2] as $copy)
+      <video class="member-video" src="{{ asset('videos/puba-membership.mp4') }}" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    @endforeach
     <div>
       <p class="label">Membership</p>
       <h2>More than a card.</h2>

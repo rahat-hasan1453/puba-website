@@ -47,13 +47,13 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Blood video: plays slowly, only while on screen. Two copies take turns: before one
 // reaches its end, the other starts from the beginning and fades in on top, so the
 // loop never shows a cut. The still image stays if the file is missing.
-(() => {
-    const blood = document.getElementById('blood');
-    const vids = blood ? [...blood.querySelectorAll('.blood-video')] : [];
+// Looping background videos (blood support, membership card). Neither clip ends where it
+// starts, so two copies of each cross-fade into one another and the loop has no visible cut.
+function crossLoop(blood, sel, RATE, FADE) {
+    // RATE: playback speed (0.5 = half speed); FADE: cross-fade length, in seconds of real time
+    const vids = blood ? [...blood.querySelectorAll(sel)] : [];
     if (vids.length < 2 || calm) return;
 
-    const RATE = 0.5; // playback speed: 0.5 = half speed
-    const FADE = 2; // cross-fade length, in seconds of real time
     let cur = 0, fading = false, raf = 0;
 
     blood.style.setProperty('--fade', FADE + 's');
@@ -104,7 +104,9 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
             vids.forEach((v) => v.pause());
         }
     }, { threshold: 0.1 }).observe(blood);
-})();
+}
+crossLoop(document.getElementById('blood'), '.blood-video', 0.5, 2);
+crossLoop(document.querySelector('.member-in'), '.member-video', 1, 2);
 
 // Programme icons: build on hover or keyboard focus, once on scroll for touch screens
 document.querySelectorAll('.prog').forEach((card) => {

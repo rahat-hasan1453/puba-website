@@ -37,7 +37,8 @@
 .mark{position:relative;margin-top:163.47px;aspect-ratio:1448/190;overflow:hidden;pointer-events:none}
 .mark-in{position:absolute;left:9.047%;top:0;width:77.692%;aspect-ratio:1124.97/222.77}
 .mark-in img{position:absolute;height:auto;max-width:none}
-.mark-icon{left:0;top:-1.145%;width:20.013%}
+/* The icon is delivered in #283550, which reads bluer than the lettering (white at 12%): paint it white at the same 12% */
+.mark-icon{left:0;top:-1.145%;width:20.013%;filter:brightness(0) invert(1);opacity:.12}
 .mark-l1{left:25.368%;top:11.824%;width:65.832%}
 .mark-l2{left:25.371%;top:55.007%;width:74.632%}
 
