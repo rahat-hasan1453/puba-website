@@ -14,4 +14,7 @@
     @include('about.reports')
     @include('about.join')
   </div>
+  @push('scripts')
+    @vite('resources/js/line-draw.js')
+  @endpush
 </x-layouts.app>

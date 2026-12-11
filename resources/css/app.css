@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './site.css';
+@import './header.css';
 @import './about.css';
 @import './about-page.css';
 @import './footer.css';

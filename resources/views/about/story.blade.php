@@ -1,7 +1,7 @@
 {{-- Our story: Figma 219:4433 --}}
 <section class="ab-story" id="story">
   <div class="wrap ab-story-in">
-    <img class="ab-story-art" src="{{ asset('images/about-page/story-illustration.svg') }}" width="260" height="260" alt="">
+    <img class="ab-story-art" data-draw data-draw-spread="1.8" src="{{ asset('images/about-page/story-illustration.svg') }}" width="260" height="260" alt="">
     <div>
       <p class="eyebrow ab-gold">Our Story</p>
       <h2 class="ab-h48">It started with friends who didn’t want to lose touch after graduation.</h2>

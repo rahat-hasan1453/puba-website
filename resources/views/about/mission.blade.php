@@ -14,8 +14,8 @@
     <h2 class="ab-h48">Four things we do, every day</h2>
     <div class="ab-four">
       @foreach ($mission as $item)
-        <div>
-          <img class="ab-micon" src="{{ asset('images/about-page/'.$item['icon']) }}" width="200" height="80" alt="">
+        <div data-draw-card>
+          <img class="ab-micon" data-draw src="{{ asset('images/about-page/'.$item['icon']) }}" width="200" height="80" alt="">
           <h3>{{ $item['title'] }}</h3>
           <p>{{ $item['text'] }}</p>
         </div>
