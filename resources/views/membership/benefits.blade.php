@@ -1,9 +1,9 @@
 @php
     $benefits = [
-        ['icon' => 'benefit-cap.svg', 'title' => 'Career forums', 'text' => 'Mentoring, job referrals and talks by members in 20+ industries.'],
-        ['icon' => 'benefit-users.svg', 'title' => 'Member directory', 'text' => 'Find classmates and professionals by university, city or field.'],
-        ['icon' => 'benefit-hand.svg', 'title' => 'Welfare fund', 'text' => 'Emergency support for members and their families when it matters.'],
-        ['icon' => 'benefit-card.svg', 'title' => 'Digital card & offers', 'text' => 'Partner discounts on healthcare, travel and learning.'],
+        ['icon' => 'line-grow.svg', 'title' => 'Career forums', 'text' => 'Mentoring, job referrals and talks by members in 20+ industries.'],
+        ['icon' => 'line-connect.svg', 'title' => 'Member directory', 'text' => 'Find classmates and professionals by university, city or field.'],
+        ['icon' => 'line-give.svg', 'title' => 'Welfare fund', 'text' => 'Emergency support for members and their families when it matters.'],
+        ['icon' => 'line-card.svg', 'title' => 'Digital card & offers', 'text' => 'Partner discounts on healthcare, travel and learning.'],
     ];
     $img = fn ($file) => asset('images/membership-page/'.$file);
 @endphp
@@ -44,7 +44,7 @@
     <ul class="mp-benefit-grid">
       @foreach ($benefits as $benefit)
         <li>
-          <span class="mp-tile"><img src="{{ $img($benefit['icon']) }}" width="24" height="24" alt=""></span>
+          <img class="mp-line-icon" src="{{ $img($benefit['icon']) }}" width="160" height="64" alt="">
           <h3>{{ $benefit['title'] }}</h3>
           <p>{{ $benefit['text'] }}</p>
         </li>
