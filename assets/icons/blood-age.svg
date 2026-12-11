@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="64" viewBox="0 0 160 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <title>Donor age 18 to 60</title>
+  <path d="M8 44H34M116 44H124" stroke-dasharray="3 4"/><path d="M40 44H110"/><path d="M40 36V52M110 36V52"/>
+  <circle cx="75" cy="20" r="5"/><path d="M66 36C66 29 70 26 75 26S84 29 84 36"/>
+  <path d="M130 44H150M144 38l6 6-6 6"/>
+</svg>

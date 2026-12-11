@@ -1,8 +1,11 @@
 @import 'tailwindcss';
 @import './site.css';
-@import './about.css';
+@import './header.css';
+@import './about-page.css';
+@import './home.css';
 @import './footer.css';
 @import './contact.css';
+@import './membership-page.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

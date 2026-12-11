@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="64" viewBox="0 0 160 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <title>Mission · Support</title>
+  <path d="M8 32H26L31 20 37 44 42 32H56"/>
+  <path d="M74 42C63 35 60 28 63.5 23.5 67 19 73 20.5 74 26 75 20.5 81 19 84.5 23.5 88 28 85 35 74 42Z"/>
+  <path d="M58 48C64 55 84 55 90 48"/>
+  <path d="M96 32H114" stroke-dasharray="3 4"/>
+  <path d="M120 32H150M144 26l6 6-6 6"/>
+</svg>

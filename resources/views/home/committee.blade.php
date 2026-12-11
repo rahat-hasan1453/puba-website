@@ -1,19 +1,49 @@
-<section class="committee">
-  <div class="wide"><div class="com-in">
-    <p class="eyebrow">Messages from the leadership</p>
+@php
+    $people = [
+        [
+            'name' => 'Mehedi Hasan', 'role' => 'President', 'img' => 'leader-mehedi.webp',
+            'heading' => 'It will be a - Mindfulness Community to build Bangladesh.',
+            'message' => 'Dear alumni, welcome to the official website of PUBA. Our universities may differ, but we share one identity. We want to build an association where members are a source of strength for one another and step forward when society needs them. Let us take PUBA forward together.',
+        ],
+        // TODO: replace the two placeholder messages with the real ones
+        [
+            'name' => 'Hasan Md. Yousuf', 'role' => 'General Secretary', 'img' => 'leader-2.webp',
+            'heading' => '[Placeholder heading: General Secretary]',
+            'message' => '[Placeholder: Hasan Md. Yousuf’s message goes here. Aim for about 50 words, the same length as the President’s message, so the section keeps its height.]',
+        ],
+        [
+            'name' => 'Abduj Zawad', 'role' => 'Organising Secretary', 'img' => 'leader-3.webp',
+            'heading' => '[Placeholder heading: Organising Secretary]',
+            'message' => '[Placeholder: Abduj Zawad’s message goes here. Aim for about 50 words, the same length as the President’s message, so the section keeps its height.]',
+        ],
+    ];
+@endphp
+
+{{-- Leadership messages (Figma 275:25533). Choosing a small photo swaps it into the large frame. --}}
+<section class="h-committee">
+  @include('home.committee-pattern')
+  <div class="wide">
+    <p class="label">Messages from the leadership</p>
     <h2>Words from our committee</h2>
-    <div class="messages" aria-live="polite">
-      <blockquote class="message on"><strong>It will be a - Mindfulness Community to build Bangladesh.</strong>Dear alumni, welcome to the official website of PUBA. Our universities may differ, but we share one identity. We want to build an association where members are a source of strength for one another and step forward when society needs them. Let us take PUBA forward together.</blockquote>
-      {{-- TODO: replace the two placeholder messages below with the real ones --}}
-      <blockquote class="message"><strong>[Placeholder heading: General Secretary]</strong>[Placeholder: Hasan Md. Yousuf’s message goes here. Aim for about 50 words, the same length as the President’s message, so the section keeps its height.]</blockquote>
-      <blockquote class="message"><strong>[Placeholder heading: Organising Secretary]</strong>[Placeholder: Abduj Zawad’s message goes here. Aim for about 50 words, the same length as the President’s message, so the section keeps its height.]</blockquote>
+
+    <div class="h-stage">
+      @foreach ($people as $i => $p)
+        <button type="button" class="h-person h-person-{{ $i }}" data-slot="{{ $i }}" aria-pressed="{{ $i === 0 ? 'true' : 'false' }}" aria-label="{{ $p['name'] }}, {{ $p['role'] }}: show message">
+          <span class="ph"><img src="{{ asset('images/home2/'.$p['img']) }}" alt=""></span>
+          <span class="cap-t"><span><b>{{ $p['name'] }}</b>{{ $p['role'] }}</span></span>
+        </button>
+      @endforeach
+      <div class="h-messages" aria-live="polite">
+        @foreach ($people as $i => $p)
+          <blockquote @class(['h-message', 'on' => $i === 0])><strong>{{ $p['heading'] }}</strong>{{ $p['message'] }}</blockquote>
+        @endforeach
+      </div>
     </div>
-    <div class="people">
-      <img class="pattern" src="{{ asset('images/home/committee-pattern.webp') }}" alt="">
-      <button type="button" class="person" data-slot="0" aria-pressed="true" aria-label="Mehedi Hasan, President: show message"><span class="ph"><img src="{{ asset('images/home/person-mehedi-hasan.webp') }}" alt=""><span class="cap-t"><b>Mehedi Hasan</b><span>President</span>BBA MBA Stamford University</span></span></button>
-      <button type="button" class="person" data-slot="1" aria-pressed="false" aria-label="Hasan Md. Yousuf, General Secretary: show message"><span class="ph"><img src="{{ asset('images/home/person-hasan-yousuf.webp') }}" alt=""><span class="cap-t"><b>Hasan Md. Yousuf</b><span>General Secretary</span>BSc in Textile Engineering, AUST<br>MBA, MIU</span></span></button>
-      <button type="button" class="person" data-slot="2" aria-pressed="false" aria-label="Abduj Zawad, Organising Secretary: show message"><span class="ph"><img src="{{ asset('images/home/person-abduj-zawad.webp') }}" alt=""><span class="cap-t"><b>Abduj Zawad</b><span>Organising Secretary</span>BSc in CSE, AIUB</span></span></button>
+
+    <div class="h-dots">
+      @foreach ($people as $i => $p)
+        <button type="button" aria-label="{{ $p['role'] }}" aria-pressed="{{ $i === 0 ? 'true' : 'false' }}"><i></i></button>
+      @endforeach
     </div>
-    <div class="dots"><button type="button" aria-label="President" aria-pressed="true"><i></i></button><button type="button" aria-label="General Secretary" aria-pressed="false"><i></i></button><button type="button" aria-label="Organising Secretary" aria-pressed="false"><i></i></button></div>
-  </div></div>
+  </div>
 </section>

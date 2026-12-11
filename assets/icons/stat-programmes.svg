@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <title>Programmes</title>
+  <path d="M20 20 32 32 20 44 8 32Z"/><path d="M20 27V37M15 32H25"/>
+  <path d="M32 32H58M53 27l5 5-5 5"/><path d="M38 32C44 32 44 16 52 16H58M53 11l5 5-5 5"/>
+  <path d="M38 32C44 32 44 48 52 48H58" stroke-dasharray="3 4"/>
+</svg>

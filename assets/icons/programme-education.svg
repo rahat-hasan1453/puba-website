@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="64" viewBox="0 0 160 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <title>Education &amp; professional development</title>
+  <g transform="translate(0 -4)">
+    <path d="M24 26 36 38 24 50 12 38Z"/>
+    <path d="M19 38H29M26 35l3 3-3 3"/>
+    <path d="M36 38H54V32H74V26H94V20H112"/>
+    <path d="M112 20H146M140 14l6 6-6 6"/>
+    <path d="M44 56H120" stroke-dasharray="3 4"/>
+    <path d="M54 52V60M74 52V60M94 52V60M114 52V60"/>
+  </g>
+</svg>
