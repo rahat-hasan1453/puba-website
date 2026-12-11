@@ -95,24 +95,9 @@
   & .card a:not(.btn):hover{text-decoration:underline;text-underline-offset:3px}
   & .card .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 
-  /* Quick answers */
-  & .answers{padding:120px 0}
-  & .answers .label{margin-bottom:16px}
-  & .qa{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}
-  & .qa a{display:flex;flex-direction:column;height:206px;padding:32px;border-radius:24px;background:#eef0f4;transition:transform .25s,box-shadow .25s}
-  & .qa a:hover{transform:translateY(-4px);box-shadow:0 16px 36px #141a2414}
-  & .qa a>svg{flex:none}
-  & .qa h3{margin-top:16px;font:400 20px/28px var(--display);color:var(--ink)}
-  & .qa .go{display:flex;align-items:center;gap:8px;margin-top:24px;font-weight:600;line-height:20px;color:var(--navy-600)}
-  & .qa .red .go{color:#8e1414}
-  & .qa .end .go{margin-top:auto;padding-top:24px}
-  & .qa a:hover .go svg{transform:translateX(4px)}
-  & .qa .go svg{transition:transform .2s}
 
   @media(max-width:1240px){
-    & .qa a{height:auto;min-height:206px}
     & .c-row{grid-template-columns:1fr 1fr}
-    & .qa{grid-template-columns:1fr 1fr}
   }
   @media(max-width:1024px){
     & .c-head,& .sec-row{flex-direction:column;align-items:flex-start}
@@ -128,11 +113,9 @@
     & .msg{padding:28px 20px}
     & .pair{grid-template-columns:1fr}
     & .c-photo{height:360px}
-    & .find,& .answers{padding:80px 0}
+    & .find{padding:80px 0}
     & .card{margin:16px;padding:24px}
     & .card h3{font-size:26px;line-height:34px}
-    & .qa{grid-template-columns:1fr}
-    & .qa a{min-height:0}
   }
 }
 /*
