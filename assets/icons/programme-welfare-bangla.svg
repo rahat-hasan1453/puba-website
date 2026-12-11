@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="64" viewBox="0 0 160 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <title>কল্যাণ ও জাতীয় উন্নয়ন · Welfare &amp; national development (বটগাছ)</title>
+  <path d="M8 52H100"/>
+  <path d="M28 30C28 0 100 0 100 30"/>
+  <path d="M28 30Q34 34 40 30Q46 34 52 30Q55 32 58 31M70 31Q73 32 76 30Q82 34 88 30Q94 34 100 30"/>
+  <path d="M58 52C61 47 62 42 62 38M70 52C67 47 66 42 66 38"/>
+  <path d="M62 38C58 33 52 29 44 27M66 38C70 33 76 29 84 27M64 37V22"/>
+  <path d="M64 21C60 18 59 16.5 59 15.2C59 13.5 61.5 12.7 64 14.8C66.5 12.7 69 13.5 69 15.2C69 16.5 68 18 64 21Z"/>
+  <path d="M40 31C40 37 41 41 40 46M88 31C88 37 87 41 88 46"/>
+  <path d="M100 52C112 52 114 36 126 36H148M142 30l6 6-6 6"/>
+  <path d="M104 52H140" stroke-dasharray="3 4"/>
+  <path d="M140 46l6 6-6 6"/>
+</svg>
