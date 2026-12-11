@@ -133,4 +133,29 @@
     & .qa a{min-height:0}
   }
 }
+/*
+ * White header (Figma "Site/Header v3 light") on this page only. The shared
+ * header partial is untouched: :has(.contact) picks it out from here.
+ */
+body:has(main .contact) .header{
+  background:#fff;box-shadow:inset 0 -1px var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;
+
+  & .nav{align-self:stretch}
+  & .nav a{position:relative;display:flex;align-items:center;gap:8px;padding:0;color:var(--slate)}
+  & .nav a::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;background:transparent;transition:background-color .2s}
+  & .nav a:hover{text-decoration:none}
+  & .nav a:hover::after{background:var(--line)}
+  & .nav a[aria-current]{color:var(--ink)}
+  & .nav a[aria-current]::after,& .nav a[aria-current]:hover::after{background:var(--navy-700)}
+  & .actions .btn{padding-inline:24px}
+  & .actions .cap{width:20px;height:20px}
+
+  /* Below 1240px the nav becomes the shared dropdown menu again */
+  @media(max-width:1240px){
+    & .nav{align-self:auto}
+    & .nav a{padding:14px 0;color:var(--ink)}
+    & .nav a::after{display:none}
+    & .nav a[aria-current]{color:var(--navy-600);font-weight:600}
+  }
+}
 @keyframes contact-pulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.35);opacity:0}}
