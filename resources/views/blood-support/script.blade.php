@@ -6,6 +6,18 @@
 (function () {
   var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+  // Line icons: draw in when they scroll into view (skipped with reduced motion)
+  var page = document.querySelector('.bs');
+  if (!calm && 'IntersectionObserver' in window) {
+    page.classList.add('anim');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.6 });
+    page.querySelectorAll('.line-icon').forEach(function (el) { io.observe(el); });
+  }
+
   // Blood group: search chips and the "network today" cards stay in sync
   var form = document.getElementById('search');
   var cards = [].slice.call(document.querySelectorAll('.bs .gcards button'));

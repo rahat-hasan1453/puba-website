@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="donate" id="register">
-      <span class="tile"><svg class="icon" width="64" height="64" viewBox="0 0 64 64" stroke-width="1.5" aria-hidden="true"><path d="M32 42.667s-9.333-5.867-9.333-13.334A5.333 5.333 0 0 1 32 25.867a5.333 5.333 0 0 1 9.333 3.466c0 7.467-9.333 13.334-9.333 13.334Z"/></svg></span>
+      @include('blood-support.line-icon', ['name' => 'icon-help-blood'])
       <div><h2>Become a donor</h2><p class="copy">Join 500+ verified donors. It takes two minutes, and you decide when you’re available.</p></div>
       <ul class="ticks">
         <li>Alerts only for your blood group and area</li>
