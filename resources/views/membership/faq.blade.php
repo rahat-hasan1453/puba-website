@@ -1,11 +1,11 @@
 @php
     $faqs = [
         ['id' => 'faq-eligibility', 'q' => 'Who can become a member?', 'a' => 'Any graduate of a UGC-approved private university in Bangladesh. Final-year students can apply as Associates once their results are published.'],
-        ['q' => 'How long does verification take?', 'a' => 'Up to 7 working days. We’ll email and text you as soon as you’re approved.'],
-        ['q' => 'Can I upgrade my plan later?', 'a' => 'Yes. Upgrade any time and we’ll credit what you’ve already paid this year.'],
-        ['q' => 'How do I pay?', 'a' => 'By bKash, Nagad or any debit or credit card. Your receipt is emailed instantly.'],
-        ['q' => 'What happens if I don’t renew?', 'a' => 'Your card pauses after a 30-day grace period. Renew any time to reactivate it — your history stays.'],
-        ['q' => 'Who can see my details?', 'a' => 'Only what you choose to show in the member directory. You control your visibility in settings.'],
+        ['q' => 'How long does verification take?', 'a' => 'Up to 7 working days. The secretariat checks your certificate or transcript and lets you know by email and SMS as soon as you are approved.'],
+        ['q' => 'Can I upgrade my plan later?', 'a' => 'Yes. You can change your plan from your member account at any time, and the new benefits apply from the day you switch.'],
+        ['q' => 'How do I pay?', 'a' => 'Online, once your application is verified. Your digital member card is issued the moment the payment goes through.'],
+        ['q' => 'What happens if I don’t renew?', 'a' => 'Your card becomes inactive and member prices pause, but your profile is kept. Renew whenever you are ready to pick up where you left off.'],
+        ['q' => 'Who can see my details?', 'a' => 'Only verified members, and only what you choose to show in the directory. Donor phone numbers are shared only after the donor accepts a request.'],
     ];
     $img = fn ($file) => asset('images/membership-page/'.$file);
 @endphp
