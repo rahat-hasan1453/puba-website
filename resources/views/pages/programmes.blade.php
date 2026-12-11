@@ -1,6 +1,14 @@
-<x-layouts.app title="Programmes">
-    <section class="container-site py-5xl">
-        <x-section-header eyebrow="PUBA" title="Programmes" />
-        {{-- TODO: build from the Programmes page in Figma --}}
-    </section>
+{{--
+  Programmes page, built from programmes.html (Figma 222:16098).
+  Styles: resources/css/programmes.css, scoped under .programmes.
+--}}
+<x-layouts.app title="Programmes" description="Brotherhood & communication, education & professional development, and welfare & national development.">
+  <div class="programmes">
+    @include('programmes.intro')
+    @include('programmes.brotherhood')
+    @include('programmes.education')
+    @include('programmes.welfare')
+    @include('programmes.blood-network')
+    @include('programmes.get-involved')
+  </div>
 </x-layouts.app>

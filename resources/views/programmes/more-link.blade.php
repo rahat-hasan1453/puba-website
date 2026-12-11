@@ -1,0 +1,1 @@
+<a class="more" href="{{ $href }}">{{ $text }}<svg class="icon" width="18" height="18" viewBox="0 0 18 18" stroke-width="1.125" aria-hidden="true"><path d="M3.75 9h10.5M9.75 13.5 14.25 9 9.75 4.5"/></svg></a>
