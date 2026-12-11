@@ -25,8 +25,8 @@
             <label>District / city<input name="city" placeholder="Dhaka" autocomplete="address-level2"></label>
           </div>
           <div class="two sends">
-            <a class="btn btn-red" href="#blood">Register as a donor <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-red-o" href="#blood">Update details <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-red" href="{{ route('blood-support') }}#register">Register as a donor <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-red-o" href="{{ route('blood-support') }}#register">Update details <span aria-hidden="true">↗</span></a>
           </div>
           <small>The live PUBA Blood Support system, opens in a new tab.</small>
         </form>

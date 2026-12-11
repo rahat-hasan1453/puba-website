@@ -3,7 +3,7 @@
   <p class="lead">A community built on mutual respect, trust, brotherhood and cooperation&nbsp;— connecting graduates for careers, welfare and service to society.</p>
   <div class="cta">
     <a class="btn btn-navy" href="{{ route('membership') }}"><img class="cap" src="{{ asset('images/home/cap-icon.webp') }}" alt="">Become a Member</a>
-    <a class="btn btn-glass" href="#blood"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" stroke-width="1.667" aria-hidden="true"><path d="M10 18.333a5.833 5.833 0 0 0 5.833-5.833c0-1.667-.833-3.25-2.5-4.583S10.417 4.583 10 2.5c-.417 2.083-1.667 4.083-3.333 5.417-1.667 1.333-2.5 2.916-2.5 4.583A5.833 5.833 0 0 0 10 18.333Z"/></svg>Find a Blood Donor</a>
+    <a class="btn btn-glass" href="{{ route('blood-support') }}#search"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" stroke-width="1.667" aria-hidden="true"><path d="M10 18.333a5.833 5.833 0 0 0 5.833-5.833c0-1.667-.833-3.25-2.5-4.583S10.417 4.583 10 2.5c-.417 2.083-1.667 4.083-3.333 5.417-1.667 1.333-2.5 2.916-2.5 4.583A5.833 5.833 0 0 0 10 18.333Z"/></svg>Find a Blood Donor</a>
   </div>
   <div class="proof"><img src="{{ asset('images/home/avatars.webp') }}" width="98" height="32" alt="">Join 2,000+ graduates from 40+ private universities</div>
 </section>
