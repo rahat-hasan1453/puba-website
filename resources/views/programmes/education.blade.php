@@ -1,9 +1,9 @@
 <section class="prow blue-t" id="education" aria-labelledby="pr2">
   <div class="wrap">
     <div class="prow-in boxed">
-      <div class="content">
-        <svg class="art icon" width="160" height="64" viewBox="0 0 160 64" stroke-width="1.25" aria-hidden="true"><path d="m24 22 12 12-12 12-12-12 12-12ZM19 34h10M26 37l3-3-3-3M36 34h18v-6h20v-6h20v-6h18M112 16h34M140 22l6-6-6-6M44 52h1.48M120 52h-1.48M49.43 52h2.96M56.34 52h2.96M63.25 52h2.96M70.16 52h2.96M77.06 52h2.97M83.97 52h2.97M90.88 52h2.96M97.79 52h2.96M104.7 52h2.96M111.61 52h2.96M54 48v8M74 48v8M94 48v8M114 48v8"/></svg>
-        <div><p class="label">02 · Education &amp; professional development</p><h2 id="pr2">Grow your career with 2,000 colleagues</h2></div>
+      <div class="content" data-draw>
+        @include('programmes.icon-education')
+        <div><p class="ptag">02 · Education &amp; professional development</p><h2 id="pr2">Grow your career with 2,000 colleagues</h2></div>
         <p class="desc">Professional forums, mentoring and scholarships turn our network into a career engine — for members and the next generation.</p>
         @include('programmes.initiatives', ['items' => [
           ['<path d="M11.667 17.5 20 13.333l8.333 4.167L20 21.667 11.667 17.5ZM15 19.167v4.166c2.5 1.667 7.5 1.667 10 0v-4.166M28.333 17.5v5"/>', 'Scholarships', 'For deserving students.'],

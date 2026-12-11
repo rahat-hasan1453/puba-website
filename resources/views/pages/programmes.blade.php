@@ -8,7 +8,11 @@
     @include('programmes.brotherhood')
     @include('programmes.education')
     @include('programmes.welfare')
-    @include('programmes.blood-network')
+    @include('programmes.blood-support')
     @include('programmes.get-involved')
   </div>
+
+  @push('head')
+    @vite(['resources/js/programmes.js', 'resources/js/home.js'])
+  @endpush
 </x-layouts.app>

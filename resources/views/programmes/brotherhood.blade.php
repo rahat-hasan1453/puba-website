@@ -5,9 +5,9 @@
       <img class="inset" src="{{ asset('images/programmes/family-gathering.webp') }}" alt="Members sharing a meal at a family gathering" loading="lazy">
       <span class="gtag"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.334 5.333a2.333 2.333 0 1 1-4.667 0 2.333 2.333 0 0 1 4.667 0ZM1.667 13.333a4.333 4.333 0 0 1 8.667 0M10.667 3a2.333 2.333 0 0 1 0 4.667M12 9.333a4.333 4.333 0 0 1 2.334 4"/></svg>Grand Reunion 2025</span>
     </div>
-    <div class="content">
-      <svg class="art icon" width="160" height="64" viewBox="0 0 160 64" stroke-width="1.25" aria-hidden="true"><path d="M8 32h38M58 32a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM74 18a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM74 46a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM90 32a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM56.5 28l7-6M56.5 36l7 6M72.5 22l7 6M72.5 42l7-6M68 24v16M90 32h1.429M110 32h-1.429M95.238 32h2.857M101.905 32h2.857M116 32h34M144 38l6-6-6-6"/></svg>
-      <div><p class="label">01 · Brotherhood &amp; communication</p><h2 id="pr1">Stay close to the people who shaped you</h2></div>
+    <div class="content" data-draw>
+      @include('programmes.icon-brotherhood')
+      <div><p class="ptag">01 · Brotherhood &amp; communication</p><h2 id="pr1">Stay close to the people who shaped you</h2></div>
       <p class="desc">Reunions, family gatherings and a trusted member directory keep graduates from every campus connected long after convocation.</p>
       @include('programmes.initiatives', ['items' => [
         ['<path d="M20.416 16.667a2.917 2.917 0 1 1-5.833 0 2.917 2.917 0 0 1 5.833 0ZM12.083 26.667a5.417 5.417 0 0 1 10.833 0M23.333 13.75a2.917 2.917 0 0 1 0 5.833M25 21.667a5.417 5.417 0 0 1 2.916 5"/>', 'Grand reunions', 'Our biggest night of the year.'],

@@ -5,9 +5,9 @@
       <img class="inset" src="{{ asset('images/programmes/welfare-meeting.webp') }}" alt="Members at a PUBA welfare meeting" loading="lazy">
       <span class="gtag"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.333S2.667 10.333 2.667 6.667A2.667 2.667 0 0 1 8 4.8a2.667 2.667 0 0 1 5.333 1.867C13.333 10.333 8 13.333 8 13.333Z"/></svg>Community day</span>
     </div>
-    <div class="content">
-      <svg class="art icon" width="160" height="64" viewBox="0 0 160 64" stroke-width="1.25" aria-hidden="true"><path d="M8 32h18M40 18l14 14-14 14-14-14 14-14ZM40 26v12M34 32h12M54 32h92M140 38l6-6-6-6M62 32c16 0 20-18 38-18h30M124 20l6-6-6-6M124 44l6 6-6 6"/><path d="M62 32c16 0 20 18 38 18h30" stroke-dasharray="3.2 4.1"/></svg>
-      <div><p class="label">03 · Welfare &amp; national development</p><h2 id="pr3">Show up when it matters most</h2></div>
+    <div class="content" data-draw>
+      @include('programmes.icon-welfare')
+      <div><p class="ptag">03 · Welfare &amp; national development</p><h2 id="pr3">Show up when it matters most</h2></div>
       <p class="desc">From a midnight blood request to long-term family support, members stand together — and serve the wider community too.</p>
       @include('programmes.initiatives', ['items' => [
         ['<path d="M20 12.5s5 5.417 5 9.167a5 5 0 0 1-10 0C15 17.917 20 12.5 20 12.5Z"/>', 'Blood donation network', '500+ donors on call.'],
