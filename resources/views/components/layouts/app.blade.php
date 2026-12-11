@@ -1,4 +1,4 @@
-@props(['title' => null, 'description' => null, 'home' => false])
+@props(['title' => null, 'description' => null, 'home' => false, 'header' => null])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -14,7 +14,8 @@
 <body @class(['inner-page' => ! $home])>
     <a class="skip" href="#main">Skip to content</a>
     @include('partials.icons')
-    @include('partials.header')
+    {{-- header: 'dark' or 'light'; the homepage opens on a photo, so it defaults to dark --}}
+    <x-site-header :theme="$header ?? ($home ? 'dark' : 'light')" />
 
     <main id="main">
         {{ $slot }}

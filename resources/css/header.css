@@ -1,0 +1,53 @@
+/*
+ * Site header (Figma: Site/Header v3, 123:3383), markup in components/site-header.blade.php.
+ * It floats over the top of every page. Two themes: light (default) and .header-dark,
+ * for pages that open on a photo. No bottom stroke in either.
+ */
+.header{position:absolute;inset:0 0 auto;z-index:10;background:linear-gradient(#fff3 40%,#fff0);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;height:88px;gap:24px}
+.logo img{width:201px;height:40px}
+.nav{display:flex;gap:clamp(16px,1.85vw,32px)}
+.nav a{display:flex;align-items:center;gap:8px}
+.nav a,.login,.lang{padding:10px 0}
+.nav a:hover,.login:hover,.lang:hover{text-decoration:underline;text-underline-offset:6px}
+.nav-dot{width:8px;height:8px}
+.actions{display:flex;align-items:center;gap:24px}
+.lang{display:flex;align-items:center;gap:8px;font-size:15px}
+.login{font-weight:600}
+.btn-mark{display:grid;flex:none;width:20px;height:20px;justify-items:start}
+.btn-mark img{width:19.762px;height:20px;max-width:none}
+.burger{display:none;width:48px;height:48px;border:0;background:none;cursor:pointer;place-items:center}
+
+/* Dark theme: white text straight on the photo */
+.header-dark{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff}
+.header-dark .nav a{color:#ffffffcc}
+.header-dark .nav a:hover,.header-dark .nav a[aria-current=page]{color:#fff}
+.header-dark .login{font-size:16px}
+
+/* Logo built from the Figma vectors (white lettering) for the dark theme */
+.logo-v3{display:flex;align-items:center;gap:10.817px}
+.logo-v3 img{max-width:none}
+.logo .logo-mark{width:39.523px;height:40px}
+.logo-words{display:grid;gap:.19px}
+.logo .logo-words img:first-child{width:132.976px;height:17.078px}
+.logo .logo-words img:last-child{width:150.752px;height:13.267px}
+
+@media(max-width:1240px){
+  .burger{display:grid}
+  .nav{display:none;position:absolute;left:0;right:0;top:80px;margin:0 20px;padding:12px 20px;flex-direction:column;gap:0;border-radius:16px;background:#fff;box-shadow:0 20px 50px #141a2433}
+  .nav a,.header-dark .nav a{padding:14px 0;border-bottom:1px solid #eef0f4;color:var(--ink)}
+  .nav a:last-child{border:0}
+  .open .nav{display:flex}
+  .actions{margin-left:auto}
+}
+@media(max-width:640px){
+  .header .wrap{height:72px;gap:12px}
+  .logo img{width:150px;height:auto}
+  .logo .logo-mark{width:30px;height:auto}
+  .logo .logo-words img:first-child{width:110px;height:auto}
+  .logo .logo-words img:last-child{width:125px;height:auto}
+  .lang,.login{display:none}
+  .header .btn{min-height:44px;padding:10px 14px;font-size:14px}
+  .header .btn-mark{display:none}
+  .burger{width:44px;margin-right:-10px}
+}
