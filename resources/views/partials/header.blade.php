@@ -1,10 +1,13 @@
 @php
     $nav = ['about' => 'About', 'membership' => 'Membership', 'programmes' => 'Programmes', 'events' => 'Events', 'contact' => 'Contact'];
+    // Pages whose hero is dark pass header="dark" to <x-layouts.app>: white nav text and the white
+    // wordmark from Figma Site/Header v3 (dark), drawn as the mark plus the two lines of the name
+    $dark = isset($attributes) && $attributes->get('header') === 'dark';
 @endphp
 
-<header class="header">
+<header @class(['header', 'header-dark' => $dark])>
   <div class="wrap">
-    <a class="logo" href="{{ route('home') }}"><img src="{{ asset('images/home/logo.webp') }}" width="201" height="40" alt="Private University Brothers Association, home"></a>
+    <a class="logo" href="{{ route('home') }}">@if ($dark)<span class="logo-light" role="img" aria-label="Private University Brothers Association, home"><img class="logo-mark" src="{{ asset('images/membership-page/logo-light-mark.svg') }}" width="39.5231" height="40" alt=""><span><img class="logo-l1" src="{{ asset('images/membership-page/logo-light-line1.svg') }}" width="132.976" height="17.0782" alt=""><img class="logo-l2" src="{{ asset('images/membership-page/logo-light-line2.svg') }}" width="150.752" height="13.2669" alt=""></span></span>@else<img src="{{ asset('images/home/logo.webp') }}" width="201" height="40" alt="Private University Brothers Association, home">@endif</a>
     <nav class="nav" id="nav" aria-label="Main">
       @foreach ($nav as $route => $label)
         <a href="{{ route($route) }}" @if (request()->routeIs($route)) aria-current="page" @endif>{{ $label }}</a>
