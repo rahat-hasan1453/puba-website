@@ -59,3 +59,32 @@
     </dl>
   </div>
 </section>
+
+@push('scripts')
+<script>
+  // Member card: tilts and drifts toward the pointer while the mouse is over it, then settles back
+  (() => {
+    const visual = document.querySelector('.mp-visual');
+    const card = visual?.querySelector('.mp-card');
+    if (!card || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const set = (rx, ry, tx, ty) => {
+      card.style.setProperty('--rx', rx + 'deg');
+      card.style.setProperty('--ry', ry + 'deg');
+      card.style.setProperty('--tx', tx + 'px');
+      card.style.setProperty('--ty', ty + 'px');
+    };
+    visual.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = visual.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;   // -0.5 … 0.5
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.classList.add('moving');
+      set((-y * 14).toFixed(2), (x * 18).toFixed(2), (x * 24).toFixed(1), (y * 18).toFixed(1));
+    });
+    visual.addEventListener('pointerleave', () => {
+      card.classList.remove('moving');
+      set(0, 0, 0, 0);
+    });
+  })();
+</script>
+@endpush
