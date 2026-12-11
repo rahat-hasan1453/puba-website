@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="64" viewBox="0 0 160 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <title>Brotherhood &amp; communication</title>
+  <path d="M8 32H46"/>
+  <circle cx="52" cy="32" r="6"/><circle cx="68" cy="18" r="6"/><circle cx="68" cy="46" r="6"/><circle cx="84" cy="32" r="6"/>
+  <path d="M56.5 28 63.5 22M56.5 36 63.5 42M72.5 22 79.5 28M72.5 42 79.5 36M68 24V40"/>
+  <path d="M90 32H110" stroke-dasharray="3 4"/>
+  <path d="M116 32H150M144 26l6 6-6 6"/>
+</svg>

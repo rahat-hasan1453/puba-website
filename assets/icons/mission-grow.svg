@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="64" viewBox="0 0 160 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <title>Mission · Grow</title>
+  <path d="M8 52H70"/>
+  <path d="M40 52V30"/>
+  <path d="M40 40C40 33 34 29 27 29 27 36 33 40 40 40Z"/>
+  <path d="M40 34C40 26 47 22 54 22 54 30 47 34 40 34Z"/>
+  <path d="M80 52H150" stroke-dasharray="3 4"/>
+  <path d="M70 52C100 52 102 16 132 16H146M140 10l6 6-6 6"/>
+</svg>

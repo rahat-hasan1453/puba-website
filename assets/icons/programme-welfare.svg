@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="64" viewBox="0 0 160 64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <title>Welfare &amp; national development</title>
+  <path d="M8 32H26"/>
+  <path d="M40 18 54 32 40 46 26 32Z"/>
+  <path d="M40 26V38M34 32H46"/>
+  <path d="M54 32H146M140 26l6 6-6 6"/>
+  <path d="M62 32C78 32 82 14 100 14H130M124 8l6 6-6 6"/>
+  <path d="M62 32C78 32 82 50 100 50H130" stroke-dasharray="3 4"/>
+  <path d="M124 44l6 6-6 6"/>
+</svg>
