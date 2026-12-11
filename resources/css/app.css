@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './site.css';
 @import './about.css';
+@import './about-page.css';
 @import './footer.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
