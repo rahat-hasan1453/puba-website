@@ -46,7 +46,7 @@ class MembershipPageTest extends TestCase
         $this->get('/membership')
             ->assertSee('<body class="inner-page flush">', false)
             ->assertSee('<header class="header header-dark">', false)
-            ->assertSee('images/membership-page/logo-light-mark.svg');
+            ->assertSee('images/home2/logo-mark.svg'); // white wordmark, from components/site-header
     }
 
     public function test_other_pages_keep_the_light_header_and_offset(): void

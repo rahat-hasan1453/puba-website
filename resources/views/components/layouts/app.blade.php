@@ -1,4 +1,4 @@
-@props(['title' => null, 'description' => null, 'home' => false, 'flush' => false /* flush: first section runs under the floating header (no 88px offset) */])
+@props(['title' => null, 'description' => null, 'home' => false, 'header' => null, 'flush' => false /* flush: first section runs under the floating header (no 88px offset) */])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -14,7 +14,8 @@
 <body @class(['inner-page' => ! $home, 'flush' => $flush])>
     <a class="skip" href="#main">Skip to content</a>
     @include('partials.icons')
-    @include('partials.header')
+    {{-- header: 'dark' or 'light' (default) --}}
+    <x-site-header :theme="$header ?? 'light'" />
 
     <main id="main">
         {{ $slot }}
