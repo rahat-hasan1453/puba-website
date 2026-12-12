@@ -93,7 +93,10 @@
   & .card li span{color:var(--ink)}
   & .card small{display:block;margin-top:2px;font-size:12px;font-weight:500;line-height:16px;color:var(--mute)}
   & .card a:not(.btn):hover{text-decoration:underline;text-underline-offset:3px}
-  & .card .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  & .card .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+  /* Figma 'Get directions': 189.7 × 48, mark 24 × 24 (no border, so 12px padding gives 48) */
+  & .card .btn-navy{border-width:0}
+  & .card .btn .cap{flex:none;width:24px;height:24px}
 
 
   @media(max-width:1240px){

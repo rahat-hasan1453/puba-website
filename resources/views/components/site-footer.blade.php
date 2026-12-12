@@ -17,7 +17,7 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="f-brand">
-        <img src="{{ asset('images/footer/brand-logo.webp') }}" width="129.436" height="131" alt="PUBA">
+        <img src="{{ asset('images/footer/brand-logo.svg') }}" width="129.436" height="131" alt="PUBA">
         <p>A non-political, non-profit brotherhood of private university graduates, serving members and society for a better Bangladesh.</p>
       </div>
       <nav class="cols" aria-label="Footer">
