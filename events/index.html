@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Events | PUBA</title>
+    <meta name="description" content="Reunions, seminars, blood drives and cultural evenings organised by members, for members and their families.">
+
+    <link rel="preload" as="font" href="/puba-website/build/assets/belleza-400-normal-D62PTej2.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/inter-400-normal-C38fXH4l.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/inter-500-normal-Cerq10X2.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/inter-600-normal-LgqL8muc.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/inter-700-normal-Yt3aPRUw.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/noto-sans-bengali-400-normal-DiV_iq0_.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/noto-sans-bengali-500-normal-CcYSFWJv.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/noto-sans-bengali-600-normal-BokLars8.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/kaushan-script-400-normal-DtTcRpVb.woff2" type="font/woff2" crossorigin="anonymous" />
+<style>
+@font-face {
+  font-family: "Belleza";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/belleza-400-normal-D62PTej2.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Belleza";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/belleza-400-normal-DdR__95J.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-400-normal-C38fXH4l.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-400-normal-CyCys3Eg.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-500-normal-Cerq10X2.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-500-normal-BL9OpVg8.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-600-normal-LgqL8muc.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-600-normal-CiBQ2DWP.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-700-normal-Yt3aPRUw.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-700-normal-BLAVimhd.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/noto-sans-bengali-400-normal-DiV_iq0_.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/noto-sans-bengali-400-normal-BNmU3xSe.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/puba-website/build/assets/noto-sans-bengali-500-normal-CcYSFWJv.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/puba-website/build/assets/noto-sans-bengali-500-normal-D2CGPErm.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/puba-website/build/assets/noto-sans-bengali-600-normal-BokLars8.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/puba-website/build/assets/noto-sans-bengali-600-normal-KNvJZft-.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Kaushan Script";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/kaushan-script-400-normal-DtTcRpVb.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Kaushan Script";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/kaushan-script-400-normal-DZZZR3n8.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root {
+  --font-belleza: "Belleza";
+  --font-inter: "Inter";
+  --font-noto-sans-bengali: "Noto Sans Bengali";
+  --font-kaushan-script: "Kaushan Script";
+}
+
+.font-belleza {
+  font-family: var(--font-belleza);
+}
+
+.font-inter {
+  font-family: var(--font-inter);
+}
+
+.font-noto-sans-bengali {
+  font-family: var(--font-noto-sans-bengali);
+}
+
+.font-kaushan-script {
+  font-family: var(--font-kaushan-script);
+}
+</style>    <link rel="preload" as="style" href="/puba-website/build/assets/app-MFpGG-m4.css" /><link rel="modulepreload" as="script" href="/puba-website/build/assets/app-CnXYYmmJ.js" /><link rel="stylesheet" href="/puba-website/build/assets/app-MFpGG-m4.css" /><script type="module" src="/puba-website/build/assets/app-CnXYYmmJ.js"></script>    </head>
+<body class="inner-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path stroke-width="1.5" d="M4.167 10h11.666M10.833 15l5-5-5-5"/></symbol>
+  <symbol id="i-diag" viewBox="0 0 24 24"><path stroke-width="2" d="M18 6 6 18M8 6h10v10"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 16 16"><path stroke-width="1.5" d="M8 14S3.667 9.867 3.667 6.667a4.333 4.333 0 0 1 8.666 0C12.333 9.867 8 14 8 14Zm1.533-7.333a1.533 1.533 0 1 1-3.066 0 1.533 1.533 0 0 1 3.066 0Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 16 16"><path stroke-width="1.5" d="M8 5v3l2 1.333M13.667 8A5.667 5.667 0 1 1 2.333 8a5.667 5.667 0 0 1 11.334 0Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.167" stroke-width="1.375"/><path stroke-width="1.467" d="m7.333 11.458 2.475 2.475 4.859-4.95"/></symbol>
+</svg>
+    
+    <header class="header">
+  <div class="wrap">
+    <a class="logo" href="/puba-website/" aria-label="Private University Brothers Association, home">
+              <img src="/puba-website/images/home/logo.webp" width="201" height="40" alt="">
+          </a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+              <a href="/puba-website/about/" >
+          About
+        </a>
+              <a href="/puba-website/programmes/" >
+          Programmes
+        </a>
+              <a href="/puba-website/events/"  aria-current="page" >
+          Events
+        </a>
+              <a href="/puba-website/membership/" >
+          Membership
+        </a>
+              <a href="/puba-website/blood-support/" >
+          <img class="nav-dot" src="/puba-website/images/home2/nav-dot.svg" width="8" height="8" alt="">Blood support
+        </a>
+              <a href="/puba-website/contact/" >
+          Contact
+        </a>
+          </nav>
+
+    <div class="actions">
+      <a class="lang" href="#" lang="bn" hreflang="bn">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 18 18" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="7.5"/><path d="M9 1.5a11 11 0 0 0 0 15 11 11 0 0 0 0-15ZM1.5 9h15"/></svg>
+                বাংলা
+      </a>
+      <a class="login" href="#">Login</a>
+      <a class="btn btn-navy" href="/puba-website/membership/"><span class="btn-mark"><img src="/puba-website/images/home2/brand-mark.svg" width="19.762" height="20" alt=""></span>Join PUBA</a>
+    </div>
+
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+    <main id="main">
+        <div class="events-page">
+    <section class="ev-hero" aria-labelledby="ev-title">
+  <div class="wrap">
+    <div class="ev-intro">
+      <div>
+        <nav class="ev-crumb" aria-label="Breadcrumb">
+          <a href="/puba-website/">Home</a>
+          <svg class="icon" width="12" height="12" viewBox="0 0 12 12" stroke-width=".75" aria-hidden="true"><path d="M4.5 3 7.5 6l-3 3"/></svg>
+          <span aria-current="page">Events</span>
+        </nav>
+        <h1 id="ev-title">Gatherings that bring us home.</h1>
+      </div>
+      <div class="ev-side" data-draw-card>
+        
+        <img class="ev-line" data-draw data-draw-spread="1.4" src="/puba-website/images/events/line-gathering.svg" width="200" height="80" alt="">
+        <p>Reunions, seminars, blood drives and cultural evenings — organised by members, for members and their families.</p>
+        <a class="ev-sub" href="#"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" stroke-width="1.125" aria-hidden="true"><path d="M3.75 3.75h10.5c.828 0 1.5.672 1.5 1.5v9c0 .828-.672 1.5-1.5 1.5H3.75c-.828 0-1.5-.672-1.5-1.5v-9c0-.828.672-1.5 1.5-1.5ZM12 2.25v3M6 2.25v3M2.25 7.5h13.5M9 9.75v3.75M7.125 11.625h3.75"/></svg>Subscribe to the events calendar</a>
+      </div>
+    </div>
+
+    <article class="ev-featured" aria-labelledby="ev-f-title">
+      <div class="ev-f-photo">
+        <img src="/puba-website/images/home/event-career.webp" width="1300" height="601" alt="PUBA members on stage at the 3rd Reunion 2025">
+        <span class="ev-chip"><span class="dot" aria-hidden="true"></span>Last year: 600+ members &amp; families attended</span>
+      </div>
+      <div class="ev-f-info">
+        <div class="ev-f-stack">
+          <p class="ev-date big"><b>15</b>Jan</p>
+          <div>
+            <p class="eyebrow">Featured event</p>
+            <h2 id="ev-f-title">PUBA Winter Fest &amp; Cultural Evening 2027</h2>
+          </div>
+          <ul class="ev-meta">
+            <li><svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.333 3.333h9.334c.736 0 1.333.597 1.333 1.334v8c0 .736-.597 1.333-1.333 1.333H3.333A1.333 1.333 0 0 1 2 12.667v-8c0-.737.597-1.334 1.333-1.334ZM10.667 2v2.667M5.333 2v2.667M2 6.667h12"/></svg>Fri, 15 Jan 2027 · 9:00 AM – 10:00 PM</li>
+            <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ev-pin"/></svg>Dhaka · venue announced to ticket holders</li>
+          </ul>
+                      <div class="ev-countdown" data-countdown="2027-01-15T09:00:00+06:00">
+  <p class="ev-cd-label">Starts in</p>
+  <p class="ev-cd-units" role="timer" aria-live="off">
+          <span class="ev-cd-unit"><b data-unit="d">33</b>Days</span>
+      <span class="ev-cd-sep" aria-hidden="true">:</span>          <span class="ev-cd-unit"><b data-unit="h">20</b>Hours</span>
+      <span class="ev-cd-sep" aria-hidden="true">:</span>          <span class="ev-cd-unit"><b data-unit="m">31</b>Mins</span>
+      <span class="ev-cd-sep" aria-hidden="true">:</span>          <span class="ev-cd-unit"><b data-unit="s">53</b>Secs</span>
+            </p>
+</div>
+                    <p class="ev-going"><span class="ev-faces" aria-hidden="true">
+      <img src="/puba-website/images/events/face-1.webp" width="28" height="28" alt="" loading="lazy">
+      <img src="/puba-website/images/events/face-2.webp" width="28" height="28" alt="" loading="lazy">
+      <img src="/puba-website/images/events/face-3.webp" width="28" height="28" alt="" loading="lazy">
+      <img src="/puba-website/images/events/face-4.webp" width="28" height="28" alt="" loading="lazy">
+  </span>
+248 members going</p>
+        </div>
+        <div class="ev-row">
+          <a class="btn btn-navy" href="#"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" stroke-width="1.5" aria-hidden="true"><path d="M3.333 5.833c0-.46.373-.833.834-.833h11.666c.46 0 .834.373.834.833V8.03a2.083 2.083 0 0 0 0 3.94v2.197c0 .46-.373.833-.834.833H4.167a.833.833 0 0 1-.834-.833V11.97a2.083 2.083 0 0 0 0-3.94V5.833ZM12.5 5v1.667M12.5 9.167v1.666M12.5 13.333V15"/></svg>Get your ticket</a>
+                    <a class="btn btn-line" href="data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-%2F%2FPUBA%2F%2FEvents%2F%2FEN%0D%0ABEGIN%3AVEVENT%0D%0AUID%3A20270115T030000Z-winter-fest%40puba%0D%0ADTSTAMP%3A20261212T062806Z%0D%0ADTSTART%3A20270115T030000Z%0D%0ADTEND%3A20270115T160000Z%0D%0ASUMMARY%3APUBA%20Winter%20Fest%20%26%20Cultural%20Evening%202027%0D%0ALOCATION%3ADhaka%20%C2%B7%20venue%20announced%20to%20ticket%20holders%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR" download="puba-winter-fest-2027.ics"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" stroke-width="1.5" aria-hidden="true"><path d="M4.167 4.167h11.666c.92 0 1.667.746 1.667 1.666v10c0 .92-.746 1.667-1.667 1.667H4.167c-.92 0-1.667-.746-1.667-1.667v-10c0-.92.746-1.666 1.667-1.666ZM13.333 2.5v3.333M6.667 2.5v3.333M2.5 8.333h15M10 10.833v4.167M7.917 12.917h4.166"/></svg>Add to calendar</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ev-clock" viewBox="0 0 16 16"><path d="M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0Z"/><path d="M8 4.667V8l2 1.333"/></symbol>
+    <symbol id="ev-pin" viewBox="0 0 16 16"><path d="M8 14S3.333 9.867 3.333 6.333a4.667 4.667 0 0 1 9.334 0C12.667 9.867 8 14 8 14Z"/><path d="M9.667 6.333a1.667 1.667 0 1 1-3.334 0 1.667 1.667 0 0 1 3.334 0Z"/></symbol>
+    <symbol id="ev-arrow" viewBox="0 0 18 18"><path stroke-width="1.125" d="M3.75 9h10.5M9.75 13.5 14.25 9 9.75 4.5"/></symbol>
+  </svg>
+</section>
+    <section class="ev-upcoming" id="upcoming" aria-labelledby="ev-up-title">
+  <div class="wrap">
+    <p class="eyebrow mute">What’s on</p>
+    <h2 id="ev-up-title">Upcoming events</h2>
+
+    <div class="ev-filters" role="group" aria-label="Filter events">
+              <button type="button" aria-pressed="true" data-f="all">All events</button>
+              <button type="button" aria-pressed="false" data-f="reunion">Reunions</button>
+              <button type="button" aria-pressed="false" data-f="seminar">Seminars</button>
+              <button type="button" aria-pressed="false" data-f="blood">Blood drives</button>
+              <button type="button" aria-pressed="false" data-f="cultural">Cultural</button>
+              <button type="button" aria-pressed="false" data-f="agm">General assembly</button>
+          </div>
+
+    <ul class="ev-grid" aria-live="polite">
+              <li class="ev-card" data-cat="cultural">
+          <div class="ev-photo">
+            <img src="/puba-website/images/events/winter-fest.webp" alt="" loading="lazy">
+            <p class="ev-date"><b>15</b>Jan</p>
+            <span class="ev-tag amber">Cultural</span>
+          </div>
+          <div class="ev-body">
+            <h3>Winter Fest &amp; Cultural Evening 2027</h3>
+            <ul class="ev-meta">
+              <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ev-clock"/></svg>Fri · 9:00 AM – 10:00 PM</li>
+              <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ev-pin"/></svg>Dhaka</li>
+            </ul>
+            <div class="ev-foot">
+              <p class="ev-going sm"><span class="ev-faces" aria-hidden="true">
+      <img src="/puba-website/images/events/face-1.webp" width="28" height="28" alt="" loading="lazy">
+      <img src="/puba-website/images/events/face-2.webp" width="28" height="28" alt="" loading="lazy">
+      <img src="/puba-website/images/events/face-3.webp" width="28" height="28" alt="" loading="lazy">
+  </span>
+248 going</p>
+              <a class="ev-reg" href="#">Register<span class="sr"> for Winter Fest &amp; Cultural Evening 2027</span><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#ev-arrow"/></svg></a>
+            </div>
+          </div>
+        </li>
+              <li class="ev-card" data-cat="blood">
+          <div class="ev-photo">
+            <img src="/puba-website/images/events/blood-camp.webp" alt="" loading="lazy">
+            <p class="ev-date"><b>24</b>Jan</p>
+            <span class="ev-tag red">Blood drive</span>
+          </div>
+          <div class="ev-body">
+            <h3>Blood donation camp — Dhanmondi chapter</h3>
+            <ul class="ev-meta">
+              <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ev-clock"/></svg>Sun · 10:00 AM – 4:00 PM</li>
+              <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ev-pin"/></svg>Dhanmondi, Dhaka</li>
+            </ul>
+            <div class="ev-foot">
+              <p class="ev-going sm"><span class="ev-faces" aria-hidden="true">
+      <img src="/puba-website/images/events/face-1.webp" width="28" height="28" alt="" loading="lazy">
+      <img src="/puba-website/images/events/face-2.webp" width="28" height="28" alt="" loading="lazy">
+      <img src="/puba-website/images/events/face-3.webp" width="28" height="28" alt="" loading="lazy">
+  </span>
+64 going</p>
+              <a class="ev-reg" href="#">Register<span class="sr"> for Blood donation camp — Dhanmondi chapter</span><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#ev-arrow"/></svg></a>
+            </div>
+          </div>
+        </li>
+              <li class="ev-card" data-cat="seminar">
+          <div class="ev-photo">
+            <img src="/puba-website/images/events/fintech-talk.webp" alt="" loading="lazy">
+            <p class="ev-date"><b>07</b>Feb</p>
+            <span class="ev-tag navy">Seminar</span>
+          </div>
+          <div class="ev-body">
+            <h3>Career talk: breaking into fintech</h3>
+            <ul class="ev-meta">
+              <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ev-clock"/></svg>Sun · 6:30 PM – 8:30 PM</li>
+              <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ev-pin"/></svg>Gulshan, Dhaka</li>
+            </ul>
+            <div class="ev-foot">
+              <p class="ev-going sm"><span class="ev-faces" aria-hidden="true">
+      <img src="/puba-website/images/events/face-1.webp" width="28" height="28" alt="" loading="lazy">
+      <img src="/puba-website/images/events/face-2.webp" width="28" height="28" alt="" loading="lazy">
+      <img src="/puba-website/images/events/face-3.webp" width="28" height="28" alt="" loading="lazy">
+  </span>
+112 going</p>
+              <a class="ev-reg" href="#">Register<span class="sr"> for Career talk: breaking into fintech</span><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#ev-arrow"/></svg></a>
+            </div>
+          </div>
+        </li>
+              <li class="ev-card" data-cat="cultural">
+          <div class="ev-photo">
+            <img src="/puba-website/images/events/language-day.webp" alt="" loading="lazy">
+            <p class="ev-date"><b>21</b>Feb</p>
+            <span class="ev-tag amber">Cultural</span>
+          </div>
+          <div class="ev-body">
+            <h3>Language Day tribute &amp; poetry evening</h3>
+            <ul class="ev-meta">
+              <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ev-clock"/></svg>Sat · 5:00 PM – 9:00 PM</li>
+              <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ev-pin"/></svg>Dhaka</li>
+            </ul>
+            <div class="ev-foot">
+              <p class="ev-going sm"><span class="ev-faces" aria-hidden="true">
+      <img src="/puba-website/images/events/face-1.webp" width="28" height="28" alt="" loading="lazy">
+      <img src="/puba-website/images/events/face-2.webp" width="28" height="28" alt="" loading="lazy">
+      <img src="/puba-website/images/events/face-3.webp" width="28" height="28" alt="" loading="lazy">
+  </span>
+86 going</p>
+              <a class="ev-reg" href="#">Register<span class="sr"> for Language Day tribute &amp; poetry evening</span><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#ev-arrow"/></svg></a>
+            </div>
+          </div>
+        </li>
+              <li class="ev-card" data-cat="agm">
+          <div class="ev-photo">
+            <img src="/puba-website/images/events/agm.webp" alt="" loading="lazy">
+            <p class="ev-date"><b>08</b>Mar</p>
+            <span class="ev-tag green">General assembly</span>
+          </div>
+          <div class="ev-body">
+            <h3>Annual general meeting &amp; committee election</h3>
+            <ul class="ev-meta">
+              <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ev-clock"/></svg>Mon · 3:00 PM – 8:00 PM</li>
+              <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ev-pin"/></svg>Dhaka</li>
+            </ul>
+            <div class="ev-foot">
+              <p class="ev-going sm"><span class="ev-faces" aria-hidden="true">
+      <img src="/puba-website/images/events/face-1.webp" width="28" height="28" alt="" loading="lazy">
+      <img src="/puba-website/images/events/face-2.webp" width="28" height="28" alt="" loading="lazy">
+      <img src="/puba-website/images/events/face-3.webp" width="28" height="28" alt="" loading="lazy">
+  </span>
+310 going</p>
+              <a class="ev-reg" href="#">Register<span class="sr"> for Annual general meeting &amp; committee election</span><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#ev-arrow"/></svg></a>
+            </div>
+          </div>
+        </li>
+              <li class="ev-card" data-cat="reunion">
+          <div class="ev-photo">
+            <img src="/puba-website/images/events/iftar.webp" alt="" loading="lazy">
+            <p class="ev-date"><b>14</b>Mar</p>
+            <span class="ev-tag amber">Reunion</span>
+          </div>
+          <div class="ev-body">
+            <h3>Iftar mahfil 2027 with families</h3>
+            <ul class="ev-meta">
+              <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ev-clock"/></svg>Sun · 5:30 PM – 8:00 PM</li>
+              <li><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#ev-pin"/></svg>Banani, Dhaka</li>
+            </ul>
+            <div class="ev-foot">
+              <p class="ev-going sm"><span class="ev-faces" aria-hidden="true">
+      <img src="/puba-website/images/events/face-1.webp" width="28" height="28" alt="" loading="lazy">
+      <img src="/puba-website/images/events/face-2.webp" width="28" height="28" alt="" loading="lazy">
+      <img src="/puba-website/images/events/face-3.webp" width="28" height="28" alt="" loading="lazy">
+  </span>
+190 going</p>
+              <a class="ev-reg" href="#">Register<span class="sr"> for Iftar mahfil 2027 with families</span><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#ev-arrow"/></svg></a>
+            </div>
+          </div>
+        </li>
+          </ul>
+
+    <p class="ev-none" hidden>No upcoming events in this category yet. <button type="button" class="link" data-reset>Show all events</button></p>
+    <div class="ev-more"><button type="button" class="btn btn-line">Load more events</button></div>
+  </div>
+</section>
+    <section class="ev-past" id="past" aria-labelledby="ev-past-title">
+  <div class="wrap">
+    <header class="ev-past-head">
+      <div>
+        <p class="eyebrow">Past events</p>
+        <h2 id="ev-past-title">Catch up on what you missed</h2>
+      </div>
+      <a class="link" href="#">Open the gallery<svg class="icon" width="20" height="20" viewBox="0 0 20 20" stroke-width="1.5" aria-hidden="true"><path d="M17.5 13.333 13.333 9.167l-7.5 7.5M4.167 3.333h11.666c.92 0 1.667.747 1.667 1.667v10c0 .92-.746 1.667-1.667 1.667H4.167c-.92 0-1.667-.747-1.667-1.667V5c0-.92.746-1.667 1.667-1.667Zm5 5a1.667 1.667 0 1 1-3.334 0 1.667 1.667 0 0 1 3.334 0Z"/></svg></a>
+    </header>
+    <ul class="ev-albums">
+              <li><a href="#">
+          <span class="ph"><img src="/puba-website/images/events/album-reunion.webp" alt="" loading="lazy"></span>
+          <span class="ev-tag navy">Brotherhood</span>
+          <b>3rd Grand Reunion</b>
+          <span class="m">2025 · 214 photos</span>
+        </a></li>
+              <li><a href="#">
+          <span class="ph"><img src="/puba-website/images/events/iftar.webp" alt="" loading="lazy"></span>
+          <span class="ev-tag green">Welfare</span>
+          <b>Iftar mahfil 2026</b>
+          <span class="m">Mar 2026 · 96 photos</span>
+        </a></li>
+              <li><a href="#">
+          <span class="ph"><img src="/puba-website/images/events/album-career-ai.webp" alt="" loading="lazy"></span>
+          <span class="ev-tag amber">Education</span>
+          <b>Career talk: AI at work</b>
+          <span class="m">Sep 2026 · 48 photos</span>
+        </a></li>
+              <li><a href="#">
+          <span class="ph"><img src="/puba-website/images/events/agm.webp" alt="" loading="lazy"></span>
+          <span class="ev-tag line">AGM</span>
+          <b>Annual general meeting</b>
+          <span class="m">Dec 2025 · 64 photos</span>
+        </a></li>
+          </ul>
+  </div>
+</section>
+    <section class="ev-closing" aria-labelledby="ev-close-title">
+  <div class="wrap">
+    <div class="ev-closing-in">
+      <img class="bg" src="/puba-website/images/membership-page/cta-band.webp" width="1600" height="740" alt="" loading="lazy">
+      <div>
+        <p class="eyebrow">Join today</p>
+        <h2 id="ev-close-title">Ready to join 2,000+ graduates?</h2>
+        <p class="copy">Apply in ten minutes. Your digital member card arrives the moment you’re verified.</p>
+      </div>
+      <div class="ev-row">
+        <a class="btn btn-navy" href="/puba-website/membership/"><img src="/puba-website/images/membership-page/puba-mark.svg" width="20" height="20" alt="">Apply for membership</a>
+        <a class="btn btn-glass" href="/puba-website/contact/">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+  </div>
+    </main>
+
+    <footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="f-brand">
+        <img src="/puba-website/images/footer/brand-logo.svg" width="129.436" height="131" alt="PUBA">
+        <p>A non-political, non-profit brotherhood of private university graduates, serving members and society for a better Bangladesh.</p>
+      </div>
+      <nav class="cols" aria-label="Footer">
+                  <div><h3>About</h3><ul>
+                          <li><a href="#">Who we are</a></li>
+                          <li><a href="#">Vision &amp; mission</a></li>
+                          <li><a href="#">Executive committee</a></li>
+                          <li><a href="#">Constitution</a></li>
+                          <li><a href="#">Annual reports</a></li>
+                      </ul></div>
+                  <div><h3>Programmes</h3><ul>
+                          <li><a href="/puba-website/programmes/">Brotherhood &amp; communication</a></li>
+                          <li><a href="/puba-website/programmes/">Education &amp; development</a></li>
+                          <li><a href="/puba-website/programmes/">Welfare &amp; national development</a></li>
+                          <li><a href="/puba-website/#blood">Blood donation network</a></li>
+                          <li><a href="#">Scholarships</a></li>
+                      </ul></div>
+                  <div><h3>Get involved</h3><ul>
+                          <li><a href="/puba-website/membership/">Become a member</a></li>
+                          <li><a href="#">Volunteer</a></li>
+                          <li><a href="#">Donate</a></li>
+                          <li><a href="#">Partner with us</a></li>
+                      </ul></div>
+                  <div><h3>Resources</h3><ul>
+                          <li><a href="#">Notices</a></li>
+                          <li><a href="/puba-website/events/">Events</a></li>
+                          <li><a href="/puba-website/#gallery">Gallery</a></li>
+                          <li><a href="#">News &amp; press</a></li>
+                          <li><a href="#">FAQ</a></li>
+                      </ul></div>
+                  <div><h3>Members</h3><ul>
+                          <li><a href="#">Member login</a></li>
+                          <li><a href="#">Member directory</a></li>
+                          <li><a href="#">University chapters</a></li>
+                      </ul></div>
+              </nav>
+      <div class="f-contact">
+        <a class="btn btn-white" href="/puba-website/membership/">Become a member</a>
+        <address>PUBA Secretariat<br>Dhaka, Bangladesh<br><a href="mailto:info@pubabd.org">info@pubabd.org</a></address>
+        <div class="social">
+          <a href="#" aria-label="Facebook"><img src="/puba-website/images/footer/icon-facebook.svg" width="18" height="18" alt=""></a>
+          <a href="#" aria-label="YouTube"><img src="/puba-website/images/footer/icon-youtube.svg" width="18" height="18" alt=""></a>
+          <a href="#" aria-label="LinkedIn"><img src="/puba-website/images/footer/icon-linkedin.svg" width="18" height="18" alt=""></a>
+        </div>
+      </div>
+    </div>
+    <div class="mark" aria-hidden="true">
+      <div class="mark-in">
+        <img class="mark-icon" src="/puba-website/images/footer/mark-icon.svg" width="225.144" height="227.87" alt="">
+        <img class="mark-l1" src="/puba-website/images/footer/mark-line1.svg" width="740.585" height="95.1137" alt="">
+        <img class="mark-l2" src="/puba-website/images/footer/mark-line2.svg" width="839.584" height="73.8908" alt="">
+      </div>
+    </div>
+  </div>
+  <div class="bottom"><div class="legal">
+    <img class="rule" src="/puba-website/images/footer/divider.svg" width="1463.2" height="245.6" alt="">
+    <img class="shade" src="/puba-website/images/footer/divider-shade.png" width="1448" height="17" alt="">
+    <p>© 2026 Private University Brothers Association (PUBA). All rights reserved. PUBA is a non-political, non-profit organisation of private university graduates in Bangladesh.</p>
+    <nav aria-label="Legal"><a href="#">Privacy policy</a><a href="#">Terms of use</a><a href="/puba-website/contact/">Contact</a></nav>
+  </div></div>
+</footer>
+        <link rel="modulepreload" as="script" href="/puba-website/build/assets/line-draw-C4DngyuH.js" /><script type="module" src="/puba-website/build/assets/line-draw-C4DngyuH.js"></script>    <script>
+  (() => {
+    const filters = document.querySelector('.ev-filters');
+    if (!filters) return;
+    const cards = document.querySelectorAll('.ev-card');
+    const none = document.querySelector('.ev-none');
+    const show = (f) => {
+      let shown = 0;
+      filters.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === f));
+      cards.forEach((c) => { const on = f === 'all' || c.dataset.cat === f; c.hidden = !on; if (on) shown++; });
+      none.hidden = shown > 0;
+    };
+    filters.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.f); });
+    none.querySelector('[data-reset]').addEventListener('click', () => { show('all'); filters.querySelector('button').focus(); });
+  })();
+</script>
+    <script>
+  (() => {
+    const box = document.querySelector('[data-countdown]');
+    if (!box) return;
+    const start = new Date(box.dataset.countdown).getTime();
+    const cells = Object.fromEntries([...box.querySelectorAll('[data-unit]')].map((b) => [b.dataset.unit, b]));
+    const set = (key, n) => {
+      const text = String(n).padStart(2, '0');
+      if (cells[key].textContent !== text) cells[key].textContent = text;
+    };
+    let timer;
+    const tick = () => {
+      const left = Math.max(0, Math.floor((start - Date.now()) / 1000));
+      set('d', Math.floor(left / 86400));
+      set('h', Math.floor((left % 86400) / 3600));
+      set('m', Math.floor((left % 3600) / 60));
+      set('s', left % 60);
+      if (left === 0) {
+        box.querySelector('.ev-cd-label').textContent = 'Happening now';
+        return;
+      }
+      // Line the next update up with the turn of the second
+      timer = setTimeout(tick, 1000 - (Date.now() % 1000) + 10);
+    };
+    tick();
+    // Background tabs throttle timers: catch up as soon as the page is visible again
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) { clearTimeout(timer); tick(); }
+    });
+  })();
+</script>
+  </body>
+</html>

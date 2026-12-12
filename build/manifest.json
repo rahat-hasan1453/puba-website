@@ -1,0 +1,111 @@
+{
+  "_belleza-400-normal-D62PTej2.woff2": {
+    "file": "assets/belleza-400-normal-D62PTej2.woff2",
+    "src": "_belleza-400-normal-D62PTej2.woff2"
+  },
+  "_belleza-400-normal-DdR__95J.woff": {
+    "file": "assets/belleza-400-normal-DdR__95J.woff",
+    "src": "_belleza-400-normal-DdR__95J.woff"
+  },
+  "_fonts-BQYW_Bhf.css": {
+    "file": "assets/fonts-BQYW_Bhf.css",
+    "src": "_fonts-BQYW_Bhf.css"
+  },
+  "_inter-400-normal-C38fXH4l.woff2": {
+    "file": "assets/inter-400-normal-C38fXH4l.woff2",
+    "src": "_inter-400-normal-C38fXH4l.woff2"
+  },
+  "_inter-400-normal-CyCys3Eg.woff": {
+    "file": "assets/inter-400-normal-CyCys3Eg.woff",
+    "src": "_inter-400-normal-CyCys3Eg.woff"
+  },
+  "_inter-500-normal-BL9OpVg8.woff": {
+    "file": "assets/inter-500-normal-BL9OpVg8.woff",
+    "src": "_inter-500-normal-BL9OpVg8.woff"
+  },
+  "_inter-500-normal-Cerq10X2.woff2": {
+    "file": "assets/inter-500-normal-Cerq10X2.woff2",
+    "src": "_inter-500-normal-Cerq10X2.woff2"
+  },
+  "_inter-600-normal-CiBQ2DWP.woff": {
+    "file": "assets/inter-600-normal-CiBQ2DWP.woff",
+    "src": "_inter-600-normal-CiBQ2DWP.woff"
+  },
+  "_inter-600-normal-LgqL8muc.woff2": {
+    "file": "assets/inter-600-normal-LgqL8muc.woff2",
+    "src": "_inter-600-normal-LgqL8muc.woff2"
+  },
+  "_inter-700-normal-BLAVimhd.woff": {
+    "file": "assets/inter-700-normal-BLAVimhd.woff",
+    "src": "_inter-700-normal-BLAVimhd.woff"
+  },
+  "_inter-700-normal-Yt3aPRUw.woff2": {
+    "file": "assets/inter-700-normal-Yt3aPRUw.woff2",
+    "src": "_inter-700-normal-Yt3aPRUw.woff2"
+  },
+  "_kaushan-script-400-normal-DZZZR3n8.woff": {
+    "file": "assets/kaushan-script-400-normal-DZZZR3n8.woff",
+    "src": "_kaushan-script-400-normal-DZZZR3n8.woff"
+  },
+  "_kaushan-script-400-normal-DtTcRpVb.woff2": {
+    "file": "assets/kaushan-script-400-normal-DtTcRpVb.woff2",
+    "src": "_kaushan-script-400-normal-DtTcRpVb.woff2"
+  },
+  "_noto-sans-bengali-400-normal-BNmU3xSe.woff": {
+    "file": "assets/noto-sans-bengali-400-normal-BNmU3xSe.woff",
+    "src": "_noto-sans-bengali-400-normal-BNmU3xSe.woff"
+  },
+  "_noto-sans-bengali-400-normal-DiV_iq0_.woff2": {
+    "file": "assets/noto-sans-bengali-400-normal-DiV_iq0_.woff2",
+    "src": "_noto-sans-bengali-400-normal-DiV_iq0_.woff2"
+  },
+  "_noto-sans-bengali-500-normal-CcYSFWJv.woff2": {
+    "file": "assets/noto-sans-bengali-500-normal-CcYSFWJv.woff2",
+    "src": "_noto-sans-bengali-500-normal-CcYSFWJv.woff2"
+  },
+  "_noto-sans-bengali-500-normal-D2CGPErm.woff": {
+    "file": "assets/noto-sans-bengali-500-normal-D2CGPErm.woff",
+    "src": "_noto-sans-bengali-500-normal-D2CGPErm.woff"
+  },
+  "_noto-sans-bengali-600-normal-BokLars8.woff2": {
+    "file": "assets/noto-sans-bengali-600-normal-BokLars8.woff2",
+    "src": "_noto-sans-bengali-600-normal-BokLars8.woff2"
+  },
+  "_noto-sans-bengali-600-normal-KNvJZft-.woff": {
+    "file": "assets/noto-sans-bengali-600-normal-KNvJZft-.woff",
+    "src": "_noto-sans-bengali-600-normal-KNvJZft-.woff"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-MFpGG-m4.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-CnXYYmmJ.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/home.js": {
+    "file": "assets/home-CVu8gM7a.js",
+    "name": "home",
+    "src": "resources/js/home.js",
+    "isEntry": true
+  },
+  "resources/js/line-draw.js": {
+    "file": "assets/line-draw-C4DngyuH.js",
+    "name": "line-draw",
+    "src": "resources/js/line-draw.js",
+    "isEntry": true
+  },
+  "resources/js/programmes.js": {
+    "file": "assets/programmes-C-8CiYgT.js",
+    "name": "programmes",
+    "src": "resources/js/programmes.js",
+    "isEntry": true
+  }
+}

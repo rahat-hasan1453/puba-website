@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blood Support | PUBA</title>
+    <meta name="description" content="Find a verified PUBA donor by blood group and district, or post an urgent request.">
+
+    <link rel="preload" as="font" href="/puba-website/build/assets/belleza-400-normal-D62PTej2.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/inter-400-normal-C38fXH4l.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/inter-500-normal-Cerq10X2.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/inter-600-normal-LgqL8muc.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/inter-700-normal-Yt3aPRUw.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/noto-sans-bengali-400-normal-DiV_iq0_.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/noto-sans-bengali-500-normal-CcYSFWJv.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/noto-sans-bengali-600-normal-BokLars8.woff2" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" as="font" href="/puba-website/build/assets/kaushan-script-400-normal-DtTcRpVb.woff2" type="font/woff2" crossorigin="anonymous" />
+<style>
+@font-face {
+  font-family: "Belleza";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/belleza-400-normal-D62PTej2.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Belleza";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/belleza-400-normal-DdR__95J.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-400-normal-C38fXH4l.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-400-normal-CyCys3Eg.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-500-normal-Cerq10X2.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-500-normal-BL9OpVg8.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-600-normal-LgqL8muc.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-600-normal-CiBQ2DWP.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-700-normal-Yt3aPRUw.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/puba-website/build/assets/inter-700-normal-BLAVimhd.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/noto-sans-bengali-400-normal-DiV_iq0_.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/noto-sans-bengali-400-normal-BNmU3xSe.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/puba-website/build/assets/noto-sans-bengali-500-normal-CcYSFWJv.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/puba-website/build/assets/noto-sans-bengali-500-normal-D2CGPErm.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/puba-website/build/assets/noto-sans-bengali-600-normal-BokLars8.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/puba-website/build/assets/noto-sans-bengali-600-normal-KNvJZft-.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Kaushan Script";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/kaushan-script-400-normal-DtTcRpVb.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Kaushan Script";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/puba-website/build/assets/kaushan-script-400-normal-DZZZR3n8.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root {
+  --font-belleza: "Belleza";
+  --font-inter: "Inter";
+  --font-noto-sans-bengali: "Noto Sans Bengali";
+  --font-kaushan-script: "Kaushan Script";
+}
+
+.font-belleza {
+  font-family: var(--font-belleza);
+}
+
+.font-inter {
+  font-family: var(--font-inter);
+}
+
+.font-noto-sans-bengali {
+  font-family: var(--font-noto-sans-bengali);
+}
+
+.font-kaushan-script {
+  font-family: var(--font-kaushan-script);
+}
+</style>    <link rel="preload" as="style" href="/puba-website/build/assets/app-MFpGG-m4.css" /><link rel="modulepreload" as="script" href="/puba-website/build/assets/app-CnXYYmmJ.js" /><link rel="stylesheet" href="/puba-website/build/assets/app-MFpGG-m4.css" /><script type="module" src="/puba-website/build/assets/app-CnXYYmmJ.js"></script>    </head>
+<body class="inner-page flush">
+    <a class="skip" href="#main">Skip to content</a>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path stroke-width="1.5" d="M4.167 10h11.666M10.833 15l5-5-5-5"/></symbol>
+  <symbol id="i-diag" viewBox="0 0 24 24"><path stroke-width="2" d="M18 6 6 18M8 6h10v10"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 16 16"><path stroke-width="1.5" d="M8 14S3.667 9.867 3.667 6.667a4.333 4.333 0 0 1 8.666 0C12.333 9.867 8 14 8 14Zm1.533-7.333a1.533 1.533 0 1 1-3.066 0 1.533 1.533 0 0 1 3.066 0Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 16 16"><path stroke-width="1.5" d="M8 5v3l2 1.333M13.667 8A5.667 5.667 0 1 1 2.333 8a5.667 5.667 0 0 1 11.334 0Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.167" stroke-width="1.375"/><path stroke-width="1.467" d="m7.333 11.458 2.475 2.475 4.859-4.95"/></symbol>
+</svg>
+    
+    <header class="header header-dark">
+  <div class="wrap">
+    <a class="logo" href="/puba-website/" aria-label="Private University Brothers Association, home">
+              <span class="logo-v3" aria-hidden="true">
+          <img class="logo-mark" src="/puba-website/images/home2/logo-mark.svg" width="39.523" height="40" alt="">
+          <span class="logo-words">
+            <img src="/puba-website/images/home2/logo-line1.svg" width="132.976" height="17.078" alt="">
+            <img src="/puba-website/images/home2/logo-line2.svg" width="150.752" height="13.267" alt="">
+          </span>
+        </span>
+          </a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+              <a href="/puba-website/about/" >
+          About
+        </a>
+              <a href="/puba-website/programmes/" >
+          Programmes
+        </a>
+              <a href="/puba-website/events/" >
+          Events
+        </a>
+              <a href="/puba-website/membership/" >
+          Membership
+        </a>
+              <a href="/puba-website/blood-support/"  aria-current="page" >
+          <img class="nav-dot" src="/puba-website/images/home2/nav-dot.svg" width="8" height="8" alt="">Blood support
+        </a>
+              <a href="/puba-website/contact/" >
+          Contact
+        </a>
+          </nav>
+
+    <div class="actions">
+      <a class="lang" href="#" lang="bn" hreflang="bn">
+                  <img src="/puba-website/images/home2/icon-globe.svg" width="18" height="18" alt="">
+                বাংলা
+      </a>
+      <a class="login" href="#">Login</a>
+      <a class="btn btn-navy" href="/puba-website/membership/"><span class="btn-mark"><img src="/puba-website/images/home2/brand-mark.svg" width="19.762" height="20" alt=""></span>Join PUBA</a>
+    </div>
+
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+    <main id="main">
+        <div class="bs">
+    <section class="b-hero" aria-labelledby="b-title" style="--bs-texture:url(/puba-website/images/blood-support/hero-texture.webp)">
+  <span class="glow" data-bleed aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="b-top">
+      <div class="b-copy">
+        <p class="live"><span class="dot" aria-hidden="true"></span>Donor network live · 24/7</p>
+        <h1 class="h64" id="b-title"><span>Find a donor.</span> <span class="pink">Save a life.</span></h1>
+        <p class="lede">500+ verified PUBA members ready to donate — search by blood group and district, or post an urgent request to every matching donor at once.</p>
+        <a class="hotline" href="tel:+8801">
+          <span class="ph"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" stroke-width="1.125" aria-hidden="true"><path d="M3.75 3h3l1.5 3.75-1.875 1.125a8.25 8.25 0 0 0 3.75 3.75l1.125-1.875 3.75 1.5v3a.75.75 0 0 1-.75.75A12 12 0 0 1 3 3.75.75.75 0 0 1 3.75 3Z"/></svg></span>
+          <span><small>Emergency hotline</small><b>+880 1XXX-XXXXXX</b></span>
+        </a>
+      </div>
+      <aside class="live-box" aria-labelledby="urgent-title">
+        <div class="lb-head"><h2 id="urgent-title">Urgent requests</h2><span>Updated just now</span></div>
+        <ul>
+          <li><a href="#"><span class="g">O−</span><span class="t"><b>Square Hospital, Panthapath</b>2 bags · 12 min ago</span><svg class="icon" width="18" height="18" viewBox="0 0 18 18" stroke-width="1.125" aria-hidden="true"><path d="M3.75 9h10.5M9.75 13.5 14.25 9 9.75 4.5"/></svg></a></li>
+          <li><a href="#"><span class="g">B+</span><span class="t"><b>Dhaka Medical College</b>1 bag · 38 min ago</span><svg class="icon" width="18" height="18" viewBox="0 0 18 18" stroke-width="1.125" aria-hidden="true"><path d="M3.75 9h10.5M9.75 13.5 14.25 9 9.75 4.5"/></svg></a></li>
+          <li><a href="#"><span class="g">AB−</span><span class="t"><b>Chattogram Medical</b>3 bags · 1 hr ago</span><svg class="icon" width="18" height="18" viewBox="0 0 18 18" stroke-width="1.125" aria-hidden="true"><path d="M3.75 9h10.5M9.75 13.5 14.25 9 9.75 4.5"/></svg></a></li>
+        </ul>
+      </aside>
+    </div>
+    <form class="search" id="search" action="#results" aria-labelledby="s-title">
+      <div class="s-head">
+        <h2 id="s-title">Search the donor network</h2>
+        <p><svg class="icon" width="14" height="14" viewBox="0 0 14 14" stroke-width=".875" aria-hidden="true"><path d="M4.083 6.125h5.834c.644 0 1.166.522 1.166 1.167v3.5c0 .644-.522 1.166-1.166 1.166H4.083a1.167 1.167 0 0 1-1.166-1.166v-3.5c0-.645.522-1.167 1.166-1.167ZM4.667 6.125v-1.75a2.333 2.333 0 0 1 4.666 0v1.75"/></svg>Donor phone numbers are shared only after they accept</p>
+      </div>
+      <div class="s-row">
+        <div class="s-groups" role="radiogroup" aria-labelledby="g-lab">
+          <p class="flab" id="g-lab">Blood group</p>
+          <div class="chips">
+            <label><input type="radio" name="group" value="A+" required><span>A+</span></label>
+            <label><input type="radio" name="group" value="A−"><span>A−</span></label>
+            <label><input type="radio" name="group" value="B+" checked><span>B+</span></label>
+            <label><input type="radio" name="group" value="B−"><span>B−</span></label>
+            <label><input type="radio" name="group" value="O+"><span>O+</span></label>
+            <label><input type="radio" name="group" value="O−"><span>O−</span></label>
+            <label><input type="radio" name="group" value="AB+"><span>AB+</span></label>
+            <label><input type="radio" name="group" value="AB−"><span>AB−</span></label>
+          </div>
+        </div>
+        <div class="s-field">
+          <label for="district">District</label>
+          <div class="sel"><svg class="icon lead" width="18" height="18" aria-hidden="true"><use href="#b-pin"/></svg><select id="district" name="district" required><option>Dhaka</option><option>Chattogram</option><option>Sylhet</option><option>Rajshahi</option><option>Khulna</option><option>Barishal</option><option>Rangpur</option><option>Mymensingh</option></select><svg class="icon chev" width="18" height="18" aria-hidden="true"><use href="#b-down"/></svg></div>
+        </div>
+        <div class="s-field">
+          <label for="area">Area</label>
+          <div class="sel"><svg class="icon lead" width="18" height="18" aria-hidden="true"><use href="#b-pin"/></svg><select id="area" name="area"><option>Dhanmondi</option><option>Gulshan</option><option>Banani</option><option>Mirpur</option><option>Uttara</option><option>Mohammadpur</option><option>Motijheel</option></select><svg class="icon chev" width="18" height="18" aria-hidden="true"><use href="#b-down"/></svg></div>
+        </div>
+        <div class="s-field">
+          <label for="when">Needed by</label>
+          <div class="sel"><svg class="icon lead" width="18" height="18" viewBox="0 0 18 18" stroke-width="1.125" aria-hidden="true"><path d="M15.375 9a6.375 6.375 0 1 1-12.75 0 6.375 6.375 0 0 1 12.75 0Z"/><path d="M9 5.625V9l2.25 1.5"/></svg><select id="when" name="when"><option>Today</option><option>Tomorrow</option><option>This week</option></select><svg class="icon chev" width="18" height="18" aria-hidden="true"><use href="#b-down"/></svg></div>
+        </div>
+        <div class="s-go"><button class="btn b-red" type="submit"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" stroke-width="1.125" aria-hidden="true"><path d="M13.125 8.25a4.875 4.875 0 1 1-9.75 0 4.875 4.875 0 0 1 9.75 0ZM15 15l-3.15-3.15"/></svg>Search donors</button></div>
+      </div>
+    </form>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="b-pin" viewBox="0 0 18 18"><path stroke-width="1.125" d="M9 15.75s-4.875-4.65-4.875-8.25a4.875 4.875 0 0 1 9.75 0c0 3.6-4.875 8.25-4.875 8.25Z"/><path stroke-width="1.125" d="M10.725 7.5a1.725 1.725 0 1 1-3.45 0 1.725 1.725 0 0 1 3.45 0Z"/></symbol>
+    <symbol id="b-down" viewBox="0 0 18 18"><path stroke-width="1.125" d="M4.5 6.75 9 11.25l4.5-4.5"/></symbol>
+    <symbol id="b-user" viewBox="0 0 15 15"><path stroke-width=".9375" d="M10 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM2.813 12.813a4.688 4.688 0 0 1 9.375 0"/></symbol>
+    <symbol id="b-loc" viewBox="0 0 15 15"><path stroke-width=".9375" d="M7.5 13.125S3.438 9.25 3.438 6.25a4.063 4.063 0 0 1 8.124 0c0 3-4.062 6.875-4.062 6.875Z"/><path stroke-width=".9375" d="M8.938 6.25a1.438 1.438 0 1 1-2.876 0 1.438 1.438 0 0 1 2.876 0Z"/></symbol>
+    <symbol id="b-drop15" viewBox="0 0 15 15"><path stroke-width=".9375" d="M7.5 1.875s3.75 4.063 3.75 6.875a3.75 3.75 0 0 1-7.5 0c0-2.812 3.75-6.875 3.75-6.875Z"/></symbol>
+    <symbol id="b-drop" viewBox="0 0 18 18"><path stroke-width="1.125" d="M9 2.25s4.5 4.875 4.5 8.25a4.5 4.5 0 0 1-9 0C4.5 7.125 9 2.25 9 2.25Z"/></symbol>
+    <symbol id="b-shield" viewBox="0 0 12 12"><path stroke-width=".75" d="M6 1.5 2.25 3v3c0 2.25 1.6 3.9 3.75 4.5 2.15-.6 3.75-2.25 3.75-4.5V3L6 1.5ZM4.5 6l1 1 2-2"/></symbol>
+  </svg>
+</section>
+    <section class="today" aria-labelledby="today-title">
+  <div class="wrap">
+    <header class="b-head">
+      <div><p class="label">The network today</p><h2 class="h48" id="today-title">Donors by blood group</h2></div>
+      <p class="note">Available = last donation more than 4 months ago.</p>
+    </header>
+    <ul class="gcards">
+      <li><button type="button" data-g="A+" aria-pressed="false"><span class="gt"><b>A+</b></span><span class="gn">112 donors<small>78 available</small></span><span class="bar"><i style="width:67.2%"></i></span></button></li>
+      <li><button type="button" data-g="A−" aria-pressed="false"><span class="gt"><b>A−</b><em>Rare</em></span><span class="gn">14 donors<small>9 available</small></span><span class="bar"><i style="width:61.6%"></i></span></button></li>
+      <li><button type="button" data-g="B+" aria-pressed="true"><span class="gt"><b>B+</b></span><span class="gn">138 donors<small>96 available</small></span><span class="bar"><i style="width:66.4%"></i></span></button></li>
+      <li><button type="button" data-g="B−" aria-pressed="false"><span class="gt"><b>B−</b><em>Rare</em></span><span class="gn">12 donors<small>7 available</small></span><span class="bar"><i style="width:56%"></i></span></button></li>
+      <li><button type="button" data-g="O+" aria-pressed="false"><span class="gt"><b>O+</b></span><span class="gn">126 donors<small>88 available</small></span><span class="bar"><i style="width:67.2%"></i></span></button></li>
+      <li><button type="button" data-g="O−" aria-pressed="false"><span class="gt"><b>O−</b><em>Rare</em></span><span class="gn">9 donors<small>4 available</small></span><span class="bar"><i style="width:42.4%"></i></span></button></li>
+      <li><button type="button" data-g="AB+" aria-pressed="false"><span class="gt"><b>AB+</b></span><span class="gn">58 donors<small>41 available</small></span><span class="bar"><i style="width:68%"></i></span></button></li>
+      <li><button type="button" data-g="AB−" aria-pressed="false"><span class="gt"><b>AB−</b><em>Rare</em></span><span class="gn">6 donors<small>3 available</small></span><span class="bar"><i style="width:48%"></i></span></button></li>
+    </ul>
+  </div>
+</section>
+    <section class="results" id="results" aria-labelledby="r-title">
+  <div class="wrap">
+    <aside class="filters" aria-label="Filter donors">
+      <div class="f-in">
+        <div class="f-head"><h2><svg class="icon" width="18" height="18" viewBox="0 0 18 18" stroke-width="1.125" aria-hidden="true"><path d="M3 4.5h12M5.25 9h7.5M7.5 13.5h3"/></svg>Filters</h2><button type="button" class="reset">Reset</button></div>
+        <div class="fg" role="group" aria-labelledby="fg0"><p class="label" id="fg0">Availability</p>
+          <label class="ck"><input type="checkbox" checked data-def="1"><span class="box" aria-hidden="true"></span>Available now<small>96</small></label>
+          <label class="ck"><input type="checkbox" data-def="0"><span class="box" aria-hidden="true"></span>Donated recently<small>42</small></label>
+        </div>
+        <div class="fg" role="group" aria-labelledby="fg1"><p class="label" id="fg1">Distance</p>
+          <label class="ck"><input type="checkbox" data-def="0"><span class="box" aria-hidden="true"></span>Within 5 km</label>
+          <label class="ck"><input type="checkbox" checked data-def="1"><span class="box" aria-hidden="true"></span>Same area</label>
+          <label class="ck"><input type="checkbox" data-def="0"><span class="box" aria-hidden="true"></span>Anywhere in district</label>
+        </div>
+        <div class="fg" role="group" aria-labelledby="fg2"><p class="label" id="fg2">Donor</p>
+          <label class="ck"><input type="checkbox" checked data-def="1"><span class="box" aria-hidden="true"></span>Verified members only</label>
+          <label class="ck"><input type="checkbox" data-def="0"><span class="box" aria-hidden="true"></span>Willing to travel</label>
+        </div>
+      </div>
+      <div class="notify"><p><b>Notify all matches</b>Send your request to every donor shown</p><button type="button" class="switch" role="switch" aria-checked="true" aria-label="Notify all matches"><span></span></button></div>
+    </aside>
+    <div class="list">
+      <div class="l-head">
+        <div><h2 id="r-title"><span class="n">48</span> <span class="grp">B+</span> donors in <span class="where">Dhanmondi, Dhaka</span></h2><p>Sorted by availability and distance</p></div>
+        <div class="sort"><label class="sr" for="sort">Sort donors</label><select id="sort"><option>Sort: Nearest</option><option>Sort: Newest</option></select><svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></div>
+      </div>
+      <ul class="donors">
+        <li class="donor">
+          <span class="av grp">B+</span>
+          <div class="d-info"><p class="d-name">Name Surname <span class="ver"><svg class="icon" width="12" height="12"><use href="#b-shield"/></svg>Verified</span></p>
+            <ul class="d-meta"><li><svg class="icon" width="15" height="15"><use href="#b-user"/></svg>Graduate · Batch 2016</li><li><svg class="icon" width="15" height="15"><use href="#b-loc"/></svg>Dhanmondi 27 · 1.2 km</li><li><svg class="icon" width="15" height="15"><use href="#b-drop15"/></svg>Last donated 5 months ago</li></ul></div>
+          <span class="st ok">Available</span>
+          <div class="d-act"><button type="button" class="btn b-out save" aria-pressed="false">Save</button><button type="button" class="btn b-red req"><svg class="icon" width="18" height="18"><use href="#b-drop"/></svg>Request</button></div>
+        </li>
+        <li class="donor">
+          <span class="av grp">B+</span>
+          <div class="d-info"><p class="d-name">Name Surname <span class="ver"><svg class="icon" width="12" height="12"><use href="#b-shield"/></svg>Verified</span></p>
+            <ul class="d-meta"><li><svg class="icon" width="15" height="15"><use href="#b-user"/></svg>Graduate · Batch 2019</li><li><svg class="icon" width="15" height="15"><use href="#b-loc"/></svg>Jigatola · 2.0 km</li><li><svg class="icon" width="15" height="15"><use href="#b-drop15"/></svg>Last donated 7 months ago</li></ul></div>
+          <span class="st ok">Available</span>
+          <div class="d-act"><button type="button" class="btn b-out save" aria-pressed="false">Save</button><button type="button" class="btn b-red req"><svg class="icon" width="18" height="18"><use href="#b-drop"/></svg>Request</button></div>
+        </li>
+        <li class="donor">
+          <span class="av grp">B+</span>
+          <div class="d-info"><p class="d-name">Name Surname <span class="ver"><svg class="icon" width="12" height="12"><use href="#b-shield"/></svg>Verified</span></p>
+            <ul class="d-meta"><li><svg class="icon" width="15" height="15"><use href="#b-user"/></svg>Graduate · Batch 2014</li><li><svg class="icon" width="15" height="15"><use href="#b-loc"/></svg>Kalabagan · 2.6 km</li><li><svg class="icon" width="15" height="15"><use href="#b-drop15"/></svg>Last donated 4 months ago</li></ul></div>
+          <span class="st ok">Available</span>
+          <div class="d-act"><button type="button" class="btn b-out save" aria-pressed="false">Save</button><button type="button" class="btn b-red req"><svg class="icon" width="18" height="18"><use href="#b-drop"/></svg>Request</button></div>
+        </li>
+        <li class="donor off">
+          <span class="av grp">B+</span>
+          <div class="d-info"><p class="d-name">Name Surname <span class="ver"><svg class="icon" width="12" height="12"><use href="#b-shield"/></svg>Verified</span></p>
+            <ul class="d-meta"><li><svg class="icon" width="15" height="15"><use href="#b-user"/></svg>Graduate · Batch 2021</li><li><svg class="icon" width="15" height="15"><use href="#b-loc"/></svg>Shankar · 3.1 km</li><li><svg class="icon" width="15" height="15"><use href="#b-drop15"/></svg>Last donated 2 months ago</li></ul></div>
+          <span class="st">Available in 2 mo</span>
+          <div class="d-act"><button type="button" class="btn b-out save" aria-pressed="false">Save</button><button type="button" class="btn b-out notif" aria-pressed="false">Notify me</button></div>
+        </li>
+        <li class="donor">
+          <span class="av grp">B+</span>
+          <div class="d-info"><p class="d-name">Name Surname <span class="ver"><svg class="icon" width="12" height="12"><use href="#b-shield"/></svg>Verified</span></p>
+            <ul class="d-meta"><li><svg class="icon" width="15" height="15"><use href="#b-user"/></svg>Graduate · Batch 2012</li><li><svg class="icon" width="15" height="15"><use href="#b-loc"/></svg>Lalmatia · 3.4 km</li><li><svg class="icon" width="15" height="15"><use href="#b-drop15"/></svg>Last donated 11 months ago</li></ul></div>
+          <span class="st ok">Available</span>
+          <div class="d-act"><button type="button" class="btn b-out save" aria-pressed="false">Save</button><button type="button" class="btn b-red req"><svg class="icon" width="18" height="18"><use href="#b-drop"/></svg>Request</button></div>
+        </li>
+      </ul>
+      <nav class="pages" aria-label="Donor list pages">
+        <a href="#results" aria-current="page">1</a><a href="#results">2</a><a href="#results">3</a><span aria-hidden="true">…</span><a href="#results">10</a>
+      </nav>
+    </div>
+  </div>
+</section>
+    <section class="act" aria-label="Emergency help and donor registration">
+  <div class="wrap">
+    <div class="emerg">
+      <div>
+        <p class="label">Emergency</p>
+        <h2>Need blood in the next few hours?</h2>
+        <p class="copy">Call the hotline — a volunteer will call matching donors for you, day or night.</p>
+      </div>
+      <a class="big-line" href="tel:+8801"><span class="ph"><svg class="icon" width="24" height="24" viewBox="0 0 18 18" stroke-width="1.125" aria-hidden="true"><path d="M3.75 3h3l1.5 3.75-1.875 1.125a8.25 8.25 0 0 0 3.75 3.75l1.125-1.875 3.75 1.5v3a.75.75 0 0 1-.75.75A12 12 0 0 1 3 3.75.75.75 0 0 1 3.75 3Z"/></svg></span><span><b>+880 1XXX-XXXXXX</b><small>24 hours · 7 days</small></span></a>
+      <div class="row">
+        <a class="btn b-white" href="#"><svg class="icon" width="18" height="18"><use href="#b-drop"/></svg>Post an urgent request</a>
+        <a class="btn b-ghost" href="#"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" stroke-width="1.125" aria-hidden="true"><path d="M4.5 2.25h9c.828 0 1.5.672 1.5 1.5v10.5c0 .828-.672 1.5-1.5 1.5h-9c-.828 0-1.5-.672-1.5-1.5V3.75c0-.828.672-1.5 1.5-1.5ZM9 5.25v4.5M6.75 7.5h4.5M6.75 15.75v-3h4.5v3"/></svg>Nearby hospitals</a>
+      </div>
+    </div>
+    <div class="donate" id="register">
+      <svg class="line-icon" aria-hidden="true" focusable="false" width="200" height="80" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Line icon">
+<path pathLength="1" style="--i:0" id="Vector" d="M10 45H27.5L33.75 32.5L41.25 57.5L47.5 45H62.5" stroke-width="1.5625" stroke-linecap="round" stroke-linejoin="round" stroke="#F28B8B"/>
+<path pathLength="1" style="--i:1" id="Vector_2" d="M87.5 15C87.5 15 70 36.25 70 47.5C70 57.5 77.5 65 87.5 65C97.5 65 105 57.5 105 47.5C105 36.25 87.5 15 87.5 15Z" stroke-width="1.5625" stroke-linecap="round" stroke-linejoin="round" stroke="#F28B8B"/>
+<path pathLength="1" style="--i:2" id="Vector_3" d="M87.5 40V55M80 47.5H95" stroke-width="1.5625" stroke-linecap="round" stroke-linejoin="round" stroke="#F28B8B"/>
+<path pathLength="1" style="--i:3" id="Vector_4" d="M115 45H116.786M140 45H138.214M121.548 45H125.119M129.881 45H133.452" stroke-width="1.5625" stroke-linecap="round" stroke-linejoin="round" stroke="#F28B8B"/>
+<path pathLength="1" style="--i:4" class="arw" id="Vector_5" d="M147.5 45H187.5M180 52.5L187.5 45L180 37.5" stroke-width="1.5625" stroke-linecap="round" stroke-linejoin="round" stroke="#F28B8B"/>
+</g>
+</svg>
+
+      <div><h2>Become a donor</h2><p class="copy">Join 500+ verified donors. It takes two minutes, and you decide when you’re available.</p></div>
+      <ul class="ticks">
+        <li>Alerts only for your blood group and area</li>
+        <li>Pause alerts any time from your profile</li>
+        <li>A donor badge on your member card</li>
+      </ul>
+      <a class="btn btn-navy" href="/puba-website/membership/"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" stroke-width="1.5" aria-hidden="true"><path d="M10 2.5s5 5.417 5 9.167a5 5 0 0 1-10 0C5 7.917 10 2.5 10 2.5Z"/></svg>Register as a donor</a>
+    </div>
+  </div>
+</section>
+    <section class="elig" aria-labelledby="el-title">
+  <div class="wrap">
+    <div class="elig-in">
+      <header class="b-head">
+        <div><p class="label">Before you donate</p><h2 class="h48" id="el-title">Can I donate blood?</h2></div>
+        <p class="note">General guidance only — the hospital will always do a final check.</p>
+      </header>
+      <ul class="rules">
+        <li><svg class="line-icon" aria-hidden="true" focusable="false" width="160" height="64" viewBox="0 0 160 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon/Blood/Age">
+<path pathLength="1" style="--i:0" id="Vector" d="M8 44H9.39286M34 44H32.6071M116 44H117.714M124 44H122.286M13.1071 44H15.8929M19.6071 44H22.3929M26.1071 44H28.8929" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:1" id="Vector_2" d="M40 44H110" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:2" id="Vector_3" d="M40 36V52M110 36V52" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:3" id="Vector_4" d="M80 20C80 22.7614 77.7614 25 75 25C72.2386 25 70 22.7614 70 20C70 17.2386 72.2386 15 75 15C77.7614 15 80 17.2386 80 20Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:4" id="Vector_5" d="M66 36C66 29 70 26 75 26C80 26 84 29 84 36" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:5" class="arw" id="Vector_6" d="M130 44H150M144 50L150 44L144 38" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+</g>
+</svg>
+
+<b>18–60</b><span>years old</span></li>
+        <li><svg class="line-icon" aria-hidden="true" focusable="false" width="160" height="64" viewBox="0 0 160 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon/Blood/Weight">
+<path pathLength="1" style="--i:0" id="Vector" d="M8 48H100" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:1" id="Vector_2" d="M58 24H82L88 48H52L58 24Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:2" id="Vector_3" d="M64 24C64 15 76 15 76 24" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:3" id="Vector_4" d="M106 48H107.714M122 48H120.286M112.286 48H115.714" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:4" class="arw" id="Vector_5" d="M128 48H150M144 54L150 48L144 42" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+</g>
+</svg>
+
+<b>50 kg+</b><span>body weight</span></li>
+        <li><svg class="line-icon" aria-hidden="true" focusable="false" width="160" height="64" viewBox="0 0 160 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon/Blood/Interval">
+<path pathLength="1" style="--i:0" id="Vector" d="M8 32H50" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:1" id="Vector_2" d="M83.86 24C81.9999 20.7977 79.0866 18.3398 75.6168 17.0454C72.1471 15.7511 68.3358 15.7004 64.8328 16.9021C61.3299 18.1038 58.3523 20.4834 56.4078 23.6351C54.4632 26.7869 53.6722 30.5155 54.1696 34.1853C54.667 37.8551 56.422 41.2387 59.1353 43.7591C61.8486 46.2795 65.3522 47.7806 69.0486 48.0065C72.7451 48.2325 76.4054 47.1691 79.4054 44.9979C82.4055 42.8266 84.5594 39.6819 85.5 36.1" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:2" id="Vector_3" d="M78.5 22.5L83.9 24L85.4 18.6" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:3" id="Vector_4" d="M70 18V21M70 43V46M56 32H59M81 32H84" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:4" id="Vector_5" d="M94 32H95.4286M114 32H112.571M99.2381 32H102.095M105.905 32H108.762" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:5" class="arw" id="Vector_6" d="M120 32H150M144 38L150 32L144 26" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+</g>
+</svg>
+
+<b>4 months</b><span>since last donation</span></li>
+        <li><svg class="line-icon" aria-hidden="true" focusable="false" width="160" height="64" viewBox="0 0 160 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon/Blood/Healthy">
+<path pathLength="1" style="--i:0" id="Vector" d="M8 32H50" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:1" id="Vector_2" d="M70 50C55 41 51 31 55.5 24.5C60 18 68 19.5 70 26C72 19.5 80 18 84.5 24.5C89 31 85 41 70 50Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:2" id="Vector_3" d="M63 32L68 37L77 28" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:3" id="Vector_4" d="M96 32H97.2857M114 32H112.714M100.714 32H103.286M106.714 32H109.286" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+<path pathLength="1" style="--i:4" class="arw" id="Vector_5" d="M120 32H150M144 38L150 32L144 26" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#B91C1C"/>
+</g>
+</svg>
+
+<b>Healthy</b><span>no fever, cold or infection</span></li>
+      </ul>
+      <div class="lists">
+        <div class="wait"><h3><svg class="icon" width="20" height="20" viewBox="0 0 20 20" stroke-width="1.25" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>Please wait if you…</h3>
+          <ul><li>Had a tattoo or piercing in the last 6 months</li><li>Are pregnant or breastfeeding</li><li>Took antibiotics in the last 7 days</li></ul></div>
+        <div class="on-day"><h3><svg class="icon" width="20" height="20" viewBox="0 0 20 20" stroke-width="1.25" aria-hidden="true"><path d="M5 6.667h8.333v5a4.167 4.167 0 0 1-8.333 0v-5ZM13.333 7.5h1.25a2.083 2.083 0 0 1 0 4.167h-1.25M7.5 2.5v1.667M10 2.5v1.667"/></svg>On the day</h3>
+          <ul><li>Eat a proper meal 2–3 hours before</li><li>Drink plenty of water</li><li>Bring your member card or NID</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+  </div>
+    </main>
+
+    <footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="f-brand">
+        <img src="/puba-website/images/footer/brand-logo.svg" width="129.436" height="131" alt="PUBA">
+        <p>A non-political, non-profit brotherhood of private university graduates, serving members and society for a better Bangladesh.</p>
+      </div>
+      <nav class="cols" aria-label="Footer">
+                  <div><h3>About</h3><ul>
+                          <li><a href="#">Who we are</a></li>
+                          <li><a href="#">Vision &amp; mission</a></li>
+                          <li><a href="#">Executive committee</a></li>
+                          <li><a href="#">Constitution</a></li>
+                          <li><a href="#">Annual reports</a></li>
+                      </ul></div>
+                  <div><h3>Programmes</h3><ul>
+                          <li><a href="/puba-website/programmes/">Brotherhood &amp; communication</a></li>
+                          <li><a href="/puba-website/programmes/">Education &amp; development</a></li>
+                          <li><a href="/puba-website/programmes/">Welfare &amp; national development</a></li>
+                          <li><a href="/puba-website/#blood">Blood donation network</a></li>
+                          <li><a href="#">Scholarships</a></li>
+                      </ul></div>
+                  <div><h3>Get involved</h3><ul>
+                          <li><a href="/puba-website/membership/">Become a member</a></li>
+                          <li><a href="#">Volunteer</a></li>
+                          <li><a href="#">Donate</a></li>
+                          <li><a href="#">Partner with us</a></li>
+                      </ul></div>
+                  <div><h3>Resources</h3><ul>
+                          <li><a href="#">Notices</a></li>
+                          <li><a href="/puba-website/events/">Events</a></li>
+                          <li><a href="/puba-website/#gallery">Gallery</a></li>
+                          <li><a href="#">News &amp; press</a></li>
+                          <li><a href="#">FAQ</a></li>
+                      </ul></div>
+                  <div><h3>Members</h3><ul>
+                          <li><a href="#">Member login</a></li>
+                          <li><a href="#">Member directory</a></li>
+                          <li><a href="#">University chapters</a></li>
+                      </ul></div>
+              </nav>
+      <div class="f-contact">
+        <a class="btn btn-white" href="/puba-website/membership/">Become a member</a>
+        <address>PUBA Secretariat<br>Dhaka, Bangladesh<br><a href="mailto:info@pubabd.org">info@pubabd.org</a></address>
+        <div class="social">
+          <a href="#" aria-label="Facebook"><img src="/puba-website/images/footer/icon-facebook.svg" width="18" height="18" alt=""></a>
+          <a href="#" aria-label="YouTube"><img src="/puba-website/images/footer/icon-youtube.svg" width="18" height="18" alt=""></a>
+          <a href="#" aria-label="LinkedIn"><img src="/puba-website/images/footer/icon-linkedin.svg" width="18" height="18" alt=""></a>
+        </div>
+      </div>
+    </div>
+    <div class="mark" aria-hidden="true">
+      <div class="mark-in">
+        <img class="mark-icon" src="/puba-website/images/footer/mark-icon.svg" width="225.144" height="227.87" alt="">
+        <img class="mark-l1" src="/puba-website/images/footer/mark-line1.svg" width="740.585" height="95.1137" alt="">
+        <img class="mark-l2" src="/puba-website/images/footer/mark-line2.svg" width="839.584" height="73.8908" alt="">
+      </div>
+    </div>
+  </div>
+  <div class="bottom"><div class="legal">
+    <img class="rule" src="/puba-website/images/footer/divider.svg" width="1463.2" height="245.6" alt="">
+    <img class="shade" src="/puba-website/images/footer/divider-shade.png" width="1448" height="17" alt="">
+    <p>© 2026 Private University Brothers Association (PUBA). All rights reserved. PUBA is a non-political, non-profit organisation of private university graduates in Bangladesh.</p>
+    <nav aria-label="Legal"><a href="#">Privacy policy</a><a href="#">Terms of use</a><a href="/puba-website/contact/">Contact</a></nav>
+  </div></div>
+</footer>
+        <script>
+(function () {
+  var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // Line icons: draw in when they scroll into view (skipped with reduced motion)
+  var page = document.querySelector('.bs');
+  if (!calm && 'IntersectionObserver' in window) {
+    page.classList.add('anim');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.6 });
+    page.querySelectorAll('.line-icon').forEach(function (el) { io.observe(el); });
+  }
+
+  // Blood group: search chips and the "network today" cards stay in sync
+  var form = document.getElementById('search');
+  var cards = [].slice.call(document.querySelectorAll('.bs .gcards button'));
+  function setGroup(g) {
+    var r = form.querySelector('input[name=group][value="' + g + '"]');
+    if (r) r.checked = true;
+    cards.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.g === g); });
+    document.querySelectorAll('.bs .grp').forEach(function (el) { el.textContent = g; });
+  }
+  form.addEventListener('change', function (e) { if (e.target.name === 'group') setGroup(e.target.value); });
+  cards.forEach(function (c) { c.addEventListener('click', function () { setGroup(c.dataset.g); }); });
+
+  // Search: front-end validation only (a blood group and a district are required)
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    document.querySelector('#r-title .where').textContent = form.area.value + ', ' + form.district.value;
+    document.getElementById('results').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+  });
+
+  // Filters: reset to the default selection, notify switch
+  document.querySelector('.bs .reset').addEventListener('click', function () {
+    document.querySelectorAll('.bs .filters input[type=checkbox]').forEach(function (i) { i.checked = i.dataset.def === '1'; });
+  });
+  var sw = document.querySelector('.bs .switch');
+  sw.addEventListener('click', function () { sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') !== 'true'); });
+
+  // Donor actions
+  document.querySelector('.bs .donors').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.classList.contains('save') || b.classList.contains('notif')) {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on);
+      b.textContent = b.classList.contains('save') ? (on ? 'Saved' : 'Save') : (on ? 'We’ll notify you' : 'Notify me');
+    } else if (b.classList.contains('req')) {
+      var done = !b.classList.contains('done');
+      b.classList.toggle('done', done);
+      b.lastChild.textContent = done ? 'Requested' : 'Request';
+    }
+  });
+
+  // Pagination (static demo: highlights the chosen page)
+  var pages = document.querySelector('.bs .pages');
+  pages.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    pages.querySelectorAll('a').forEach(function (x) { x.removeAttribute('aria-current'); });
+    a.setAttribute('aria-current', 'page');
+  });
+})();
+</script>
+  </body>
+</html>
