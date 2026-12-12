@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/home.js'],
+            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/home.js', 'resources/js/line-draw.js', 'resources/js/programmes.js'],
             refresh: true,
             // Fonts from the Figma text styles (EN/* = Belleza + Inter, BN/* = Noto Sans Bengali, eyebrows = Kaushan Script)
             fonts: [

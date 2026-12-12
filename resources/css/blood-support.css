@@ -5,17 +5,8 @@
  */
 @keyframes live{0%{box-shadow:0 0 0 0 #4ade8099}70%,100%{box-shadow:0 0 0 7px #4ade8000}}
 
-/* Header over the dark-red hero: Figma "Site/Header" dark glass variant.
-   Restyles the shared header from here so the partial stays untouched. */
-body:has(main > .bs){
-  & main{padding-top:0}
-  & .header{background:linear-gradient(#0b1a388c,#0b1a3800);backdrop-filter:blur(8.5px);-webkit-backdrop-filter:blur(8.5px);color:#fff}
-  & .header .btn-navy{background:linear-gradient(100deg,#b3202b,#d93a44);box-shadow:none}
-  & .header .burger{color:#fff}
-}
-@media(max-width:1240px){
-  body:has(main > .bs) .header .nav{color:var(--ink)}
-}
+/* Dark header (layout header="dark"); Figma gives this page a red Join button */
+body:has(main > .bs) .header .btn-navy{background:linear-gradient(100deg,#b3202b,#d93a44)}
 
 /* Line icons: strokes draw in once in view (.in, added by the page script), then the arrow nudges.
    Without JS, or with reduced motion, the icon is simply shown complete. */

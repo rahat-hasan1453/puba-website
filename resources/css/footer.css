@@ -15,7 +15,7 @@
 
 /* Links: five columns, 56px apart; heading 24px above the items, items 14px apart */
 .cols{display:flex;gap:56px}
-.cols h3{margin-bottom:24px;font-size:16px;font-weight:600;line-height:20px;color:#fff}
+.cols h3{margin-bottom:24px;font:400 20px/28px var(--display);color:#fff}
 .cols ul{display:flex;flex-direction:column;gap:14px}
 .cols a{display:inline-block;margin:-7px 0;padding:7px 0;white-space:nowrap;transition:color .2s}
 .cols a:hover,.f-contact a:hover,.legal a:hover{color:#fff}
@@ -37,7 +37,8 @@
 .mark{position:relative;margin-top:163.47px;aspect-ratio:1448/190;overflow:hidden;pointer-events:none}
 .mark-in{position:absolute;left:9.047%;top:0;width:77.692%;aspect-ratio:1124.97/222.77}
 .mark-in img{position:absolute;height:auto;max-width:none}
-.mark-icon{left:0;top:-1.145%;width:20.013%}
+/* The icon is delivered in #283550, bluer than the lettering (white at 12%): paint it the same 12% white */
+.mark-icon{left:0;top:-1.145%;width:20.013%;filter:brightness(0) invert(1);opacity:.12}
 .mark-l1{left:25.368%;top:11.824%;width:65.832%}
 .mark-l2{left:25.371%;top:55.007%;width:74.632%}
 

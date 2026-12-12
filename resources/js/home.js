@@ -1,70 +1,85 @@
-// Homepage interactions, ported from puba-homepage.html.
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Homepage interactions (Figma: PUBA-Website › Homepage v2, 275:25287).
 
-// Hero background: the 40 blue bars drift up and down in a slow wave.
-// The still image sits underneath, so nothing changes if this cannot run.
+// Blood search: there is no donor search backend yet, so stay on the page.
+// TODO: point the form at the donor search once it exists.
+document.getElementById('blood')?.addEventListener('submit', (e) => e.preventDefault());
+
+// Committee: the chosen person swaps places with whoever is in the large frame
 (() => {
-    const box = document.querySelector('.hero-bg');
-    const cv = document.createElement('canvas');
-    const c = cv.getContext('2d');
-    if (!box || calm || !c) return;
-    const url = getComputedStyle(box).backgroundImage.slice(5, -2);
-    const img = new Image();
-    const N = 40, W = 1728, H = 1120, MOVE = 46, edge = [0];
-    let t = 0, last = 0, raf = 0;
-    for (let i = 1; i < N; i++) edge.push(Math.round(0.8 + 43.19 * i));
-    edge.push(W);
-    function frame(now) {
-        raf = requestAnimationFrame(frame);
-        if (now - last < 30) return; // about 30 frames a second is plenty for a slow drift
-        t += Math.min(now - last, 50) / 1000;
-        last = now;
-        let ease = Math.min(t / 3, 1);
-        ease = ease * ease * (3 - 2 * ease);
-        for (let i = 0; i < N; i++) {
-            const y = (Math.sin(t * 0.75 - i * 0.34) * 0.65 + Math.sin(t * 0.47 + i * 0.19) * 0.35) * MOVE * ease;
-            const x = edge[i], w = edge[i + 1] - x, grow = MOVE * ease;
-            c.drawImage(img, x, 0, w, H, x, y - grow, w, H + grow * 2);
-        }
+    const people = [...document.querySelectorAll('.h-person')];
+    const says = document.querySelectorAll('.h-message');
+    const dots = document.querySelectorAll('.h-dots button');
+    function speak(i) {
+        const now = people.findIndex((p) => p.dataset.slot === '0');
+        if (i === now) return;
+        people[now].dataset.slot = people[i].dataset.slot;
+        people[i].dataset.slot = '0';
+        people.forEach((p, n) => {
+            p.setAttribute('aria-pressed', n === i);
+            dots[n]?.setAttribute('aria-pressed', n === i);
+            says[n]?.classList.toggle('on', n === i);
+        });
     }
-    img.onload = () => {
-        cv.width = W;
-        cv.height = H;
-        cv.setAttribute('aria-hidden', 'true');
-        c.drawImage(img, 0, 0, W, H);
-        box.appendChild(cv);
-        new IntersectionObserver((en) => {
-            cancelAnimationFrame(raf);
-            if (en[0].isIntersecting) {
-                last = performance.now();
-                raf = requestAnimationFrame(frame);
-            }
-        }).observe(box);
-    };
-    img.src = url;
+    people.forEach((p, i) => {
+        p.addEventListener('click', () => speak(i));
+        dots[i]?.addEventListener('click', () => speak(i));
+    });
 })();
 
-// Blood video: plays slowly, only while on screen. Two copies take turns: before one
-// reaches its end, the other starts from the beginning and fades in on top, so the
-// loop never shows a cut. The still image stays if the file is missing.
+// Events carousel: arrows scroll one poster at a time; drag to scroll with a mouse
 (() => {
-    const blood = document.getElementById('blood');
-    const vids = blood ? [...blood.querySelectorAll('.blood-video')] : [];
+    const track = document.getElementById('event-track');
+    const prev = document.querySelector('.h-prev');
+    const next = document.querySelector('.h-next');
+    if (!track || !prev || !next) return;
+
+    const step = () => {
+        const card = track.querySelector('.h-poster');
+        return card ? card.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 20) : 460;
+    };
+    const update = () => {
+        const max = track.scrollWidth - track.clientWidth - 2;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= max;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+
+    let down = false, x = 0, left = 0;
+    track.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.target.closest('a,button')) return;
+        down = true; x = e.clientX; left = track.scrollLeft;
+        track.style.scrollSnapType = 'none';
+        track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointermove', (e) => {
+        if (!down) return;
+        track.scrollLeft = left - (e.clientX - x);
+    });
+    ['pointerup', 'pointercancel'].forEach((t) => track.addEventListener(t, () => {
+        if (!down) return;
+        down = false;
+        track.style.scrollSnapType = '';
+    }));
+})();
+
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Membership background video. The clip does not end where it starts, so two copies
+// cross-fade into one another and the loop has no visible cut. Plays only while on screen.
+(() => {
+    const box = document.querySelector('.h-member-in');
+    const vids = box ? [...box.querySelectorAll('.h-member-video')] : [];
     if (vids.length < 2 || calm) return;
-
-    const RATE = 0.5; // playback speed: 0.5 = half speed
-    const FADE = 2; // cross-fade length, in seconds of real time
+    const FADE = 2; // cross-fade length, in seconds
     let cur = 0, fading = false, raf = 0;
-
-    blood.style.setProperty('--fade', FADE + 's');
-    vids.forEach((v) => { v.defaultPlaybackRate = RATE; v.playbackRate = RATE; });
-
-    const play = (v) => { v.playbackRate = RATE; v.play()?.catch(() => {}); };
-
-    vids[0].addEventListener('playing', () => {
-        vids[0].classList.add('top', 'show');
-        blood.classList.add('playing');
-    }, { once: true });
+    box.style.setProperty('--fade', FADE + 's');
+    vids.forEach((v) => { v.preload = 'auto'; });
+    const play = (v) => v.play()?.catch(() => {});
+    vids[0].addEventListener('playing', () => vids[0].classList.add('top', 'show'), { once: true });
 
     function swap() {
         const out = vids[cur], next = vids[1 - cur];
@@ -75,7 +90,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
         next.classList.add('top');
         requestAnimationFrame(() => next.classList.add('show'));
         setTimeout(() => {
-            // the outgoing copy is now hidden underneath: drop it without a fade
+            // the outgoing copy is hidden underneath now: drop it without a fade
             out.style.transition = 'none';
             out.classList.remove('show');
             out.pause();
@@ -85,15 +100,11 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
             fading = false;
         }, FADE * 1000 + 100);
     }
-
     function watch() {
         raf = requestAnimationFrame(watch);
         const v = vids[cur];
-        // seconds of real time left before this copy ends
-        const left = (v.duration - v.currentTime) / RATE;
-        if (!fading && v.duration && left <= FADE + 0.25) swap();
+        if (!fading && v.duration && v.duration - v.currentTime <= FADE + 0.25) swap();
     }
-
     new IntersectionObserver((en) => {
         cancelAnimationFrame(raf);
         if (en[0].isIntersecting) {
@@ -103,87 +114,114 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
         } else {
             vids.forEach((v) => v.pause());
         }
-    }, { threshold: 0.1 }).observe(blood);
+    }, { threshold: 0.1 }).observe(box);
 })();
 
-// Programme icons: build on hover or keyboard focus, once on scroll for touch screens
-document.querySelectorAll('.prog').forEach((card) => {
-    const build = () => {
-        card.classList.remove('build');
-        void card.offsetWidth;
-        card.classList.add('build');
+// Committee pattern: when the section scrolls in, copies of the three programme icons
+// from the section above fly over and land on their piece of the pattern, then the frame
+// draws itself around them. Runs once; skipped when the pattern is hidden (small screens).
+(() => {
+    const svg = document.querySelector('.h-pattern');
+    const section = document.querySelector('.h-committee');
+    if (!svg || !section || calm || !svg.getBoundingClientRect().width) return;
+
+    const W = 512.235; // the pattern's viewBox width
+    // For each programme: the part of its icon that becomes the piece (icon units), and the piece
+    // in the pattern (pattern units). The icon is scaled so the two match in width.
+    const pieces = {
+        navy: { part: '.p-b', from: [68.7, 18, 65.7, 60], to: [142.7, 204.9, 80.5, 80.5] },     // the four linked circles
+        amber: { part: '.p-e', from: [36.55, 10, 112.6, 27], to: [284, 204.9, 92.9, 87.8] },    // the rising steps
+        green: { part: '.p-w', from: [11.95, 12, 206.1, 72], to: [0, 347.6, 479.3, 87.8] },      // the diamond and branches
     };
+
+    svg.classList.add('wait');
+    svg.querySelectorAll('.p-frame path').forEach((p, i) => p.style.setProperty('--d', `${0.12 * i}s`));
+
+    function build() {
+        const box = svg.getBoundingClientRect();
+        const k = box.width / W;
+        let i = 0;
+        for (const [tone, piece] of Object.entries(pieces)) {
+            const icon = document.querySelector(`[data-fly="${tone}"]`);
+            const part = svg.querySelector(piece.part);
+            const delay = 150 * i++;
+            if (!icon) { part.style.opacity = 1; continue; }
+
+            const r = icon.getBoundingClientRect();
+            const u = r.width / parseFloat(icon.getAttribute('width')); // screen px per icon unit
+            const [fx, fy, fw, fh] = piece.from, [tx, ty, tw, th] = piece.to;
+            // centre of the icon's part and of the target piece, in page pixels
+            const sx = r.left + (fx + fw / 2) * u, sy = r.top + (fy + fh / 2) * u;
+            const ex = box.left + (tx + tw / 2) * k, ey = box.top + (ty + th / 2) * k;
+            const scale = (tw * k) / (fw * u);
+
+            const fly = icon.cloneNode(true);
+            fly.removeAttribute('data-fly');
+            fly.removeAttribute('class'); // drop .drawn/.build so the copy shows fully drawn
+            fly.classList.add('h-flier');
+            Object.assign(fly.style, {
+                left: `${r.left + scrollX}px`, top: `${r.top + scrollY}px`, width: `${r.width}px`, height: `${r.height}px`,
+                transformOrigin: `${sx - r.left}px ${sy - r.top}px`,
+            });
+            document.body.appendChild(fly);
+
+            const move = `translate(${ex - sx}px, ${ey - sy}px) scale(${scale})`;
+            fly.animate([
+                { transform: 'none', opacity: 0, filter: 'none' },
+                { opacity: 1, offset: 0.12 },
+                { transform: move, opacity: 1, filter: 'brightness(0)', offset: 0.85 },
+                { transform: move, opacity: 0, filter: 'brightness(0)' },
+            ], { duration: 1400, delay, easing: 'cubic-bezier(.6,0,.25,1)', fill: 'both' })
+                .finished.then(() => fly.remove());
+            // the real piece fades in as its copy lands
+            setTimeout(() => { part.style.opacity = 1; }, delay + 1100);
+        }
+        // then the frame draws itself around the three pieces
+        setTimeout(() => svg.classList.add('built'), 1250);
+    }
+
+    const io = new IntersectionObserver((en) => {
+        if (!en[0].isIntersecting) return;
+        io.disconnect();
+        build();
+    }, { rootMargin: '0px 0px -35% 0px' });
+    io.observe(section);
+})();
+
+// Line icons (programme cards, hero stats): each img[data-draw] is swapped for its inline SVG
+// so the strokes can draw themselves, one after another, as on the first homepage. They build
+// once when scrolled into view, then again on hover or keyboard focus of their card.
+document.querySelectorAll('img[data-draw]').forEach(async (img) => {
+    let svg;
+    try {
+        const text = await (await fetch(img.src)).text();
+        svg = new DOMParser().parseFromString(text, 'image/svg+xml').querySelector('svg');
+    } catch { return; }
+    if (!svg) return;
+    svg.removeAttribute('style');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    svg.setAttribute('class', `${img.className} drawn`.trim());
+    if (img.dataset.fly) svg.dataset.fly = img.dataset.fly;
+    const paths = svg.querySelectorAll('path, circle, line, polyline, rect');
+    paths.forEach((p, i) => {
+        p.setAttribute('pathLength', '1');
+        p.classList.add('ln');
+        p.style.setProperty('--d', `${(i * 0.9) / paths.length}s`);
+    });
+    img.replaceWith(svg);
+    if (calm) return;
+
+    const build = () => {
+        svg.classList.remove('build');
+        void svg.getBoundingClientRect();
+        svg.classList.add('build');
+    };
+    const card = svg.closest('.h-prog, .h-stats li') || svg.parentElement;
     card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') build(); });
     card.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) build(); });
-    if (matchMedia('(hover:none)').matches) {
-        const o = new IntersectionObserver((en) => {
-            if (en[0].isIntersecting) { build(); o.disconnect(); }
-        }, { threshold: 0.6 });
-        o.observe(card);
-    }
+    const io = new IntersectionObserver((en) => {
+        if (en[0].isIntersecting) { build(); io.disconnect(); }
+    }, { threshold: 0.6 });
+    io.observe(svg);
 });
-
-// Committee: the chosen person swaps places with whoever is in the large frame
-(() => {
-    const people = [...document.querySelectorAll('.person')];
-    const says = document.querySelectorAll('.message');
-    const dots = document.querySelectorAll('.dots button');
-    function speak(i) {
-        const now = people.findIndex((p) => p.dataset.slot === '0');
-        if (i === now) return;
-        people[now].dataset.slot = people[i].dataset.slot;
-        people[i].dataset.slot = '0';
-        people.forEach((p, n) => {
-            p.setAttribute('aria-pressed', n === i);
-            dots[n].setAttribute('aria-pressed', n === i);
-            says[n].classList.toggle('on', n === i);
-        });
-    }
-    people.forEach((p, i) => {
-        p.addEventListener('click', () => speak(i));
-        dots[i]?.addEventListener('click', () => speak(i));
-    });
-})();
-
-// Membership cards: drift and tilt towards the mouse, then ease back
-(() => {
-    const stage = document.querySelector('.member-in');
-    if (!stage || calm) return;
-    const front = stage.querySelector('.c-front'), back = stage.querySelector('.c-back');
-    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
-    const pose = (el, m, t) => {
-        el.style.transform = `translate3d(${cx * m}px,${cy * m}px,0) rotateX(${-cy * t}deg) rotateY(${cx * t}deg)`;
-    };
-    function tick() {
-        cx += (tx - cx) * 0.08;
-        cy += (ty - cy) * 0.08;
-        pose(front, 14, 4);
-        pose(back, 6, 2);
-        raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002 ? requestAnimationFrame(tick) : 0;
-    }
-    const aim = (x, y) => { tx = x; ty = y; if (!raf) raf = requestAnimationFrame(tick); };
-    stage.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        const b = stage.getBoundingClientRect();
-        aim(((e.clientX - b.left) / b.width) * 2 - 1, ((e.clientY - b.top) / b.height) * 2 - 1);
-    });
-    stage.addEventListener('pointerleave', () => aim(0, 0));
-})();
-
-// Gallery: start centred, drag to scroll
-(() => {
-    const s = document.querySelector('.strip');
-    if (!s) return;
-    let down = false, x = 0, left = 0;
-    const centre = () => { s.scrollLeft = (s.scrollWidth - s.clientWidth) / 2; };
-    centre();
-    addEventListener('load', centre);
-    s.addEventListener('pointerdown', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        down = true; x = e.clientX; left = s.scrollLeft;
-        s.classList.add('drag');
-        s.setPointerCapture(e.pointerId);
-    });
-    s.addEventListener('pointermove', (e) => { if (down) s.scrollLeft = left - (e.clientX - x); });
-    ['pointerup', 'pointercancel'].forEach((t) => s.addEventListener(t, () => { down = false; s.classList.remove('drag'); }));
-})();
