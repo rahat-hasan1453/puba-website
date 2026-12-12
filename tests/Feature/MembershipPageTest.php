@@ -60,6 +60,7 @@ class MembershipPageTest extends TestCase
                 ->assertSee('images/home/logo.webp');
         }
 
-        $this->get('/')->assertSee('<body class="">', false)->assertDontSee('header-dark');
+        // The homepage opens on a photo, so the layout gives it the dark header
+        $this->get('/')->assertSee('<body class="">', false)->assertSee('<header class="header header-dark">', false);
     }
 }
