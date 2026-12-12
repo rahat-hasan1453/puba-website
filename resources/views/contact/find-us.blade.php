@@ -15,7 +15,7 @@
           <li><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#EEF2FA"/><circle cx="18" cy="18" r="6.375" stroke-width="1.125" stroke="#1B3568"/><path d="M18 14.625V18l2.25 1.5" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round" stroke="#1B3568"/></svg><span>Sat – Thu · 10:00 AM – 6:00 PM<small>Closed on Fridays &amp; public holidays</small></span></li>
           <li><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#EEF2FA"/><path d="M12.75 12h3l1.5 3.75-1.875 1.125a7.4 7.4 0 0 0 3.75 3.75L20.25 18.75 24 20.25v3a.75.75 0 0 1-.75.75A11.3 11.3 0 0 1 12 12.75a.75.75 0 0 1 .75-.75Z" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round" stroke="#1B3568"/></svg><span><a href="tel:+8801XXXXXXXXX">+880 1XXX-XXXXXX</a><small><a href="mailto:info@pubabd.org">info@pubabd.org</a></small></span></li>
         </ul>
-        <div class="row"><a class="btn btn-navy" href="#"><img class="cap" src="{{ asset('images/home/cap-icon.webp') }}" alt="">Get directions</a><a class="btn btn-line" href="#">Book a visit</a></div>
+        <div class="row"><a class="btn btn-navy" href="#"><svg class="cap" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.75 21.25 12 12 21.25 2.75 12Z"/><path d="M9 16v-3.25c0-1 .75-1.75 1.75-1.75H15.5"/><path d="M13.25 8.75 15.75 11l-2.5 2.25"/></svg>Get directions</a><a class="btn btn-line" href="#">Book a visit</a></div>
       </div>
     </div>
   </div>

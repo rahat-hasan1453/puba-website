@@ -22,7 +22,7 @@
 
 /* Contact: button, address and social links, right-aligned, 24px apart */
 .f-contact{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:24px;text-align:right}
-.f-contact .btn{min-height:48px;padding:14px 28px;border-radius:8px;font-size:16px;color:#0b1a38}
+.f-contact .btn{min-height:48px;padding:14px 28px;border:0;border-radius:8px;font-size:16px;color:#0b1a38}
 .f-contact address{font-style:normal;white-space:nowrap}
 .social{display:flex;gap:12px}
 .social a{display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:#ffffff1a;transition:background-color .2s}
@@ -37,8 +37,8 @@
 .mark{position:relative;margin-top:163.47px;aspect-ratio:1448/190;overflow:hidden;pointer-events:none}
 .mark-in{position:absolute;left:9.047%;top:0;width:77.692%;aspect-ratio:1124.97/222.77}
 .mark-in img{position:absolute;height:auto;max-width:none}
-/* The icon is delivered in #283550, bluer than the lettering (white at 12%): paint it the same 12% white */
-.mark-icon{left:0;top:-1.145%;width:20.013%;filter:brightness(0) invert(1);opacity:.12}
+/* The icon is the Figma SVG as delivered (#283550), shown unchanged */
+.mark-icon{left:0;top:-1.145%;width:20.013%}
 .mark-l1{left:25.368%;top:11.824%;width:65.832%}
 .mark-l2{left:25.371%;top:55.007%;width:74.632%}
 
