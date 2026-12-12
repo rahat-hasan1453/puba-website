@@ -16,7 +16,7 @@
         ['Programmes', route('programmes'), 'programmes'],
         ['Events', route('events'), 'events'],
         ['Membership', route('membership'), 'membership'],
-        ['Blood support', route('home').'#blood', null],
+        ['Blood support', route('blood-support'), 'blood-support'],
         ['Contact', route('contact'), 'contact'],
     ];
 @endphp

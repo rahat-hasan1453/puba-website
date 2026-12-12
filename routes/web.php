@@ -8,3 +8,4 @@ Route::view('/membership', 'pages.membership')->name('membership');
 Route::view('/programmes', 'pages.programmes')->name('programmes');
 Route::view('/events', 'pages.events')->name('events');
 Route::view('/contact', 'pages.contact')->name('contact');
+Route::view('/blood-support', 'pages.blood-support')->name('blood-support');
