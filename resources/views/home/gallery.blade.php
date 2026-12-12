@@ -6,12 +6,12 @@
     <p class="h-gallery-copy">Reunions, iftars, blood drives and family days — captured by members.</p>
 
     <div class="h-mosaic">
-      <img src="{{ asset('images/home2/gallery-1.webp') }}" alt="Members gathered for a group photo in a banquet hall" loading="lazy">
+      <figure class="h-shot"><img src="{{ asset('images/home2/gallery-1.webp') }}" alt="Members gathered for a group photo in a banquet hall" loading="lazy"></figure>
       <div>
-        <img src="{{ asset('images/home2/event-iftar.webp') }}" alt="Members sharing an iftar meal" loading="lazy">
-        <img src="{{ asset('images/home2/gallery-3.webp') }}" alt="A large gathering under a decorated tent" loading="lazy">
+        <figure class="h-shot"><img src="{{ asset('images/home2/event-iftar.webp') }}" alt="Members sharing an iftar meal" loading="lazy"></figure>
+        <figure class="h-shot"><img src="{{ asset('images/home2/gallery-3.webp') }}" alt="A large gathering under a decorated tent" loading="lazy"></figure>
       </div>
-      <img src="{{ asset('images/home2/gallery-4.webp') }}" alt="Members seated in the audience at a PUBA event" loading="lazy">
+      <figure class="h-shot"><img src="{{ asset('images/home2/gallery-4.webp') }}" alt="Members seated in the audience at a PUBA event" loading="lazy"></figure>
     </div>
 
     <a class="btn btn-glass btn-sq" href="#"><img src="{{ asset('images/home2/icon-image.svg') }}" width="20" height="20" alt="">Open the gallery</a>
