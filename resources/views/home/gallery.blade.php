@@ -14,6 +14,6 @@
       <figure class="h-shot"><img src="{{ asset('images/home2/gallery-4.webp') }}" alt="Members seated in the audience at a PUBA event" loading="lazy"></figure>
     </div>
 
-    <a class="btn btn-glass btn-sq" href="#"><img src="{{ asset('images/home2/icon-image.svg') }}" width="20" height="20" alt="">Open the gallery</a>
+    <a class="btn btn-glass btn-sq" href="{{ route('gallery') }}"><img src="{{ asset('images/home2/icon-image.svg') }}" width="20" height="20" alt="">Open the gallery</a>
   </div>
 </section>

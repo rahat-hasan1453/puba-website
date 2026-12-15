@@ -28,8 +28,14 @@
         <span class="logo-v3" aria-hidden="true">
           <img class="logo-mark" src="{{ asset('images/home2/logo-mark.svg') }}" width="39.523" height="40" alt="">
           <span class="logo-words">
-            <img src="{{ asset('images/home2/logo-line1.svg') }}" width="132.976" height="17.078" alt="">
-            <img src="{{ asset('images/home2/logo-line2.svg') }}" width="150.752" height="13.267" alt="">
+            <span class="logo-line">
+              <img src="{{ asset('images/home2/logo-line1.svg') }}" width="132.976" height="17.078" alt="">
+              <img class="on-white" src="{{ asset('images/home2/logo-line1-navy.svg') }}" width="132.976" height="17.078" alt="">
+            </span>
+            <span class="logo-line">
+              <img src="{{ asset('images/home2/logo-line2.svg') }}" width="150.752" height="13.267" alt="">
+              <img class="on-white" src="{{ asset('images/home2/logo-line2-navy.svg') }}" width="150.752" height="13.267" alt="">
+            </span>
           </span>
         </span>
       @else

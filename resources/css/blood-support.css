@@ -33,7 +33,7 @@ body:has(main > .bs) .header .btn-navy{background:linear-gradient(100deg,#b3202b
   
   /* Hero */
   .b-hero{position:relative;padding:180px 0 104px;overflow:hidden;isolation:isolate;color:#fff;background:linear-gradient(to bottom right,#3d0a10,#8f1d24)}
-  .b-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bs-texture) center/cover;opacity:.1}
+  .b-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bs-texture) center/cover;opacity:.1;translate:0 var(--py,0px)}
   .glow{position:absolute;left:calc(50% + 136px);top:-100px;z-index:-1;width:700px;height:700px;border-radius:50%;background:#ff5a5f59;filter:blur(110px);pointer-events:none}
   .b-top{display:flex;align-items:flex-start;justify-content:space-between;gap:32px}
   .b-copy{flex:0 1 760px;margin-top:10px}

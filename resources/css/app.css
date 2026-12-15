@@ -9,6 +9,7 @@
 @import './programmes.css';
 @import './events-page.css';
 @import './blood-support.css';
+@import './gallery.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
