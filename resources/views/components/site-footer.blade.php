@@ -8,7 +8,7 @@
         'About' => ['Who we are' => '#', 'Vision & mission' => '#', 'Executive committee' => '#', 'Constitution' => '#', 'Annual reports' => '#'],
         'Programmes' => ['Brotherhood & communication' => route('programmes'), 'Education & development' => route('programmes'), 'Welfare & national development' => route('programmes'), 'Blood donation network' => route('home').'#blood', 'Scholarships' => '#'],
         'Get involved' => ['Become a member' => route('membership'), 'Volunteer' => '#', 'Donate' => '#', 'Partner with us' => '#'],
-        'Resources' => ['Notices' => '#', 'Events' => route('events'), 'Gallery' => route('home').'#gallery', 'News & press' => '#', 'FAQ' => '#'],
+        'Resources' => ['Notices' => '#', 'Events' => route('events'), 'Gallery' => route('gallery'), 'News & press' => '#', 'FAQ' => '#'],
         'Members' => ['Member login' => '#', 'Member directory' => '#', 'University chapters' => '#'],
     ];
 @endphp

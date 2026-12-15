@@ -117,74 +117,169 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
     }, { threshold: 0.1 }).observe(box);
 })();
 
-// Committee pattern: when the section scrolls in, copies of the three programme icons
-// from the section above fly over and land on their piece of the pattern, then the frame
-// draws itself around them. Runs once; skipped when the pattern is hidden (small screens).
+// Committee pattern: the three programme icons crumble into dust, the dust drifts down and
+// gathers into their pieces of the pattern, then the frame draws itself around them.
+// Drawn on one viewport-sized canvas. Runs once; skipped when the pattern is hidden (small screens).
 (() => {
     const svg = document.querySelector('.h-pattern');
     const section = document.querySelector('.h-committee');
     if (!svg || !section || calm || !svg.getBoundingClientRect().width) return;
 
     const W = 512.235; // the pattern's viewBox width
-    // For each programme: the part of its icon that becomes the piece (icon units), and the piece
-    // in the pattern (pattern units). The icon is scaled so the two match in width.
-    const pieces = {
-        navy: { part: '.p-b', from: [68.7, 18, 65.7, 60], to: [142.7, 204.9, 80.5, 80.5] },     // the four linked circles
-        amber: { part: '.p-e', from: [36.55, 10, 112.6, 27], to: [284, 204.9, 92.9, 87.8] },    // the rising steps
-        green: { part: '.p-w', from: [11.95, 12, 206.1, 72], to: [0, 347.6, 479.3, 87.8] },      // the diamond and branches
-    };
+    const pieces = { navy: '.p-b', amber: '.p-e', green: '.p-w' };
+    const SHAPES = 'path, circle, ellipse, line, polyline, polygon, rect';
+    const ease = (u) => (u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2);
+    const clamp = (v) => Math.min(Math.max(v, 0), 1);
+    const SWEEP = 0.8; // seconds for one icon to crumble from edge to edge
 
     svg.classList.add('wait');
     svg.querySelectorAll('.p-frame path').forEach((p, i) => p.style.setProperty('--d', `${0.12 * i}s`));
 
-    function build() {
+    // `count` points spread evenly along the line work under `root`, in its own units
+    function sample(root, count) {
+        const shapes = [...root.querySelectorAll(SHAPES)];
+        const lengths = shapes.map((s) => s.getTotalLength());
+        const step = lengths.reduce((a, b) => a + b, 0) / count;
+        const points = [];
+        let at = step / 2, start = 0;
+        shapes.forEach((shape, i) => {
+            for (; at < start + lengths[i]; at += step) points.push(shape.getPointAtLength(at - start));
+            start += lengths[i];
+        });
+        return points;
+    }
+
+    const rgb = (color) => (color.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
+
+    // One dot per step of target line: where it starts (on the icon), where it lands, when it leaves
+    function makeDust() {
         const box = svg.getBoundingClientRect();
         const k = box.width / W;
-        let i = 0;
-        for (const [tone, piece] of Object.entries(pieces)) {
-            const icon = document.querySelector(`[data-fly="${tone}"]`);
-            const part = svg.querySelector(piece.part);
-            const delay = 150 * i++;
-            if (!icon) { part.style.opacity = 1; continue; }
-
+        const found = Object.entries(pieces)
+            .map(([tone, sel]) => ({ icon: document.querySelector(`svg[data-fly="${tone}"]`), part: svg.querySelector(sel) }));
+        return found.map(({ icon, part }, n) => {
+            if (!icon) return { part, dots: [], end: 0 };
             const r = icon.getBoundingClientRect();
-            const u = r.width / parseFloat(icon.getAttribute('width')); // screen px per icon unit
-            const [fx, fy, fw, fh] = piece.from, [tx, ty, tw, th] = piece.to;
-            // centre of the icon's part and of the target piece, in page pixels
-            const sx = r.left + (fx + fw / 2) * u, sy = r.top + (fy + fh / 2) * u;
-            const ex = box.left + (tx + tw / 2) * k, ey = box.top + (ty + th / 2) * k;
-            const scale = (tw * k) / (fw * u);
+            const view = icon.viewBox.baseVal;
+            const u = r.width / view.width;
+            const length = [...part.querySelectorAll(SHAPES)].reduce((a, s) => a + s.getTotalLength(), 0);
+            const count = Math.round((length * k) / 1.5);
+            const byX = (a, b) => a.x - b.x;
+            const from = sample(icon, count).sort(byX), to = sample(part, count).sort(byX);
+            const line = icon.querySelector(SHAPES);
+            const ink = rgb(getComputedStyle(line).stroke);
+            // a few colour steps from the icon's ink to the pattern's black
+            const shades = Array.from({ length: 8 }, (_, i) => `rgb(${ink.map((c) => Math.round(c * (1 - i / 7))).join(' ')})`);
 
-            const fly = icon.cloneNode(true);
-            fly.removeAttribute('data-fly');
-            fly.removeAttribute('class'); // drop .drawn/.build so the copy shows fully drawn
-            fly.classList.add('h-flier');
-            Object.assign(fly.style, {
-                left: `${r.left + scrollX}px`, top: `${r.top + scrollY}px`, width: `${r.width}px`, height: `${r.height}px`,
-                transformOrigin: `${sx - r.left}px ${sy - r.top}px`,
+            let end = 0;
+            const dots = to.map((t, i) => {
+                const f = from[Math.floor((i * from.length) / to.length)];
+                const across = f.x / view.width;
+                // the icon crumbles from its right edge to its left
+                const start = 0.1 + n * 0.18;
+                const leave = start + (1 - across) * SWEEP + Math.random() * 0.12;
+                const fly = 1.35 + Math.random() * 0.45;
+                end = Math.max(end, leave + fly);
+                return {
+                    x0: r.left + f.x * u, y0: r.top + f.y * u + scrollY,
+                    x1: box.left + t.x * k, y1: box.top + t.y * k + scrollY,
+                    leave, fly,
+                    ax: (Math.random() - 0.25) * 130, ay: -20 - Math.random() * 70,
+                    phase: Math.random() * 6.283, size: 1.8 + Math.random() * 1.2,
+                };
             });
-            document.body.appendChild(fly);
+            return { part, icon, dots, shades, end, start: 0.1 + n * 0.18 };
+        });
+    }
 
-            const move = `translate(${ex - sx}px, ${ey - sy}px) scale(${scale})`;
-            fly.animate([
-                { transform: 'none', opacity: 0, filter: 'none' },
-                { opacity: 1, offset: 0.12 },
-                { transform: move, opacity: 1, filter: 'brightness(0)', offset: 0.85 },
-                { transform: move, opacity: 0, filter: 'brightness(0)' },
-            ], { duration: 1400, delay, easing: 'cubic-bezier(.6,0,.25,1)', fill: 'both' })
-                .finished.then(() => fly.remove());
-            // the real piece fades in as its copy lands
-            setTimeout(() => { part.style.opacity = 1; }, delay + 1100);
+    function build() {
+        const groups = makeDust();
+        const canvas = document.createElement('canvas');
+        canvas.className = 'h-dust';
+        canvas.setAttribute('aria-hidden', 'true');
+        const ctx = canvas.getContext('2d');
+        const fit = () => {
+            const dpr = Math.min(devicePixelRatio || 1, 1.5);
+            canvas.width = document.documentElement.clientWidth * dpr;
+            canvas.height = innerHeight * dpr;
+            canvas.style.width = `${document.documentElement.clientWidth}px`;
+            canvas.style.height = `${innerHeight}px`;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        fit();
+        addEventListener('resize', fit);
+        document.body.appendChild(canvas);
+
+        const total = Math.max(...groups.map((g) => g.end));
+        let t = 0, last = null, framed = false;
+
+        function frame(now) {
+            // capped step: a busy frame or a background tab never makes the dust jump
+            if (last !== null) t += Math.min(now - last, 50) / 1000;
+            last = now;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const edge = section.getBoundingClientRect().top + scrollY; // the pattern is clipped here
+
+            groups.forEach((g) => {
+                const landed = t >= g.end;
+                if (landed) g.part.style.opacity = 1;
+                const out = 1 - clamp((t - g.end) / 0.45); // cross-fade into the real lines
+                // the icon on its card wears away from the right, just ahead of its dust
+                const gone = clamp((t - g.start) / SWEEP);
+                if (g.icon && gone > 0) g.icon.style.clipPath = `inset(-10% ${gone >= 1 ? 110 : gone * 100}% -10% -10%)`;
+                if (!out) return;
+                // dots of one shade and strength are filled together: far cheaper than one by one
+                const batches = new Map();
+                g.dots.forEach((d) => {
+                    if (t < d.leave) return; // still part of the icon
+                    const p = clamp((t - d.leave) / d.fly);
+                    const e = ease(p);
+                    const arc = Math.sin(Math.PI * p);
+                    const x = d.x0 + (d.x1 - d.x0) * e + arc * (d.ax + Math.sin(d.phase + p * 7) * 14);
+                    const y = d.y0 + (d.y1 - d.y0) * e + arc * (d.ay + Math.cos(d.phase + p * 6) * 12) - scrollY;
+                    if (y < -4 || y > innerHeight + 4) return;
+                    let alpha = out * (1 - 0.15 * arc);
+                    if (d.y1 < edge) alpha *= 1 - p;
+                    if (alpha <= 0.01) return;
+                    const size = d.size * (1 - 0.15 * arc);
+                    const key = Math.round(e * 7) * 10 + Math.ceil(alpha * 5);
+                    let batch = batches.get(key);
+                    if (!batch) batches.set(key, (batch = new Path2D()));
+                    batch.rect(x - size / 2, y - size / 2, size, size);
+                });
+                batches.forEach((batch, key) => {
+                    ctx.globalAlpha = (key % 10) / 5;
+                    ctx.fillStyle = g.shades[Math.floor(key / 10)];
+                    ctx.fill(batch);
+                });
+            });
+
+            // the frame draws itself as the last dust settles
+            if (!framed && t >= total - 0.7) {
+                framed = true;
+                svg.classList.add('built');
+            }
+            if (t < total + 0.5) {
+                requestAnimationFrame(frame);
+            } else {
+                removeEventListener('resize', fit);
+                canvas.remove();
+                // the cards get their icons back
+                groups.forEach(({ icon }) => {
+                    if (!icon) return;
+                    icon.style.clipPath = '';
+                    icon.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-out' });
+                });
+            }
         }
-        // then the frame draws itself around the three pieces
-        setTimeout(() => svg.classList.add('built'), 1250);
+        requestAnimationFrame(frame);
     }
 
     const io = new IntersectionObserver((en) => {
         if (!en[0].isIntersecting) return;
         io.disconnect();
         build();
-    }, { rootMargin: '0px 0px -35% 0px' });
+    }, { rootMargin: '0px 0px -18% 0px' });
     io.observe(section);
 })();
 

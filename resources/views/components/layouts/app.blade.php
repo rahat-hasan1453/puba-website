@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ? $title.' | ' : '' }}PUBA{{ $title ? '' : ' | Private University Brothers Association' }}</title>
     <meta name="description" content="{{ $description ?? 'A community built on mutual respect, trust, brotherhood and cooperation, connecting graduates of every private university in Bangladesh.' }}">
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
 
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])

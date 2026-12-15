@@ -166,7 +166,7 @@
 .h-pattern.wait .p-frame path{stroke-dasharray:1;stroke-dashoffset:1}
 .h-pattern .p-part{transition:opacity .45s ease-out}
 .h-pattern.built .p-frame path{transition:stroke-dashoffset 1.1s cubic-bezier(.5,0,.3,1) var(--d,0s);stroke-dashoffset:0}
-.h-flier{position:absolute;z-index:20;max-width:none;pointer-events:none;will-change:transform,opacity,filter}
+.h-dust{position:fixed;left:0;top:0;z-index:20;pointer-events:none}
 .h-committee .label{font-size:13px;line-height:1.2;letter-spacing:.08em;text-transform:none;color:#6b6b6b}
 .h-committee h2{position:relative;margin-top:12px;color:#1f1f1f}
 .h-stage{position:relative;margin-top:48px;aspect-ratio:1488/622}
